@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Veri madenciliği için 45 çözümlü, 5 şıklı uygulama sorusu.">
+<title>Veri Madenciliği: çözümlü uygulama soruları</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--tip:#7a5200;--tipbg:#fdf3dc;--ok:#1b7a43;--okbg:#e2f3e8;--no:#a32020;--nobg:#fbe5e5}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--tip:#f0c667;--tipbg:#392e17;--ok:#7fd6a0;--okbg:#17352a;--no:#ff9d9d;--nobg:#3f1f22}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.15rem;margin:0 0 .4em}h3{font-size:1.05rem;margin:.3em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:anywhere}.done{opacity:.6}
+.mut{color:var(--mut);font-size:.92rem}.q{font-weight:600;white-space:pre-line}.a{white-space:pre-line;margin:8px 0}.tip{margin:10px 0;padding:8px 12px;background:var(--tipbg);color:var(--tip);border-radius:8px}
+summary,label{cursor:pointer}summary{color:var(--acc);font-weight:600;padding:4px 0}a{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.no{background:var(--nobg);color:var(--no);border-color:var(--no)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+li{margin:8px 0}li label{display:flex;gap:10px;align-items:flex-start}li input{margin-top:6px;flex:none;width:18px;height:18px}ul{list-style:none;padding:0;margin:0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;overflow-wrap:normal}.scroll{overflow-x:auto}
+@media print{.row,summary{display:none}body{background:#fff;color:#000;font-size:12px}.card{break-inside:avoid;margin:6px 0;padding:8px 10px}.done{opacity:1}}
+</style></head><body><main>
+<h1>Veri Madenciliği: çözümlü uygulama soruları</h1>
+<p class="mut">45 çözümlü soru, 5 şıklı. <span id="mode">Bir şıkka dokununca cevap ve çözüm açılır.</span> Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a> · <a href="../kontrol/">Sınav kontrol listesi</a></p>
+<div class="row"><select id="w" aria-label="Hafta"><option value="">Tüm haftalar</option><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option><option value="5">5. hafta</option><option value="6">6. hafta</option><option value="7">7. hafta</option><option value="8">8. hafta</option><option value="9">9. hafta</option><option value="10">10. hafta</option><option value="11">11. hafta</option><option value="12">12. hafta</option><option value="13">13. hafta</option><option value="x">Yanlışlarım</option></select>
+<button id="reset">Baştan çöz</button><span id="n" class="mut" aria-live="polite"></span></div>
+<article class="card" data-w="1">
+<div class="mut">1. soru, 1. hafta</div><h3>Günlük kayıt sayısı</h3>
+<p class="q">Bir zincirin 800 şubesi var. Şube başına günde 250 müşteri geliyor, her müşteri ortalama 4 ürün alıyor. Günde kaç ürün kaydı oluşur?</p>
+<button class="opt" data-ok>A) 800.000</button><button class="opt">B) 200.000</button><button class="opt">C) 1.000</button><button class="opt">D) 8.000.000</button><button class="opt">E) 3.200</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 800.000</b>
+Müşteri = 800 × 250 = 200.000
+Ürün kaydı = 200.000 × 4 = 800.000</div><div class="tip">Tuzak: 200.000 bulan müşteri sayısında durmuş, ürünle çarpmayı unutmuştur.</div></details>
+</article>
+<article class="card" data-w="1">
+<div class="mut">2. soru, 1. hafta</div><h3>3V'den hangisi?</h3>
+<p class="q">Bir fabrikadaki sensörler saniyede binlerce ölçüm gönderiyor ve veri durmadan akıyor. Büyük verinin hangi bileşeni öne çıkar?</p>
+<button class="opt">A) Normalizasyon</button><button class="opt" data-ok>B) Velocity (hız)</button><button class="opt">C) Variety (çeşitlilik)</button><button class="opt">D) Volume (hacim)</button><button class="opt">E) Boyutluluk</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) Velocity (hız)</b>
+Sürekli akan veri hız bileşenidir.
+Hacim kayıt sayısını, çeşitlilik öznitelik çeşidini anlatır.</div><div class="tip">Tuzak: "Binlerce" kelimesi hacmi çağrıştırır; ama soruda vurgulanan verinin durmadan akmasıdır.</div></details>
+</article>
+<article class="card" data-w="1">
+<div class="mut">3. soru, 1. hafta</div><h3>Akan veride pencereleme</h3>
+<p class="q">Akan veride yalnızca son 24 saatin kayıtları kullanılıyor, daha eskileri tamamen dışarıda kalıyor. Bu teknik hangisidir?</p>
+<button class="opt">A) Yaşlandırma</button><button class="opt" data-ok>B) Pencereleme</button><button class="opt">C) Boyut indirgeme</button><button class="opt">D) Veri çoğullama</button><button class="opt">E) Normalizasyon</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) Pencereleme</b>
+Pencereleme yalnızca son zaman aralığını alır.
+Yaşlandırma eski veriyi atmaz, ağırlığını azaltır.</div><div class="tip">Tuzak: Yaşlandırmada eski kayıt hâlâ hesaba girer, yalnızca etkisi küçülür.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">4. soru, 2. hafta</div><h3>[0, 1] aralığına normalizasyon</h3>
+<p class="q">Gelir özniteliğinin en küçük değeri 15.000, en büyük değeri 90.000. 45.000 değeri [0, 1] aralığında kaç olur?</p>
+<button class="opt">A) 0,45</button><button class="opt" data-ok>B) 0,4</button><button class="opt">C) 0,5</button><button class="opt">D) 0,6</button><button class="opt">E) 0,33</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 0,4</b>
+(x − min) / (maks − min)
+= (45.000 − 15.000) / (90.000 − 15.000)
+= 30.000 / 75.000 = 0,4</div><div class="tip">Tuzak: 0,5 bulan yalnızca en büyük değere bölmüştür (45.000 / 90.000).</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">5. soru, 2. hafta</div><h3>Eksik değer tamamlama</h3>
+<p class="q">Bir sensörde saat 10.00 sıcaklığı 18, saat 12.00 sıcaklığı 24 derece; saat 11.00 değeri eksik. Komşu ortalamasıyla kaç yazılır?</p>
+<button class="opt">A) 6</button><button class="opt">B) 24</button><button class="opt">C) 42</button><button class="opt" data-ok>D) 21</button><button class="opt">E) 18</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 21</b>
+(önceki + sonraki) / 2 = (18 + 24) / 2 = 21</div><div class="tip">Tuzak: Bu yöntem yalnızca zamansal ilişkisi olan veride uygundur. Farklı hastaların kolesterol değerlerinde kullanılmaz.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">6. soru, 2. hafta</div><h3>İki öznitelikten bir öznitelik</h3>
+<p class="q">Boy ve kilo yerine vücut kitle indeksi kullanılacak. 81 kg ve 1,80 m için değer kaçtır ve yapılan işlem nedir?</p>
+<button class="opt" data-ok>A) 25; boyut indirgeme</button><button class="opt">B) 25; öznitelik seçimi</button><button class="opt">C) 45; öznitelik seçimi</button><button class="opt">D) 25; normalizasyon</button><button class="opt">E) 45; boyut indirgeme</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 25; boyut indirgeme</b>
+VKİ = kilo / boy² = 81 / 3,24 = 25
+İki sütundan yeni bir sütun türetildiği için boyut indirgemedir.</div><div class="tip">Tuzak: Öznitelik seçimi var olan sütunu atar, yenisini türetmez. 45 bulan boyun karesini almamıştır.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">7. soru, 2. hafta</div><h3>Veri madenciliği olmayan iş</h3>
+<p class="q">Aşağıdakilerden hangisi veri madenciliği değildir?</p>
+<button class="opt">A) Ayrılacak müşteriyi önceden tahmin etmek</button><button class="opt">B) Müşterileri benzerliğe göre gruplamak</button><button class="opt">C) Sıra dışı kart harcamalarını bulmak</button><button class="opt" data-ok>D) Rehberde bir kişinin numarasını aramak</button><button class="opt">E) Birlikte satılan ürünleri bulmak</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) Rehberde bir kişinin numarasını aramak</b>
+Rehberde aramak bir sorgudur; bilinen bir kayıt geri getirilir.
+Diğerleri sırasıyla sınıflandırma, birliktelik analizi, kümeleme ve anormallik tespitidir.</div><div class="tip">Tuzak: Ölçüt şudur: önceden bilinmeyen bir bilgi mi çıkıyor, yoksa kayıtlı bilgi mi okunuyor?</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">8. soru, 3. hafta</div><h3>Doğrusal regresyon tahmini</h3>
+<p class="q">y = 2,5x + 10 modeli kuruldu. x = 12 için tahmin kaçtır?</p>
+<button class="opt" data-ok>A) 40</button><button class="opt">B) 22</button><button class="opt">C) 24,5</button><button class="opt">D) 30</button><button class="opt">E) 55</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 40</b>
+y = 2,5 × 12 + 10 = 30 + 10 = 40</div><div class="tip">Tuzak: 30 bulan sabit terimi (10) eklememiştir. 55 bulan önce toplamış, sonra çarpmıştır.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">9. soru, 3. hafta</div><h3>Ağaçtan kural sayısı</h3>
+<p class="q">Bir karar ağacında kökten 3 dal çıkıyor. Birinci dal doğrudan yaprak. Diğer iki dalın her birinde ikişer yaprağa ayrılan bir test var. Ağaçtan kaç IF-THEN kuralı çıkar?</p>
+<button class="opt">A) 3</button><button class="opt">B) 8</button><button class="opt">C) 4</button><button class="opt" data-ok>D) 5</button><button class="opt">E) 7</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 5</b>
+Yaprak sayısı = 1 + 2 + 2 = 5
+Kural sayısı = yaprak sayısı = 5</div><div class="tip">Tuzak: 7 dal sayısı, 8 bütün düğümlerin sayısıdır. Kural yalnızca yaprak kadardır.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">10. soru, 3. hafta</div><h3>Problem türünü tanıma</h3>
+<p class="q">Evin metrekaresi, yaşı ve konumu veriliyor; satış fiyatı TL olarak tahmin edilecek. Bu hangi problemdir?</p>
+<button class="opt">A) Birliktelik analizi</button><button class="opt">B) Kümeleme</button><button class="opt">C) Anormallik tespiti</button><button class="opt">D) Sınıflandırma</button><button class="opt" data-ok>E) Regresyon</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) Regresyon</b>
+Çıktı sayısal (TL) olduğu için regresyondur.
+"Ucuz / pahalı" istenseydi sınıflandırma olurdu.</div><div class="tip">Tuzak: Girdiye değil çıktıya bak. İkisi de tahmin edicidir; ayıran şey çıktının türüdür.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">11. soru, 4. hafta</div><h3>Dendrogramı kesme</h3>
+<p class="q">6 verilik bir dendrogramda birleşme yükseklikleri 2, 3, 5, 9 ve 14. Ağaç 7 yüksekliğinden kesilirse kaç küme oluşur?</p>
+<button class="opt">A) 4</button><button class="opt" data-ok>B) 3</button><button class="opt">C) 2</button><button class="opt">D) 6</button><button class="opt">E) 5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 3</b>
+7'nin altındaki birleşmeler: 2, 3, 5 → 3 birleşme
+Küme sayısı = 6 − 3 = 3</div><div class="tip">Tuzak: 2 bulan, çizginin üstünde kalan birleşmeleri saymıştır. Küme sayısı bunun bir fazlasıdır.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">12. soru, 4. hafta</div><h3>Bulanık üyelik</h3>
+<p class="q">Bulanık kümelemede bir verinin üyelikleri toplamı 1. A kümesine üyeliği 0,55, B kümesine 0,25. C kümesine üyeliği kaçtır?</p>
+<button class="opt">A) 0,3</button><button class="opt" data-ok>B) 0,2</button><button class="opt">C) 0</button><button class="opt">D) 0,45</button><button class="opt">E) 0,8</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 0,2</b>
+C = 1 − (0,55 + 0,25) = 1 − 0,80 = 0,2</div><div class="tip">Tuzak: Klasik kümelemede veri yalnızca A'ya yazılırdı (1, 0, 0). Bulanıkta üyelik paylaşılır.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">13. soru, 5. hafta</div><h3>Öklid mesafesi</h3>
+<p class="q">A(2, 3) ve B(8, 11) noktaları arasındaki Öklid mesafesi kaçtır?</p>
+<button class="opt">A) 14</button><button class="opt">B) 7</button><button class="opt">C) 2</button><button class="opt">D) 100</button><button class="opt" data-ok>E) 10</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 10</b>
+Farklar: 6 ve 8
+√(6² + 8²) = √(36 + 64) = √100 = 10</div><div class="tip">Tuzak: 14 blok (Manhattan) mesafesidir. 100 bulan karekökü almamıştır.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">14. soru, 5. hafta</div><h3>Blok (Manhattan) mesafesi</h3>
+<p class="q">A(1, 7) ve B(6, −5) noktaları arasındaki blok mesafesi kaçtır?</p>
+<button class="opt">A) 60</button><button class="opt">B) 169</button><button class="opt">C) 7</button><button class="opt" data-ok>D) 17</button><button class="opt">E) 13</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 17</b>
+|1 − 6| + |7 − (−5)| = 5 + 12 = 17</div><div class="tip">Tuzak: 13 Öklid mesafesidir. 7 bulan, −5'in işaretini kaçırmıştır (7 − 5 = 2).</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">15. soru, 5. hafta</div><h3>Ağırlık merkezi</h3>
+<p class="q">Bir kümede (2, 4), (4, 8) ve (9, 3) noktaları var. K-ortalamalar yeni merkezi nereye koyar?</p>
+<button class="opt" data-ok>A) (5; 5)</button><button class="opt">B) (4; 4)</button><button class="opt">C) (5,5; 5,5)</button><button class="opt">D) (15; 15)</button><button class="opt">E) (7,5; 7,5)</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) (5; 5)</b>
+x = (2 + 4 + 9) / 3 = 5
+y = (4 + 8 + 3) / 3 = 5</div><div class="tip">Tuzak: (4; 4) ortancadır. K-ortalamalar aritmetik ortalama kullanır.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">16. soru, 5. hafta</div><h3>K-ortalamaların işlem sayısı</h3>
+<p class="q">2.000 veri, 5 küme, 20 iterasyon ve 4 öznitelik için O(n·k·i·d) ifadesine göre işlem sayısı kaçtır?</p>
+<button class="opt" data-ok>A) 800.000</button><button class="opt">B) 200.000</button><button class="opt">C) 8.000.000</button><button class="opt">D) 40.000</button><button class="opt">E) 2.029</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 800.000</b>
+2.000 × 5 × 20 × 4 = 800.000</div><div class="tip">Tuzak: 200.000 bulan öznitelik sayısını unutmuştur. 2.029 bulan çarpmak yerine toplamıştır.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">17. soru, 5. hafta</div><h3>K-ortalamalarda bir adım</h3>
+<p class="q">Tek boyutlu veriler: 1, 3, 5, 9, 12, 15. Başlangıç merkezleri 2 ve 10. Bir iterasyon sonunda yeni merkezler hangileridir?</p>
+<button class="opt">A) 2 ve 10</button><button class="opt">B) 4,5 ve 13,5</button><button class="opt" data-ok>C) 3 ve 12</button><button class="opt">D) 3 ve 10</button><button class="opt">E) 9 ve 36</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 3 ve 12</b>
+2'ye yakın olanlar: 1, 3, 5 → ortalama 3
+10'a yakın olanlar: 9, 12, 15 → ortalama 12</div><div class="tip">Tuzak: 4,5 ve 13,5 bulan 9'u ilk kümeye yazmıştır. 9'un uzaklıkları 7 ve 1'dir.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">18. soru, 6. hafta</div><h3>Yakınlık matrisinin boyutu</h3>
+<p class="q">12 veriyle başlayan aglomeratif kümelemede 4. birleştirmeden sonra yakınlık matrisi kaça kaçtır?</p>
+<button class="opt">A) 4 × 4</button><button class="opt">B) 9 × 9</button><button class="opt" data-ok>C) 8 × 8</button><button class="opt">D) 12 × 12</button><button class="opt">E) 7 × 7</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 8 × 8</b>
+Her birleştirme küme sayısını 1 azaltır.
+12 − 4 = 8 küme → 8 × 8</div><div class="tip">Tuzak: 9 × 9 bulan bir birleştirme eksik saymıştır.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">19. soru, 6. hafta</div><h3>Boş kalan küme</h3>
+<p class="q">Veriler: 1, 2, 3, 20, 21. K = 3 ve merkezler 2, 10, 21. Atama yapılınca hangi küme boş kalır?</p>
+<button class="opt">A) Merkezi 2 olan</button><button class="opt">B) Merkezi 2 ve 10 olanlar</button><button class="opt" data-ok>C) Merkezi 10 olan</button><button class="opt">D) Hiçbiri</button><button class="opt">E) Merkezi 21 olan</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) Merkezi 10 olan</b>
+1, 2, 3 → merkez 2
+20, 21 → merkez 21
+10'a en yakın veri yok.</div><div class="tip">Tuzak: Boş küme, K'nın yüksek seçildiğini gösterir. Burada veri 2 küme istiyor.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">20. soru, 6. hafta</div><h3>En geniş boşluktan kesme</h3>
+<p class="q">6 verilik dendrogramda birleşme yükseklikleri 1, 2, 3, 10 ve 12. En geniş dikey boşluktan kesilirse kaç küme çıkar?</p>
+<button class="opt">A) 5</button><button class="opt">B) 1</button><button class="opt">C) 4</button><button class="opt">D) 2</button><button class="opt" data-ok>E) 3</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 3</b>
+Boşluklar: 1, 1, 7, 2 → en geniş 3 ile 10 arası
+Bu çizginin altında 3 birleşme var: 6 − 3 = 3 küme</div><div class="tip">Tuzak: Boşluğun kaçıncı sırada olduğuna değil, çizginin altında kalan birleşme sayısına bak.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">21. soru, 7. hafta</div><h3>MIN, MAX ve grup ortalama</h3>
+<p class="q">C1 = {a, b}, C2 = {c, d}. Uzaklıklar: d(a,c) = 4, d(a,d) = 7, d(b,c) = 5, d(b,d) = 8. MIN, MAX ve grup ortalama uzaklıkları sırasıyla kaçtır?</p>
+<button class="opt">A) 4; 7; 6</button><button class="opt">B) 8; 4; 6</button><button class="opt" data-ok>C) 4; 8; 6</button><button class="opt">D) 4; 8; 24</button><button class="opt">E) 5; 7; 6</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 4; 8; 6</b>
+MIN = en yakın çift = 4
+MAX = en uzak çift = 8
+Grup ortalama = (4 + 7 + 5 + 8) / (2 × 2) = 24 / 4 = 6</div><div class="tip">Tuzak: 24 bulan toplamı çift sayısına bölmemiştir.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">22. soru, 7. hafta</div><h3>Birleştirme sonrası uzaklık</h3>
+<p class="q">A ve B birleştirildi. d(A,C) = 6, d(B,C) = 9. {A, B} ile C arasındaki uzaklık MIN ve MAX algoritmalarında kaç olur?</p>
+<button class="opt">A) MIN 3, MAX 15</button><button class="opt">B) MIN 9, MAX 6</button><button class="opt">C) MIN 7,5, MAX 7,5</button><button class="opt" data-ok>D) MIN 6, MAX 9</button><button class="opt">E) MIN 6, MAX 15</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) MIN 6, MAX 9</b>
+MIN: min(6, 9) = 6
+MAX: max(6, 9) = 9</div><div class="tip">Tuzak: 7,5 grup ortalamanın sonucudur. Algoritmaları ayıran adım işte bu matris güncellemesidir.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">23. soru, 7. hafta</div><h3>Grup ortalamada çift sayısı</h3>
+<p class="q">6 ve 7 elemanlı iki kümenin grup ortalama uzaklığı için kaç mesafenin ortalaması alınır?</p>
+<button class="opt">A) 78</button><button class="opt">B) 21</button><button class="opt" data-ok>C) 42</button><button class="opt">D) 36</button><button class="opt">E) 13</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 42</b>
+|C1| × |C2| = 6 × 7 = 42</div><div class="tip">Tuzak: 13 toplamadır. 78 bulan aynı kümenin içindeki çiftleri de saymıştır.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">24. soru, 7. hafta</div><h3>MIN ile ikinci birleşme</h3>
+<p class="q">Uzaklıklar: P1-P2: 0,24; P1-P3: 0,22; P1-P4: 0,37; P2-P3: 0,15; P2-P4: 0,20; P3-P4: 0,14. MIN algoritmasında ikinci birleşme hangisidir?</p>
+<button class="opt">A) {P3, P4} ile P1</button><button class="opt">B) P1 ile P3</button><button class="opt">C) P2 ile P4 (ayrı küme olarak)</button><button class="opt" data-ok>D) {P3, P4} ile P2</button><button class="opt">E) P1 ile P2</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) {P3, P4} ile P2</b>
+1. birleşme: P3-P4 (0,14)
+Güncelleme: {P3, P4}-P2 = min(0,15; 0,20) = 0,15; {P3, P4}-P1 = min(0,22; 0,37) = 0,22
+2. birleşme: en küçük 0,15 → {P3, P4} ile P2</div><div class="tip">Tuzak: Birleşen P3 ve P4 artık tek kümedir; tek başlarına yeniden birleşemezler.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">25. soru, 8. hafta</div><h3>DBSCAN nokta türleri</h3>
+<p class="q">Tek boyutlu noktalar: 1, 2, 3, 5, 9. ε = 2, MinPts = 4 (noktanın kendisi sayılır). Kaç merkez, sınır ve gürültü noktası vardır?</p>
+<button class="opt" data-ok>A) 1 merkez, 3 sınır, 1 gürültü</button><button class="opt">B) 3 merkez, 1 sınır, 1 gürültü</button><button class="opt">C) 1 merkez, 2 sınır, 2 gürültü</button><button class="opt">D) 4 merkez, 0 sınır, 1 gürültü</button><button class="opt">E) 0 merkez, 0 sınır, 5 gürültü</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 1 merkez, 3 sınır, 1 gürültü</b>
+3'ün komşuları: 1, 2, 3, 5 → 4 nokta, merkez
+1, 2 ve 5: 4'ten az komşu, ama 3'e komşu → sınır
+9: tek başına → gürültü</div><div class="tip">Tuzak: 2'nin komşuları 1, 2, 3'tür. 5 ona 3 birim uzakta olduğu için sayılmaz.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">26. soru, 8. hafta</div><h3>k-dist grafiği</h3>
+<p class="q">MinPts = 5 seçildi. k-dist grafiğinde her nokta için hangi değer çizilir?</p>
+<button class="opt">A) İlk 5 komşusuna ortalama uzaklığı</button><button class="opt">B) Küme merkezine uzaklığı</button><button class="opt">C) En uzak noktaya uzaklığı</button><button class="opt" data-ok>D) 5. en yakın komşusuna uzaklığı</button><button class="opt">E) En yakın komşusuna uzaklığı</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 5. en yakın komşusuna uzaklığı</b>
+k = MinPts = 5
+Yalnızca 5. komşunun uzaklığı alınır, değerler sıralanır. Platonun kırıldığı yer ε olur.</div><div class="tip">Tuzak: Ortalama alınmaz; yalnızca k. komşunun mesafesi kullanılır.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">27. soru, 9. hafta</div><h3>Karar ağacında en çok adım</h3>
+<p class="q">2 milyon kayıt ve 9 kategorik öznitelikle karar ağacı kuruldu. Yeni kayıt en kötü durumda kaç adımda sınıflandırılır?</p>
+<button class="opt">A) 21</button><button class="opt" data-ok>B) 9</button><button class="opt">C) 2.000.000</button><button class="opt">D) 18</button><button class="opt">E) 81</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 9</b>
+Bir yolda her öznitelik en fazla bir kez sorulur.
+En kötü durum = öznitelik sayısı = 9</div><div class="tip">Tuzak: Kayıt sayısı tahmin hızını etkilemez. 21, 2 milyonun ikilik logaritmasıdır ve burada kullanılmaz.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">28. soru, 9. hafta</div><h3>Sıralı öznitelikte ikili dal</h3>
+<p class="q">Düşük &lt; Orta &lt; Yüksek &lt; Çok yüksek sıralı özniteliği iki dala ayrılacak. Hangi gruplama geçerlidir?</p>
+<button class="opt">A) {Düşük, Yüksek} ve {Orta, Çok yüksek}</button><button class="opt">B) {Yüksek} ve {Düşük, Orta, Çok yüksek}</button><button class="opt">C) {Düşük, Çok yüksek} ve {Orta, Yüksek}</button><button class="opt">D) {Orta} ve {Düşük, Yüksek, Çok yüksek}</button><button class="opt" data-ok>E) {Düşük, Orta} ve {Yüksek, Çok yüksek}</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) {Düşük, Orta} ve {Yüksek, Çok yüksek}</b>
+Sıra atlanmaz: gruplar tek bir kesim noktasıyla ayrılmalıdır.
+Kesim Orta ile Yüksek arasındadır.</div><div class="tip">Tuzak: Bir grupta aradaki değer eksikse gruplama yanlıştır.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">29. soru, 9. hafta</div><h3>Ağaçla sınıflandırma</h3>
+<p class="q">Ağaç: Kök "Medeni durum". Evli → Hayır. Bekâr → "Gelir" testi: 80 ve üstü → Evet, 80'in altı → Hayır. Bekâr ve geliri 95 olan kayıt için sonuç nedir?</p>
+<button class="opt">A) Hayır, 2 testte</button><button class="opt">B) Karar verilemez</button><button class="opt">C) Evet, 1 testte</button><button class="opt" data-ok>D) Evet, 2 testte</button><button class="opt">E) Hayır, 1 testte</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) Evet, 2 testte</b>
+1. test: Medeni durum = Bekâr → Gelir testine git
+2. test: 95 ≥ 80 → Evet</div><div class="tip">Tuzak: Kökten yaprağa kadar geçilen testleri say; yaprak test değildir.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">30. soru, 10. hafta</div><h3>Gini indeksi</h3>
+<p class="q">Bir düğümde 2 kayıt C0, 8 kayıt C1 sınıfında. Gini indeksi kaçtır?</p>
+<button class="opt">A) 0,2</button><button class="opt">B) 0,68</button><button class="opt" data-ok>C) 0,32</button><button class="opt">D) 0,8</button><button class="opt">E) 0,16</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 0,32</b>
+1 − (0,2² + 0,8²) = 1 − (0,04 + 0,64) = 0,32</div><div class="tip">Tuzak: 0,68 bulan 1'den çıkarmayı unutmuştur. 0,2 sınıflandırma hatasıdır.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">31. soru, 10. hafta</div><h3>Bölünmenin Gini değeri</h3>
+<p class="q">10 kayıt iki dala ayrıldı. 1. dal: 4 kayıt, hepsi C0. 2. dal: 6 kayıt, 3 C0 ve 3 C1. Bölünmenin Gini değeri kaçtır?</p>
+<button class="opt">A) 0,5</button><button class="opt" data-ok>B) 0,3</button><button class="opt">C) 0,25</button><button class="opt">D) 0</button><button class="opt">E) 0,2</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 0,3</b>
+1. dal Gini = 0, 2. dal Gini = 0,5
+(4 / 10) × 0 + (6 / 10) × 0,5 = 0,3</div><div class="tip">Tuzak: 0,25 bulan kayıt oranlarıyla ağırlıklandırmadan düz ortalama almıştır.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">32. soru, 10. hafta</div><h3>En yüksek kazanç</h3>
+<p class="q">Bölünmeden önce safsızlık P = 0,50. Bölünme sonrası: A: 0,42, B: 0,30, C: 0,36. Hangi öznitelik seçilir, kazanç kaçtır?</p>
+<button class="opt">A) B; 0,3</button><button class="opt" data-ok>B) B; 0,2</button><button class="opt">C) A; 0,08</button><button class="opt">D) A; 0,42</button><button class="opt">E) C; 0,14</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) B; 0,2</b>
+Kazanç = P − M
+A: 0,08; B: 0,20; C: 0,14
+En yüksek kazanç B'de.</div><div class="tip">Tuzak: P sabit olduğu için en düşük M ile en yüksek kazanç aynı seçimdir. 0,3 kazanç değil M'dir.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">33. soru, 10. hafta</div><h3>En saf düğüm</h3>
+<p class="q">10 kayıtlık düğümlerden hangisinin entropisi en düşüktür?</p>
+<button class="opt">A) 6 C0, 4 C1</button><button class="opt">B) 7 C0, 3 C1</button><button class="opt" data-ok>C) 9 C0, 1 C1</button><button class="opt">D) 2 C0, 8 C1</button><button class="opt">E) 5 C0, 5 C1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 9 C0, 1 C1</b>
+Tek sınıfa en yakın dağılım en saftır: 9'a 1.
+5'e 5 dağılımın entropisi 1'dir, en kötüsüdür.</div><div class="tip">Tuzak: Hesap gerekmez. Baskın sınıfın oranı büyüdükçe safsızlık azalır.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">34. soru, 11. hafta</div><h3>Sınıflandırma hatası</h3>
+<p class="q">Bir düğümde 3 kayıt C0, 7 kayıt C1 sınıfında. Yanlış sınıflandırma hatası kaçtır?</p>
+<button class="opt">A) 0,7</button><button class="opt">B) 0,42</button><button class="opt">C) 0,21</button><button class="opt" data-ok>D) 0,3</button><button class="opt">E) 0,5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 0,3</b>
+1 − en büyük olasılık = 1 − 0,7 = 0,3</div><div class="tip">Tuzak: 0,42 aynı düğümün Gini değeridir. Bu formülde toplam ve kare yoktur.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">35. soru, 11. hafta</div><h3>K değişince sonuç</h3>
+<p class="q">En yakın komşular (uzaklık, sınıf): 1 (+), 2 (−), 3 (−), 4 (+), 5 (+). Çoğunluk oyuyla K = 3 ve K = 5 için sonuç nedir?</p>
+<button class="opt">A) K = 3: −, K = 5: −</button><button class="opt" data-ok>B) K = 3: −, K = 5: +</button><button class="opt">C) İkisinde de eşitlik</button><button class="opt">D) K = 3: +, K = 5: −</button><button class="opt">E) K = 3: +, K = 5: +</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) K = 3: −, K = 5: +</b>
+K = 3: +, −, − → 1'e 2, sonuç −
+K = 5: +, −, −, +, + → 3'e 2, sonuç +</div><div class="tip">Tuzak: K seçimi sonucu değiştirir. Komşuları önce uzaklığa göre sırala, sonra ilk K tanesini say.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">36. soru, 11. hafta</div><h3>Uzaklık ağırlıklı oy</h3>
+<p class="q">K = 3 komşu: + uzaklık 1, − uzaklık 2, − uzaklık 2. Ağırlık w = 1/d² ise sonuç nedir?</p>
+<button class="opt">A) + (1'e karşı 0,25)</button><button class="opt">B) Eşitlik (1'e karşı 1)</button><button class="opt">C) − (4'e karşı 1)</button><button class="opt">D) − (2 oya karşı 1 oy)</button><button class="opt" data-ok>E) + (1'e karşı 0,5)</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) + (1'e karşı 0,5)</b>
++: 1/1² = 1
+−: 1/2² + 1/2² = 0,25 + 0,25 = 0,5
+1 &gt; 0,5 → +</div><div class="tip">Tuzak: Eşitlik bulan 1/d kullanmıştır, uzaklığın karesini almamıştır.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">37. soru, 11. hafta</div><h3>Aday bölme noktaları</h3>
+<p class="q">Sıralı gelir değerleri: 60, 70, 85, 100. Aday bölme noktaları hangileridir?</p>
+<button class="opt">A) 70; 85</button><button class="opt">B) 60; 70; 85; 100</button><button class="opt">C) 78,75</button><button class="opt">D) 65; 75; 90</button><button class="opt" data-ok>E) 65; 77,5; 92,5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 65; 77,5; 92,5</b>
+Ardışık değerlerin ortası:
+(60 + 70) / 2 = 65
+(70 + 85) / 2 = 77,5
+(85 + 100) / 2 = 92,5</div><div class="tip">Tuzak: Değerlerin kendisi değil, aralarındaki orta noktalar adaydır. 4 değer için 3 aday çıkar.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">38. soru, 12. hafta</div><h3>Destek ve güven</h3>
+<p class="q">Kayıtlar:
+1: Çay, Şeker
+2: Çay, Şeker, Limon
+3: Kahve, Limon
+4: Çay, Limon
+5: Çay, Şeker, Kahve
+{Çay} → {Şeker} kuralının destek ve güven değerleri kaçtır?</p>
+<button class="opt" data-ok>A) destek 0,6; güven 0,75</button><button class="opt">B) destek 0,8; güven 0,75</button><button class="opt">C) destek 0,75; güven 0,6</button><button class="opt">D) destek 0,6; güven 1</button><button class="opt">E) destek 0,8; güven 0,6</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) destek 0,6; güven 0,75</b>
+Çay ve Şeker birlikte: 1, 2, 5 → 3 kayıt
+Destek = 3 / 5 = 0,6
+Çay: 1, 2, 4, 5 → 4 kayıt
+Güven = 3 / 4 = 0,75</div><div class="tip">Tuzak: Güven 1, ters kuralın ({Şeker} → {Çay}) sonucudur. Payda okun solundaki kümedir.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">39. soru, 12. hafta</div><h3>Aday küme sayısı</h3>
+<p class="q">6 farklı ürün var. Boş küme ve tek elemanlı kümeler sayılmazsa kaç aday eleman kümesi vardır?</p>
+<button class="opt">A) 63</button><button class="opt">B) 36</button><button class="opt">C) 58</button><button class="opt">D) 64</button><button class="opt" data-ok>E) 57</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 57</b>
+2⁶ = 64
+64 − 1 (boş küme) − 6 (tekiller) = 57</div><div class="tip">Tuzak: 63 bulan yalnızca boş kümeyi, 58 bulan yalnızca tekilleri çıkarmıştır.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">40. soru, 12. hafta</div><h3>Apriori ile budama</h3>
+<p class="q">Sık ikililer: {A, B}, {A, C}, {B, C}, {B, D}. Hangi üçlü budanmadan aday kalır?</p>
+<button class="opt">A) {A, C, D}</button><button class="opt">B) {B, C, D}</button><button class="opt">C) {A, B, D}</button><button class="opt">D) Hiçbiri</button><button class="opt" data-ok>E) {A, B, C}</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) {A, B, C}</b>
+{A, B, C}: AB, AC, BC sık → kalır
+{A, B, D}: AD sık değil → elenir
+{B, C, D}: CD sık değil → elenir</div><div class="tip">Tuzak: Üçlünün bütün ikilileri sık olmalı. Bir tanesi bile eksikse üçlü elenir.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">41. soru, 12. hafta</div><h3>KNN ile ağacın tahmin maliyeti</h3>
+<p class="q">50.000 kayıt ve 8 kategorik öznitelik var. Yeni bir kayıt için KNN kaç kayıtla karşılaştırma, karar ağacı en çok kaç test yapar?</p>
+<button class="opt">A) KNN 8, ağaç 50.000</button><button class="opt" data-ok>B) KNN 50.000, ağaç 8</button><button class="opt">C) KNN K kadar, ağaç 8</button><button class="opt">D) İkisi de 8</button><button class="opt">E) İkisi de 50.000</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) KNN 50.000, ağaç 8</b>
+KNN tembeldir: uzaklığı bütün kayıtlara hesaplar → 50.000
+Karar ağacı modelini önceden kurar → en çok 8 test</div><div class="tip">Tuzak: K yalnızca oylamaya giren komşu sayısıdır. En yakınları bulmak için bütün uzaklıklar gerekir.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">42. soru, 13. hafta</div><h3>FP-Tree'ye ekleme sırası</h3>
+<p class="q">Destek sayıları: A: 3, B: 7, C: 5, D: 2, E: 6. En az 3 olanlar sık. {A, C, D, E} kaydı ağaca hangi sırayla eklenir?</p>
+<button class="opt" data-ok>A) E → C → A</button><button class="opt">B) E → C → A → D</button><button class="opt">C) A → C → D → E</button><button class="opt">D) A → C → E</button><button class="opt">E) C → E → A</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) E → C → A</b>
+D sık değil (2 &lt; 3), atılır.
+Kalanlar desteğe göre azalan: E (6), C (5), A (3)</div><div class="tip">Tuzak: Kayıttaki ya da alfabedeki sıraya değil, destek sayısına bakılır. Önce sık olmayanı at.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">43. soru, 13. hafta</div><h3>FP-Tree'den destek okuma</h3>
+<p class="q">FP-Tree (tire sayısı düzeyi gösterir):
+– B:5
+–– A:3
+––– C:2
+–– C:1
+– A:2
+–– C:1
+{A, C} kümesinin destek sayısı kaçtır?</p>
+<button class="opt">A) 1</button><button class="opt">B) 2</button><button class="opt" data-ok>C) 3</button><button class="opt">D) 4</button><button class="opt">E) 5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 3</b>
+C düğümleri: B-A-C:2, B-C:1, A-C:1
+Yolunda A bulunanlar: 2 + 1 = 3</div><div class="tip">Tuzak: 4, yalnızca {C} kümesinin desteğidir. B-C yolunda A olmadığı için o 1 sayılmaz.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">44. soru, 13. hafta</div><h3>Maksimal sık kümeler</h3>
+<p class="q">Sık kümeler: {A}, {B}, {C}, {D}, {A, B}, {A, C}, {B, C}, {C, D}, {A, B, C}. Maksimal sık kümeler hangileridir?</p>
+<button class="opt" data-ok>A) {A, B, C} ve {C, D}</button><button class="opt">B) {A, B}, {A, C} ve {B, C}</button><button class="opt">C) Yalnızca {A, B, C}</button><button class="opt">D) {D} ve {A, B, C}</button><button class="opt">E) {C, D} ve {A, B}</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) {A, B, C} ve {C, D}</b>
+Maksimal: hiçbir üst kümesi sık olmayan sık küme
+{C, D} için sık bir üst küme yok → maksimal
+{A, B, C} için de yok → maksimal</div><div class="tip">Tuzak: En büyük küme olmak gerekmez. {C, D} iki elemanlıdır ama üst kümesi sık değildir.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">45. soru, 13. hafta</div><h3>Anormallik: eşik ve ilk n</h3>
+<p class="q">Anormallik skorları: 0,12; 0,85; 0,40; 0,91; 0,79. Eşik 0,80 yöntemi ve "ilk 3" yöntemi kaçar kayıt işaretler?</p>
+<button class="opt">A) Eşik 1, ilk 3 yöntemi 3</button><button class="opt">B) Eşik 2, ilk 3 yöntemi 2</button><button class="opt" data-ok>C) Eşik 2, ilk 3 yöntemi 3</button><button class="opt">D) Eşik 3, ilk 3 yöntemi 3</button><button class="opt">E) Eşik 3, ilk 3 yöntemi 2</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) Eşik 2, ilk 3 yöntemi 3</b>
+Eşik 0,80: 0,85 ve 0,91 → 2 kayıt
+İlk 3: 0,91; 0,85; 0,79 → 3 kayıt</div><div class="tip">Tuzak: "İlk n" yöntemi skora bakmadan sıradaki n kaydı alır; 0,79 da işaretlenir.</div></details>
+</article>
+</main><script>
+/* ana sayfadaki "cevabı ve çözümüyle göster" ayarı; varsayılan açık */
+const solved=()=>{try{return localStorage.getItem("pu.solved")!=="0"}catch(e){return true}},SOLVED=solved();
+addEventListener("pageshow",e=>{if(e.persisted&&solved()!==SOLVED)location.reload()});
+const K="vm-uygulama-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),n=document.getElementById("n");
+let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const stat=()=>{if(SOLVED)return;const v=Object.values(s);n.textContent=`Çözülen ${v.length}/${C.length}, doğru ${v.filter(x=>x[1]).length}`};
+const paint=(c,i)=>{const b=[...c.querySelectorAll(".opt")],r=SOLVED?[-1,1]:s[i];b.forEach((x,k)=>{x.disabled=!!r;x.classList.toggle("ok",!!r&&"ok" in x.dataset);x.classList.toggle("no",!!r&&k===r[0]&&!r[1])});c.querySelector("details").open=!!r};
+C.forEach((c,i)=>{c.querySelectorAll(".opt").forEach((b,k)=>b.onclick=()=>{s[i]=[k,"ok" in b.dataset?1:0];save();paint(c,i);stat()});paint(c,i)});
+const filt=()=>C.forEach((c,i)=>c.hidden=w.value==="x"?!(s[i]&&!s[i][1]):!!w.value&&c.dataset.w!==w.value);
+w.onchange=filt;document.getElementById("reset").onclick=()=>{C.forEach((c,i)=>{if(!c.hidden){delete s[i];paint(c,i)}});save();stat()};
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));stat();
+if(SOLVED){document.getElementById("mode").innerHTML='Cevaplar ve çözümler açık. Kendin çözmek istersen <a href="../../">ana sayfadaki</a> ayarı kapat.';document.getElementById("reset").hidden=true;w.querySelector('[value="x"]').remove()}
+</script></body></html>

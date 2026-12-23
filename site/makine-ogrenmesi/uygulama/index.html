@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Makine öğrenmesi için 47 çözümlü, 5 şıklı uygulama sorusu.">
+<title>Makine Öğrenmesi: çözümlü uygulama soruları</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--tip:#7a5200;--tipbg:#fdf3dc;--ok:#1b7a43;--okbg:#e2f3e8;--no:#a32020;--nobg:#fbe5e5}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--tip:#f0c667;--tipbg:#392e17;--ok:#7fd6a0;--okbg:#17352a;--no:#ff9d9d;--nobg:#3f1f22}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.15rem;margin:0 0 .4em}h3{font-size:1.05rem;margin:.3em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:anywhere}.done{opacity:.6}
+.mut{color:var(--mut);font-size:.92rem}.q{font-weight:600;white-space:pre-line}.a{white-space:pre-line;margin:8px 0}.tip{margin:10px 0;padding:8px 12px;background:var(--tipbg);color:var(--tip);border-radius:8px}
+summary,label{cursor:pointer}summary{color:var(--acc);font-weight:600;padding:4px 0}a{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.no{background:var(--nobg);color:var(--no);border-color:var(--no)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+li{margin:8px 0}li label{display:flex;gap:10px;align-items:flex-start}li input{margin-top:6px;flex:none;width:18px;height:18px}ul{list-style:none;padding:0;margin:0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;overflow-wrap:normal}.scroll{overflow-x:auto}
+@media print{.row,summary{display:none}body{background:#fff;color:#000;font-size:12px}.card{break-inside:avoid;margin:6px 0;padding:8px 10px}.done{opacity:1}}
+</style></head><body><main>
+<h1>Makine Öğrenmesi: çözümlü uygulama soruları</h1>
+<p class="mut">47 çözümlü soru, 5 şıklı. <span id="mode">Bir şıkka dokununca cevap ve çözüm açılır.</span> Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a> · <a href="../kontrol/">Sınav kontrol listesi</a></p>
+<div class="row"><select id="w" aria-label="Hafta"><option value="">Tüm haftalar</option><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option><option value="5">5. hafta</option><option value="6">6. hafta</option><option value="7">7. hafta</option><option value="8">8. hafta</option><option value="9">9. hafta</option><option value="10">10. hafta</option><option value="11">11. hafta</option><option value="12">12. hafta</option><option value="13">13. hafta</option><option value="x">Yanlışlarım</option></select>
+<button id="reset">Baştan çöz</button><span id="n" class="mut" aria-live="polite"></span></div>
+<article class="card" data-w="1">
+<div class="mut">1. soru, 1. hafta</div><h3>Görev, ölçüt, tecrübe</h3>
+<p class="q">Bir sistem e-postaları gereksiz ya da normal diye ayırıyor. Başarısı doğru ayırma yüzdesiyle ölçülüyor. Eğitimde daha önce etiketlenmiş e-postalar kullanılıyor. Tecrübe (E) hangisidir?</p>
+<button class="opt">A) Doğru ayırma yüzdesi</button><button class="opt">B) E-postaları gereksiz ya da normal diye ayırmak</button><button class="opt">C) Kullanıcının e-posta adresi</button><button class="opt">D) Yeni gelen e-postanın konusu</button><button class="opt" data-ok>E) Daha önce etiketlenmiş e-postalar</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) Daha önce etiketlenmiş e-postalar</b>
+Görev (T): e-postaları ayırmak
+Performans ölçütü (P): doğru ayırma yüzdesi
+Tecrübe (E): etiketli eski e-postalar</div><div class="tip">Tuzak: Tecrübe, sistemin öğrendiği geçmiş veridir; yapılan iş değildir.</div></details>
+</article>
+<article class="card" data-w="1">
+<div class="mut">2. soru, 1. hafta</div><h3>Az veriyle öğrenme</h3>
+<p class="q">Bir hastanede yalnızca 500 görüntü var. Milyonlarca görüntüyle eğitilmiş hazır bir model alınıp bu 500 görüntüyle uyarlanıyor. Bu hangi yaklaşımdır?</p>
+<button class="opt">A) Danışmansız öğrenme</button><button class="opt" data-ok>B) Transfer öğrenme</button><button class="opt">C) Kavram öğrenme</button><button class="opt">D) Birliktelik kuralları</button><button class="opt">E) Takviyeli öğrenme</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) Transfer öğrenme</b>
+Büyük veriyle eğitilmiş hazır model, az veriyle kendi problemine uyarlanıyor.</div><div class="tip">Tuzak: Yarı danışmanlı öğrenmede az etiketli veri ve uzman düzeltmesi vardır; hazır model şart değildir.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">3. soru, 2. hafta</div><h3>Örneklem sayısı</h3>
+<p class="q">Bir kavram öğrenme probleminde 4 öznitelik var; alabildikleri değer sayıları 3, 3, 2 ve 2. Kaç farklı örneklem vardır?</p>
+<button class="opt" data-ok>A) 36</button><button class="opt">B) 400</button><button class="opt">C) 145</button><button class="opt">D) 81</button><button class="opt">E) 10</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 36</b>
+3 × 3 × 2 × 2 = 36</div><div class="tip">Tuzak: 10 bulan çarpmak yerine toplamıştır. 400 sözdizimsel hipotez sayısıdır.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">4. soru, 2. hafta</div><h3>Sözdizimsel hipotez sayısı</h3>
+<p class="q">3 öznitelik var; değer sayıları 4, 2 ve 3. Sözdizimsel olarak farklı kaç hipotez yazılabilir?</p>
+<button class="opt">A) 61</button><button class="opt">B) 45</button><button class="opt">C) 60</button><button class="opt" data-ok>D) 120</button><button class="opt">E) 24</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 120</b>
+Her özniteliğe "?" ve "∅" eklenir: (4 + 2) × (2 + 2) × (3 + 2) = 6 × 4 × 5 = 120</div><div class="tip">Tuzak: 24 örneklem sayısıdır. 61 anlamsal hipotez sayısıdır.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">5. soru, 2. hafta</div><h3>Anlamsal hipotez sayısı</h3>
+<p class="q">Değer sayıları 3, 3, 2 ve 2 olan 4 öznitelik için anlamsal olarak farklı kaç hipotez vardır?</p>
+<button class="opt">A) 144</button><button class="opt">B) 400</button><button class="opt">C) 36</button><button class="opt">D) 37</button><button class="opt" data-ok>E) 145</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 145</b>
+"∅" içeren bütün hipotezler tek hipotez sayılır.
+1 + (3 + 1)(3 + 1)(2 + 1)(2 + 1) = 1 + 144 = 145</div><div class="tip">Tuzak: 144 bulan, hiçbir kaydı kabul etmeyen tek hipotezi eklemeyi unutmuştur.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">6. soru, 2. hafta</div><h3>Hipotez hangi kaydı kabul eder?</h3>
+<p class="q">Sıra: Gökyüzü, Sıcaklık, Nem, Rüzgâr. h = &lt;Güneşli, ?, Normal, ?&gt; hangi kayda Evet der?</p>
+<button class="opt" data-ok>A) &lt;Güneşli, Soğuk, Normal, Kuvvetli&gt;</button><button class="opt">B) &lt;Güneşli, Ilık, Yüksek, Zayıf&gt;</button><button class="opt">C) &lt;Güneşli, Soğuk, Yüksek, Kuvvetli&gt;</button><button class="opt">D) &lt;Bulutlu, Sıcak, Normal, Zayıf&gt;</button><button class="opt">E) &lt;Yağmurlu, Ilık, Normal, Zayıf&gt;</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) &lt;Güneşli, Soğuk, Normal, Kuvvetli&gt;</b>
+Gökyüzü Güneşli ve Nem Normal olmalı. Sıcaklık ile Rüzgâr serbesttir.</div><div class="tip">Tuzak: "?" her değeri kabul eder. Hanelerin sırası önemlidir: 1. hane Gökyüzü, 3. hane Nem.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">7. soru, 3. hafta</div><h3>Find-S</h3>
+<p class="q">Sırayla gelen kayıtlar:
+&lt;Güneşli, Ilık, Normal, Kuvvetli&gt; Evet
+&lt;Güneşli, Ilık, Yüksek, Kuvvetli&gt; Evet
+&lt;Yağmurlu, Soğuk, Yüksek, Kuvvetli&gt; Hayır
+&lt;Güneşli, Ilık, Yüksek, Zayıf&gt; Evet
+Find-S hangi hipotezi bulur?</p>
+<button class="opt" data-ok>A) &lt;Güneşli, Ilık, ?, ?&gt;</button><button class="opt">B) &lt;Güneşli, Ilık, ?, Kuvvetli&gt;</button><button class="opt">C) &lt;Güneşli, Ilık, Yüksek, ?&gt;</button><button class="opt">D) &lt;Güneşli, ?, ?, ?&gt;</button><button class="opt">E) &lt;?, ?, ?, ?&gt;</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) &lt;Güneşli, Ilık, ?, ?&gt;</b>
+1. kayıt: &lt;Güneşli, Ilık, Normal, Kuvvetli&gt;
+2. kayıt: Nem farklı → &lt;Güneşli, Ilık, ?, Kuvvetli&gt;
+3. kayıt Hayır → atlanır
+4. kayıt: Rüzgâr farklı → &lt;Güneşli, Ilık, ?, ?&gt;</div><div class="tip">Tuzak: &lt;?, ?, ?, ?&gt; bulan negatif kaydı da hesaba katmıştır. Bir hane "?" olunca geri dönmez.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">8. soru, 3. hafta</div><h3>Aday elemede negatif örnek</h3>
+<p class="q">Aday elemede negatif bir örnek geldi ve G sınırındaki bir hipotez onu kabul ediyor. Ne yapılır?</p>
+<button class="opt">A) S, örneği kabul edecek kadar genelleştirilir.</button><button class="opt">B) Örnek göz ardı edilir.</button><button class="opt">C) G daha da genelleştirilir.</button><button class="opt">D) S ile G yer değiştirir.</button><button class="opt" data-ok>E) G, örneği reddedecek kadar özelleştirilir.</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) G, örneği reddedecek kadar özelleştirilir.</b>
+Negatif örnekte G özelleşir, pozitif örnekte S genelleşir. Yeni G, S ile çelişmemelidir.</div><div class="tip">Tuzak: Negatif örneği göz ardı eden Find-S'dir, aday eleme değildir.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">9. soru, 3. hafta</div><h3>Versiyon uzayıyla oylama</h3>
+<p class="q">Versiyon uzayında 6 hipotez var. Yeni kayda 4'ü Evet, 2'si Hayır diyor. Sonuç nedir?</p>
+<button class="opt">A) Eşitlik; ağırlıklandırma gerekir</button><button class="opt" data-ok>B) Oy birliği yok; çoğunlukla Evet</button><button class="opt">C) Oy birliğiyle Evet</button><button class="opt">D) Çoğunlukla Hayır</button><button class="opt">E) Versiyon uzayı boştur</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) Oy birliği yok; çoğunlukla Evet</b>
+4 &gt; 2 olduğu için çoğunluk Evet der. Oy birliği için 6 hipotezin de aynı kararı vermesi gerekir.</div><div class="tip">Tuzak: Ağırlıklandırma eşitlikte (3'e 3) gündeme gelir.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">10. soru, 3. hafta</div><h3>Hangisi daha genel?</h3>
+<p class="q">h1 = &lt;Güneşli, ?, ?, Kuvvetli&gt;, h2 = &lt;Güneşli, ?, ?, ?&gt;, h3 = &lt;?, ?, Normal, ?&gt;. Hangisi doğrudur?</p>
+<button class="opt">A) h3, h1'den daha geneldir.</button><button class="opt" data-ok>B) h2, h1'den daha geneldir.</button><button class="opt">C) Üçü de eşit geneldir.</button><button class="opt">D) h1, h2'den daha geneldir.</button><button class="opt">E) h2, h3'ten daha geneldir.</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) h2, h1'den daha geneldir.</b>
+h1'in kabul ettiği her kaydı h2 de kabul eder, üstüne Rüzgâr'ı serbest bırakır.
+h3 farklı bir özniteliğe kriter koyduğu için h1 ve h2 ile sıralanamaz.</div><div class="tip">Tuzak: Yalnızca "?" saymak yetmez: h3'te üç "?" var ama h1'in kabul ettiği her kaydı kabul etmez.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">11. soru, 4. hafta</div><h3>En düşük entropi</h3>
+<p class="q">14 kayıtlık düğümlerden hangisinin entropisi en düşüktür?</p>
+<button class="opt">A) 9 Evet, 5 Hayır</button><button class="opt">B) 6 Evet, 8 Hayır</button><button class="opt">C) 7 Evet, 7 Hayır</button><button class="opt" data-ok>D) 12 Evet, 2 Hayır</button><button class="opt">E) 10 Evet, 4 Hayır</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 12 Evet, 2 Hayır</b>
+Tek sınıfa en yakın dağılım en düşük entropiyi verir: 12'ye 2.
+7'ye 7 dağılımın entropisi 1'dir.</div><div class="tip">Tuzak: Logaritma hesabı gerekmez, dengesiz dağılımı ara.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">12. soru, 4. hafta</div><h3>Bilgi kazancı</h3>
+<p class="q">8 kayıtta 4 Evet, 4 Hayır var (entropi 1). Bir öznitelik kayıtları ikiye ayırıyor: 3 kayıtlık dalın entropisi 0, 5 kayıtlık dalın entropisi 0,72. Bilgi kazancı kaçtır?</p>
+<button class="opt" data-ok>A) 0,55</button><button class="opt">B) 0,45</button><button class="opt">C) 0,64</button><button class="opt">D) 0,28</button><button class="opt">E) 0,72</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 0,55</b>
+Ağırlıklı entropi = (3/8) × 0 + (5/8) × 0,72 = 0,45
+Kazanç = 1 − 0,45 = 0,55</div><div class="tip">Tuzak: 0,45 kazanç değil, bölünme sonrası entropidir. 0,64 bulan düz ortalama almıştır.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">13. soru, 4. hafta</div><h3>Kök seçimi</h3>
+<p class="q">S kümesinin entropisi 0,94. Bölünme sonrası ağırlıklı entropiler: Yaş 0,82, Gelir 0,63, Meslek 0,67. Kök hangisi olur, kazancı kaçtır?</p>
+<button class="opt">A) Yaş; 0,82</button><button class="opt">B) Gelir; 0,63</button><button class="opt">C) Meslek; 0,27</button><button class="opt" data-ok>D) Gelir; 0,31</button><button class="opt">E) Yaş; 0,12</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) Gelir; 0,31</b>
+Kazançlar: Yaş 0,12; Gelir 0,31; Meslek 0,27
+En yüksek kazanç Gelir'de.</div><div class="tip">Tuzak: En düşük ağırlıklı entropi ile en yüksek kazanç aynı seçimi verir. 0,63 kazanç değildir.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">14. soru, 4. hafta</div><h3>Alt dalda ağırlık</h3>
+<p class="q">14 kayıtlık veride Güneşli dalına 5 kayıt düştü. Bu 5 kaydın 3'ünde Nem = Yüksek. Bu dalda Nem'in kazancı hesaplanırken Yüksek değerinin ağırlığı kaçtır?</p>
+<button class="opt">A) 3/9</button><button class="opt" data-ok>B) 3/5</button><button class="opt">C) 2/5</button><button class="opt">D) 3/14</button><button class="opt">E) 5/14</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 3/5</b>
+Alt dalda yalnızca o dala düşen 5 kayıt kullanılır.
+Ağırlık = 3 / 5</div><div class="tip">Tuzak: 3/14 bulan bütün veri kümesini paydaya yazmıştır.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">15. soru, 5. hafta</div><h3>Karar verme hızı</h3>
+<p class="q">3 milyon kayıt ve 11 kategorik öznitelikle karar ağacı kuruldu. Yeni kayıt en çok kaç testle sınıflandırılır?</p>
+<button class="opt" data-ok>A) 11</button><button class="opt">B) 121</button><button class="opt">C) 3.000.000</button><button class="opt">D) 33</button><button class="opt">E) 22</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 11</b>
+Bir yolda her öznitelik en çok bir kez test edilir.
+En büyük yükseklik = öznitelik sayısı = 11</div><div class="tip">Tuzak: Kayıt sayısı eğitim süresini etkiler, tahmin hızını etkilemez.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">16. soru, 5. hafta</div><h3>Aşırı öğrenmenin başladığı yer</h3>
+<p class="q">Düğüm sayısı: eğitim / test doğruluğu
+5: %78 / %74
+10: %85 / %80
+20: %91 / %83
+30: %96 / %79
+40: %99 / %72
+Hangi ağaç seçilmelidir?</p>
+<button class="opt">A) 30 düğümlü</button><button class="opt">B) 5 düğümlü</button><button class="opt">C) 10 düğümlü</button><button class="opt">D) 40 düğümlü</button><button class="opt" data-ok>E) 20 düğümlü</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 20 düğümlü</b>
+Test doğruluğu 20 düğümde en yüksek (%83). Sonrasında eğitim artarken test düşüyor: aşırı öğrenme.</div><div class="tip">Tuzak: 40 düğümü seçen eğitim doğruluğuna bakmıştır. Önemli olan test doğruluğudur.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">17. soru, 5. hafta</div><h3>Kural budaması</h3>
+<p class="q">Kural: Gökyüzü = Güneşli VE Nem = Yüksek → Hayır. Doğrulama doğruluğu 0,82. Nem şartı silinirse 0,76, Gökyüzü şartı silinirse 0,85 oluyor. Ne yapılır?</p>
+<button class="opt">A) Kurala yeni şart eklenir.</button><button class="opt">B) İki şart da silinir.</button><button class="opt" data-ok>C) Gökyüzü şartı silinir.</button><button class="opt">D) Nem şartı silinir.</button><button class="opt">E) Kural olduğu gibi kalır.</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) Gökyüzü şartı silinir.</b>
+0,85 &gt; 0,82 → Gökyüzü şartını silmek doğruluğu artırır.
+0,76 &lt; 0,82 → Nem şartını silmek düşürür.</div><div class="tip">Tuzak: Karar eğitim verisine göre değil, doğrulama kümesine göre verilir.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">18. soru, 6. hafta</div><h3>Çok değişkenli tahmin</h3>
+<p class="q">h(x) = 4 + 2x₁ − 3x₂ modelinde x₁ = 5, x₂ = 2 için tahmin kaçtır?</p>
+<button class="opt" data-ok>A) 8</button><button class="opt">B) 4</button><button class="opt">C) 20</button><button class="opt">D) 14</button><button class="opt">E) 3</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 8</b>
+4 + 2 × 5 − 3 × 2 = 4 + 10 − 6 = 8</div><div class="tip">Tuzak: 20 bulan eksi işaretini, 4 bulan sabit terimi kaçırmıştır.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">19. soru, 6. hafta</div><h3>Maliyet fonksiyonu</h3>
+<p class="q">Tahminler 3, 5, 8; gerçek değerler 2, 7, 8. J(θ) = ½ Σ(tahmin − gerçek)² kaçtır?</p>
+<button class="opt">A) 1,67</button><button class="opt">B) −0,5</button><button class="opt">C) 1,5</button><button class="opt" data-ok>D) 2,5</button><button class="opt">E) 5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 2,5</b>
+Hatalar: 1, −2, 0
+Kareler: 1, 4, 0 → toplam 5
+J = 5 / 2 = 2,5</div><div class="tip">Tuzak: 5 bulan ½ çarpanını unutmuştur. −0,5 bulan kare almamıştır.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">20. soru, 6. hafta</div><h3>LMS güncellemesi</h3>
+<p class="q">θ = 0,5, α = 0,1. Bir kayıtta x = 2, y = 3 ve h(x) = θ·x. Bir güncelleme sonunda θ kaç olur?</p>
+<button class="opt">A) 0,7</button><button class="opt" data-ok>B) 0,9</button><button class="opt">C) 0,1</button><button class="opt">D) 4,5</button><button class="opt">E) 1,3</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 0,9</b>
+h(x) = 0,5 × 2 = 1
+Hata = y − h(x) = 3 − 1 = 2
+θ = 0,5 + 0,1 × 2 × 2 = 0,9</div><div class="tip">Tuzak: 0,1 bulan hatayı ters çıkarmıştır. 0,7 bulan x ile çarpmayı unutmuştur.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">21. soru, 6. hafta</div><h3>Lojistik regresyonda sınıf</h3>
+<p class="q">Lojistik regresyonda z = −6 + 2x. x = 2 ve x = 5 için sınıflar nedir? (Eşik 0,5)</p>
+<button class="opt">A) x = 2: −1, x = 5: +1</button><button class="opt">B) x = 2: 0, x = 5: 0</button><button class="opt">C) x = 2: 1, x = 5: 0</button><button class="opt">D) x = 2: 1, x = 5: 1</button><button class="opt" data-ok>E) x = 2: 0, x = 5: 1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) x = 2: 0, x = 5: 1</b>
+x = 2: z = −2 &lt; 0 → sigmoid 0,5'ten küçük → 0
+x = 5: z = 4 &gt; 0 → sigmoid 0,5'ten büyük → 1</div><div class="tip">Tuzak: Sigmoid değerini hesaplamak gerekmez, z'nin işareti yeter. −1 / +1 DVM'nin çıktısıdır.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">22. soru, 7. hafta</div><h3>Yapay nöronun toplamı</h3>
+<p class="q">Girdiler 5 ve 2, ağırlıklar 0,4 ve −0,6, bias 0,2. Aktivasyondan önceki toplam kaçtır?</p>
+<button class="opt" data-ok>A) 1</button><button class="opt">B) 7</button><button class="opt">C) 0,8</button><button class="opt">D) 3,4</button><button class="opt">E) −0,8</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 1</b>
+0,4 × 5 + (−0,6) × 2 + 0,2 = 2 − 1,2 + 0,2 = 1</div><div class="tip">Tuzak: 0,8 bulan bias'ı, 3,4 bulan eksi işaretini unutmuştur.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">23. soru, 7. hafta</div><h3>Çok sınıflı DVM</h3>
+<p class="q">5 sınıflı bir problemde "1'e karşı hepsi" ve "1'e karşı 1" yaklaşımları kaçar model kurar?</p>
+<button class="opt">A) 5 ve 20</button><button class="opt" data-ok>B) 5 ve 10</button><button class="opt">C) 5 ve 25</button><button class="opt">D) 10 ve 5</button><button class="opt">E) 4 ve 10</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 5 ve 10</b>
+1'e karşı hepsi: K = 5
+1'e karşı 1: K(K − 1) / 2 = 5 × 4 / 2 = 10</div><div class="tip">Tuzak: 20 bulan her çifti iki kez saymıştır.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">24. soru, 7. hafta</div><h3>DVM kararı</h3>
+<p class="q">w = (2, −1), b = −3. x = (1, 4) noktası için wᵀx + b ve sınıf nedir?</p>
+<button class="opt">A) 5; sınıf +1</button><button class="opt">B) 3; sınıf +1</button><button class="opt" data-ok>C) −5; sınıf −1</button><button class="opt">D) −5; sınıf 0</button><button class="opt">E) −2; sınıf −1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) −5; sınıf −1</b>
+2 × 1 + (−1) × 4 − 3 = 2 − 4 − 3 = −5
+Sonuç negatif → −1</div><div class="tip">Tuzak: DVM 0/1 değil, +1/−1 üretir. −2 bulan b'yi eklememiştir.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">25. soru, 7. hafta</div><h3>Giriş katmanı</h3>
+<p class="q">Tabloda 12 öznitelik ve bir sınıf sütunu var. Yapay sinir ağının giriş katmanında kaç nöron olur?</p>
+<button class="opt">A) 24</button><button class="opt">B) 13</button><button class="opt">C) 6</button><button class="opt" data-ok>D) 12</button><button class="opt">E) 1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 12</b>
+Giriş nöronu sayısı = öznitelik sayısı = 12</div><div class="tip">Tuzak: 13 bulan sınıf sütununu da girdi saymıştır. Sınıf, ağın çıktısıdır.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">26. soru, 8. hafta</div><h3>Bayes ile test sonucu</h3>
+<p class="q">Hastalığın oranı 0,02. Test hastada 0,90, sağlıklıda 0,05 olasılıkla pozitif. Testi pozitif çıkan kişinin hasta olma olasılığı yaklaşık kaçtır?</p>
+<button class="opt">A) 0,73</button><button class="opt" data-ok>B) 0,27</button><button class="opt">C) 0,9</button><button class="opt">D) 0,02</button><button class="opt">E) 0,018</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 0,27</b>
+Hasta: 0,90 × 0,02 = 0,018
+Sağlıklı: 0,05 × 0,98 = 0,049
+0,018 / (0,018 + 0,049) = 0,018 / 0,067 ≈ 0,27</div><div class="tip">Tuzak: 0,9 bulan P(+|hasta) ile P(hasta|+) değerlerini karıştırmıştır. 0,018 henüz olasılığa çevrilmemiş skordur.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">27. soru, 8. hafta</div><h3>Skoru olasılığa çevirme</h3>
+<p class="q">Naive Bayes skorları: Evet 0,012, Hayır 0,036. Olasılıkları kaçtır?</p>
+<button class="opt">A) Evet 0,012, Hayır 0,036</button><button class="opt">B) Evet 0,75, Hayır 0,25</button><button class="opt">C) Evet 0,12, Hayır 0,36</button><button class="opt">D) Evet 0,33, Hayır 0,67</button><button class="opt" data-ok>E) Evet 0,25, Hayır 0,75</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) Evet 0,25, Hayır 0,75</b>
+Toplam = 0,012 + 0,036 = 0,048
+Evet = 0,012 / 0,048 = 0,25
+Hayır = 0,036 / 0,048 = 0,75</div><div class="tip">Tuzak: 0,33 bulan skorları toplama değil birbirine bölmüştür.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">28. soru, 8. hafta</div><h3>Naive Bayes kararı</h3>
+<p class="q">P(Evet) = 0,6, P(Hayır) = 0,4. P(Güneşli|Evet) = 0,2, P(Kuvvetli|Evet) = 0,3, P(Güneşli|Hayır) = 0,5, P(Kuvvetli|Hayır) = 0,6. Güneşli ve Kuvvetli bir gün için karar nedir?</p>
+<button class="opt">A) Hayır (0,3 &gt; 0,06)</button><button class="opt" data-ok>B) Hayır (0,12 &gt; 0,036)</button><button class="opt">C) Evet (0,12 &gt; 0,036)</button><button class="opt">D) Evet (0,6 &gt; 0,4)</button><button class="opt">E) Hayır (1,1 &gt; 0,5)</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) Hayır (0,12 &gt; 0,036)</b>
+Evet: 0,6 × 0,2 × 0,3 = 0,036
+Hayır: 0,4 × 0,5 × 0,6 = 0,12
+Büyük olan Hayır.</div><div class="tip">Tuzak: 0,3 ve 0,06 bulan önsel olasılıkla çarpmayı unutmuştur.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">29. soru, 8. hafta</div><h3>m-tahmini</h3>
+<p class="q">Bir öznitelik değeri 8 kayıtlık sınıfta hiç görülmemiş (n_c = 0). m = 3 ve p = 1/3 ise düzeltilmiş olasılık yaklaşık kaçtır?</p>
+<button class="opt">A) 0</button><button class="opt">B) 0,38</button><button class="opt">C) 0,27</button><button class="opt">D) 0,13</button><button class="opt" data-ok>E) 0,09</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 0,09</b>
+(n_c + m·p) / (n + m) = (0 + 3 × 1/3) / (8 + 3) = 1 / 11 ≈ 0,09</div><div class="tip">Tuzak: 0 bırakılırsa bütün çarpım 0 olur. 0,13 bulan paydaya m'yi eklememiştir (1 / 8).</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">30. soru, 9. hafta</div><h3>Duyarlılık ve kesinlik</h3>
+<p class="q">TP = 40, FN = 10, FP = 20, TN = 130. Duyarlılık ve kesinlik sırasıyla kaçtır?</p>
+<button class="opt">A) 0,8 ve 0,87</button><button class="opt">B) 0,67 ve 0,8</button><button class="opt" data-ok>C) 0,8 ve 0,67</button><button class="opt">D) 0,87 ve 0,85</button><button class="opt">E) 0,85 ve 0,67</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 0,8 ve 0,67</b>
+Duyarlılık = TP / (TP + FN) = 40 / 50 = 0,8
+Kesinlik = TP / (TP + FP) = 40 / 60 ≈ 0,67</div><div class="tip">Tuzak: Duyarlılığın paydası gerçek pozitifler, kesinliğin paydası pozitif denilenlerdir.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">31. soru, 9. hafta</div><h3>Özgüllük ve doğruluk</h3>
+<p class="q">TP = 40, FN = 10, FP = 20, TN = 130. Özgüllük ve doğruluk sırasıyla yaklaşık kaçtır?</p>
+<button class="opt">A) 0,65 ve 0,85</button><button class="opt">B) 0,85 ve 0,87</button><button class="opt">C) 0,87 ve 0,8</button><button class="opt" data-ok>D) 0,87 ve 0,85</button><button class="opt">E) 0,8 ve 0,85</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 0,87 ve 0,85</b>
+Özgüllük = TN / (TN + FP) = 130 / 150 ≈ 0,87
+Doğruluk = (40 + 130) / 200 = 0,85</div><div class="tip">Tuzak: 0,65 bulan TN'yi bütün kayıtlara bölmüştür.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">32. soru, 9. hafta</div><h3>F1 ölçütü</h3>
+<p class="q">Kesinlik 0,5, hatırlama 0,75. F1 kaçtır?</p>
+<button class="opt">A) 0,375</button><button class="opt">B) 0,625</button><button class="opt">C) 0,3</button><button class="opt" data-ok>D) 0,6</button><button class="opt">E) 1,25</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 0,6</b>
+F1 = 2 × 0,5 × 0,75 / (0,5 + 0,75) = 0,75 / 1,25 = 0,6</div><div class="tip">Tuzak: 0,625 aritmetik ortalamadır. F1 harmonik ortalamadır ve küçük olana daha yakındır.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">33. soru, 9. hafta</div><h3>Yanıltan doğruluk</h3>
+<p class="q">1.000 kayıttan 20'si hasta. Model herkese "sağlıklı" diyor. Doğruluk ve duyarlılık kaçtır?</p>
+<button class="opt">A) 0,98 ve 0,98</button><button class="opt">B) 0,5 ve 0,02</button><button class="opt">C) 0,98 ve 1</button><button class="opt" data-ok>D) 0,98 ve 0</button><button class="opt">E) 0,02 ve 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 0,98 ve 0</b>
+Doğruluk = 980 / 1.000 = 0,98
+Duyarlılık = TP / (TP + FN) = 0 / 20 = 0</div><div class="tip">Tuzak: Doğruluk yüksek ama hiçbir hasta bulunamadı. Sınıf dengesizliğinde duyarlılık ve özgüllüğe ayrı bak.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">34. soru, 9. hafta</div><h3>K-katlı çapraz doğrulama</h3>
+<p class="q">600 kayıt 10 katlı çapraz doğrulamaya giriyor. Her turda test ve eğitim kaçar kayıttır, kaç tur yapılır?</p>
+<button class="opt">A) 10 test, 590 eğitim, 60 tur</button><button class="opt">B) 60 test, 540 eğitim, 1 tur</button><button class="opt">C) 60 test, 600 eğitim, 10 tur</button><button class="opt" data-ok>D) 60 test, 540 eğitim, 10 tur</button><button class="opt">E) 540 test, 60 eğitim, 10 tur</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 60 test, 540 eğitim, 10 tur</b>
+Parça = 600 / 10 = 60
+Her turda 1 parça test, 9 parça (540) eğitim
+Her parça bir kez test olur → 10 tur</div><div class="tip">Tuzak: K = 600 seçilseydi leave-one-out olurdu: her turda 1 kayıt test edilir.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">35. soru, 10. hafta</div><h3>K-ortalamalarda bir adım</h3>
+<p class="q">Tek boyutlu veriler: 2, 3, 4, 10, 12, 20. Merkezler 3 ve 11. Bir iterasyon sonunda yeni merkezler kaç olur?</p>
+<button class="opt" data-ok>A) 3 ve 14</button><button class="opt">B) 4,75 ve 16</button><button class="opt">C) 3 ve 11</button><button class="opt">D) 9 ve 42</button><button class="opt">E) 3 ve 12</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 3 ve 14</b>
+3'e yakın: 2, 3, 4 → 9 / 3 = 3
+11'e yakın: 10, 12, 20 → 42 / 3 = 14</div><div class="tip">Tuzak: 12 ortancadır. K-ortalamalar aritmetik ortalama alır; 20 değeri merkezi kendine çeker.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">36. soru, 10. hafta</div><h3>İşlem sayısı</h3>
+<p class="q">5.000 veri, 4 küme, 30 iterasyon için K-ortalamaların n·k·i işlem sayısı kaçtır?</p>
+<button class="opt">A) 20.000</button><button class="opt">B) 5.034</button><button class="opt" data-ok>C) 600.000</button><button class="opt">D) 150.000</button><button class="opt">E) 6.000.000</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 600.000</b>
+5.000 × 4 × 30 = 600.000</div><div class="tip">Tuzak: 20.000 bulan iterasyonu, 150.000 bulan küme sayısını unutmuştur.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">37. soru, 10. hafta</div><h3>Normalizasyon</h3>
+<p class="q">Özniteliğin en küçük değeri 10, en büyük değeri 60. 25 değeri [0, 1] aralığında kaçtır?</p>
+<button class="opt" data-ok>A) 0,3</button><button class="opt">B) 0,25</button><button class="opt">C) 0,42</button><button class="opt">D) 0,5</button><button class="opt">E) 0,7</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 0,3</b>
+(25 − 10) / (60 − 10) = 15 / 50 = 0,3</div><div class="tip">Tuzak: 0,42 bulan 25'i 60'a bölmüş, en küçük değeri çıkarmamıştır.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">38. soru, 11. hafta</div><h3>Ortalama mı, medoid mi?</h3>
+<p class="q">Bir kümede 1, 2, 3, 4 ve 50 var. K-ortalamaların merkezi ile K-medoids'in merkezi (toplam uzaklığı en az olan gerçek veri) kaçtır?</p>
+<button class="opt">A) 12 ve 50</button><button class="opt">B) 3 ve 12</button><button class="opt">C) 12 ve 4</button><button class="opt">D) 3 ve 3</button><button class="opt" data-ok>E) 12 ve 3</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 12 ve 3</b>
+Ortalama = 60 / 5 = 12
+Toplam uzaklıklar: 2 → 52, 3 → 51, 4 → 52
+En azı 3 → medoid 3</div><div class="tip">Tuzak: 50 uç değerdir: ortalamayı 12'ye çeker, medoidi neredeyse etkilemez. 12 kümede olmayan bir değerdir.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">39. soru, 11. hafta</div><h3>Kümeler arası uzaklık</h3>
+<p class="q">C1 = {1, 3}, C2 = {8, 10} (tek boyut). MIN, MAX ve grup ortalama uzaklıkları sırasıyla kaçtır?</p>
+<button class="opt">A) 9; 5; 7</button><button class="opt">B) 5; 9; 28</button><button class="opt" data-ok>C) 5; 9; 7</button><button class="opt">D) 5; 9; 14</button><button class="opt">E) 7; 9; 5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 5; 9; 7</b>
+Çiftler: 1-8: 7, 1-10: 9, 3-8: 5, 3-10: 7
+MIN = 5, MAX = 9
+Grup ortalama = 28 / 4 = 7</div><div class="tip">Tuzak: 28 toplamdır; çift sayısına (2 × 2) bölünmelidir.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">40. soru, 11. hafta</div><h3>Yakınlık matrisi</h3>
+<p class="q">15 veriyle başlayan aglomeratif kümelemede 6. birleştirmeden sonra matris kaça kaçtır?</p>
+<button class="opt">A) 6 × 6</button><button class="opt">B) 10 × 10</button><button class="opt">C) 8 × 8</button><button class="opt">D) 15 × 15</button><button class="opt" data-ok>E) 9 × 9</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 9 × 9</b>
+15 − 6 = 9 küme → 9 × 9</div><div class="tip">Tuzak: Her birleştirme küme sayısını yalnızca 1 azaltır.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">41. soru, 12. hafta</div><h3>DBSCAN nokta türleri</h3>
+<p class="q">Noktalar: 1; 2; 3; 4,2; 8. ε = 1,5 ve MinPts = 3 (noktanın kendisi sayılır). Kaç merkez, sınır ve gürültü noktası vardır?</p>
+<button class="opt">A) 3 merkez, 1 sınır, 1 gürültü</button><button class="opt" data-ok>B) 2 merkez, 2 sınır, 1 gürültü</button><button class="opt">C) 1 merkez, 3 sınır, 1 gürültü</button><button class="opt">D) 2 merkez, 1 sınır, 2 gürültü</button><button class="opt">E) 4 merkez, 0 sınır, 1 gürültü</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 2 merkez, 2 sınır, 1 gürültü</b>
+2: {1; 2; 3} → merkez
+3: {2; 3; 4,2} → merkez
+1 ve 4,2: 2'şer nokta, ama komşuları merkez → sınır
+8: tek başına → gürültü</div><div class="tip">Tuzak: Sınır noktasını gürültü sayma: önce komşuları arasında merkez var mı diye bak.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">42. soru, 12. hafta</div><h3>Basit küme sayısı kuralı</h3>
+<p class="q">800 veri için k ≈ √(n / 2) kuralı kaç küme önerir?</p>
+<button class="opt">A) 400</button><button class="opt">B) 28</button><button class="opt">C) 40</button><button class="opt">D) 10</button><button class="opt" data-ok>E) 20</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 20</b>
+√(800 / 2) = √400 = 20</div><div class="tip">Tuzak: 28 bulan 2'ye bölmeyi unutmuştur (√800). 400 bulan karekök almamıştır.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">43. soru, 12. hafta</div><h3>Gerçek hata</h3>
+<p class="q">Eşit olasılıklı 100 örneğin 5'inde hipotez Evet, hedef kavram Hayır; 3'ünde hipotez Hayır, hedef kavram Evet diyor. Gerçek hata kaçtır?</p>
+<button class="opt">A) 0,92</button><button class="opt">B) 0,05</button><button class="opt">C) 0,03</button><button class="opt">D) 0,02</button><button class="opt" data-ok>E) 0,08</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 0,08</b>
+Gerçek hata, hipotez ile hedef kavramın örtüşmediği bölgedir.
+(5 + 3) / 100 = 0,08</div><div class="tip">Tuzak: İki yöndeki uyuşmazlık da hatadır, birbirinden çıkarılmaz. 0,92 uyuşan orandır.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">44. soru, 13. hafta</div><h3>Boosting'in ilk ağırlığı</h3>
+<p class="q">250 kayıtlık eğitim verisinde boosting başlarken her kaydın ağırlığı kaçtır?</p>
+<button class="opt">A) 1</button><button class="opt">B) 0,04</button><button class="opt">C) 0,5</button><button class="opt" data-ok>D) 0,004</button><button class="opt">E) 0,0025</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 0,004</b>
+İlk ağırlık = 1 / d = 1 / 250 = 0,004</div><div class="tip">Tuzak: Başta bütün kayıtlar eşittir. Ağırlık yalnızca yanlış sınıflananlarda sonradan artar.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">45. soru, 13. hafta</div><h3>Bagging çıktısını birleştirme</h3>
+<p class="q">Beş model sayısal tahminde 10, 12, 11, 13, 14 veriyor. Sınıf tahmininde Evet, Hayır, Evet, Evet, Hayır diyorlar. Bagging sonuçları nedir?</p>
+<button class="opt">A) 60 ve Evet</button><button class="opt">B) 12 ve Hayır</button><button class="opt">C) 11 ve Evet</button><button class="opt">D) 14 ve Evet</button><button class="opt" data-ok>E) 12 ve Evet</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 12 ve Evet</b>
+Sayısal çıktı: ortalama = 60 / 5 = 12
+Sınıf çıktısı: oylama, 3'e 2 → Evet</div><div class="tip">Tuzak: Sayıda ortalama, sınıfta oylama kullanılır.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">46. soru, 13. hafta</div><h3>PAC parametreleri</h3>
+<p class="q">ε = 0,05 ve δ = 0,10 ile PAC öğrenme ne söz verir?</p>
+<button class="opt" data-ok>A) En az %90 olasılıkla hata en fazla %5</button><button class="opt">B) En az %10 olasılıkla hata en fazla %5</button><button class="opt">C) Her zaman hata en fazla %5</button><button class="opt">D) En az %95 olasılıkla hata en fazla %10</button><button class="opt">E) En az %90 olasılıkla hata sıfır</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) En az %90 olasılıkla hata en fazla %5</b>
+ε izin verilen hatadır: %5
+δ başarısız olma olasılığıdır: %10 → başarı olasılığı en az 1 − 0,10 = %90</div><div class="tip">Tuzak: ε ile δ'nın yerini karıştırma. PAC sıfır hata beklemez.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">47. soru, 13. hafta</div><h3>Yerine koyarak örnekleme</h3>
+<p class="q">Eğitim kümesi D = {1, 2, 3, 4, 5}. Bagging, yerine koyarak aynı büyüklükte alt küme çekiyor. Hangisi böyle bir alt küme olabilir?</p>
+<button class="opt">A) 1, 2, 3, 4, 6</button><button class="opt" data-ok>B) 2, 2, 4, 5, 1</button><button class="opt">C) 1, 1, 2, 3, 4, 5</button><button class="opt">D) 1, 3, 3, 5</button><button class="opt">E) 0, 1, 2, 3, 4</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 2, 2, 4, 5, 1</b>
+5 eleman çekilir, hepsi D'den gelir ve aynı eleman tekrar edebilir.
+2'nin iki kez gelmesi, 3'ün hiç gelmemesi normaldir.</div><div class="tip">Tuzak: Tekrar hata değildir; yerine koyarak çekmenin sonucudur. 6 ve 0 ise D'de yoktur.</div></details>
+</article>
+</main><script>
+/* ana sayfadaki "cevabı ve çözümüyle göster" ayarı; varsayılan açık */
+const solved=()=>{try{return localStorage.getItem("pu.solved")!=="0"}catch(e){return true}},SOLVED=solved();
+addEventListener("pageshow",e=>{if(e.persisted&&solved()!==SOLVED)location.reload()});
+const K="mo-uygulama-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),n=document.getElementById("n");
+let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const stat=()=>{if(SOLVED)return;const v=Object.values(s);n.textContent=`Çözülen ${v.length}/${C.length}, doğru ${v.filter(x=>x[1]).length}`};
+const paint=(c,i)=>{const b=[...c.querySelectorAll(".opt")],r=SOLVED?[-1,1]:s[i];b.forEach((x,k)=>{x.disabled=!!r;x.classList.toggle("ok",!!r&&"ok" in x.dataset);x.classList.toggle("no",!!r&&k===r[0]&&!r[1])});c.querySelector("details").open=!!r};
+C.forEach((c,i)=>{c.querySelectorAll(".opt").forEach((b,k)=>b.onclick=()=>{s[i]=[k,"ok" in b.dataset?1:0];save();paint(c,i);stat()});paint(c,i)});
+const filt=()=>C.forEach((c,i)=>c.hidden=w.value==="x"?!(s[i]&&!s[i][1]):!!w.value&&c.dataset.w!==w.value);
+w.onchange=filt;document.getElementById("reset").onclick=()=>{C.forEach((c,i)=>{if(!c.hidden){delete s[i];paint(c,i)}});save();stat()};
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));stat();
+if(SOLVED){document.getElementById("mode").innerHTML='Cevaplar ve çözümler açık. Kendin çözmek istersen <a href="../../">ana sayfadaki</a> ayarı kapat.';document.getElementById("reset").hidden=true;w.querySelector('[value="x"]').remove()}
+</script></body></html>
