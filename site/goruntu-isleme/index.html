@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Görüntü işleme dersi için konu özetleri, soru bankası, çözümlü işlem soruları ve deneme sınavları.">
+<title>Görüntü İşleme final çalışma sayfası</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--accbg:#e6f0fa;--ok:#13703a;--okbg:#e2f4e9;--no:#a82323;--nobg:#fbe7e7;--tip:#7a5200;--tipbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--accbg:#1c3148;--ok:#7fd6a0;--okbg:#17352a;--no:#f39a9a;--nobg:#40201f;--tip:#f0c667;--tipbg:#392e17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.2rem;margin:0 0 .6em}h3{font-size:1rem;margin:1em 0 .3em}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on,button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.mut{color:var(--mut);font-size:.92rem}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.exp{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.q{white-space:pre-wrap;font-variant-numeric:tabular-nums;font-weight:600}
+.tip{background:var(--tipbg);color:var(--tip);border-radius:8px;padding:8px 12px;margin:6px 0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.f{font-family:Consolas,monospace;font-size:.95rem}.scroll{overflow-x:auto}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;padding:4px 0}
+a{color:var(--acc)}
+@media print{nav,.row,button{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Görüntü İşleme final çalışma sayfası</h1>
+<div class="mut">13 konu özeti, soru bankası, çözümlü işlem soruları ve 20 soruluk denemeler. Resmî ders materyali değildir. <a href="../">Açık Akademi ana sayfa</a></div>
+<nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+"use strict";
+/* ---------- VERİ ---------- */
+const WEEKS=[
+["Dijital görüntüye giriş","",
+ ["CCD ve CMOS karşılaştırması.","Bit derinliği ve değer aralığı (4 bit → 0-15).","Retinada görüntü ters oluşur, beyne elektrik sinyali gider."],
+ ["CCD: düşük gürültü, yüksek duyarlılık, yavaş, pahalı (astronomi, tıp). CMOS: hızlı, ucuz, az güç, her pikselde transistör (telefon).","Örnekleme uzaysal çözünürlüğü, nicemleme bit derinliğini belirler. Az örnekleme aliasing, az nicemleme posterizasyon yapar.","Koniler renk ve parlak ışık, çubuklar düşük ışık ve çevresel görüş içindir.","Gri seviye siyah-beyaz değildir: binary yalnızca 0 ve 1 içerir.","Görüntü işleme iyileştirir ve ayırır; bilgisayarlı görü anlam çıkarır."]],
+["Histogram, eşitleme ve germe","",
+ ["L = 2^k ve aralık [0, L−1].","Histogramda X ekseni yoğunluk, Y ekseni o yoğunluktaki piksel sayısıdır.","Baskın kanal renk kayması demektir: R sıcak, B soğuk."],
+ ["Eşitleme: olasılık → CDF → (L−1) ile çarp → yuvarla. Doğrusal değildir.","Germe: min-max aralığını doğrusal olarak yayar.","Histogram piksellerin konumunu vermez.","Sola yığılma karanlık, sağa yığılma parlak, dar aralık düşük kontrast demektir.","Clipping: 0 veya 255 uçlarında yığılma ve detay kaybı."]],
+["Noktasal işlemler ve eşikleme","",
+ ["Negatif: 8 bitte 255'ten çıkar, 256'dan değil (160 → 95; 96 tuzak şık).","Otsu: otomatik eşik bulur, sınıflar arası varyansı maksimize eder.","Koyu görüntüyü aydınlatmak için logaritmik dönüşüm.","s = a·r + b: a kontrast, b parlaklık."],
+ ["Gama: γ < 1 aydınlatır, γ > 1 karartır.","log(1 + r): +1, log(0) tanımsızlığını önler.","Eşikte ≥ varsa T'ye eşit piksel 1 olur.","Eşitleme tekdüze dağılıma, eşleştirme seçilen hedef histograma yaklaştırır.","Klasik eşitleme gürültüyü büyütebilir; CLAHE yerel çalışır."]],
+["Piksel ilişkileri ve uzaklık","",
+ ["Öklid, Manhattan (D4), Chessboard (D8), Hamming uzaklıkları.","N4, N8 ve m-komşuluk terimleri.","Sınır pikseli: kendisi bölgede, en az bir komşusu arka planda."],
+ ["D4 = farkların toplamı, D8 = farkların en büyüğü. D8 ≤ De ≤ D4.","Çapraz komşunun Öklid uzaklığı √2 ≈ 1,41.","Komşuluk konuma, bitişiklik konum ve değere, bağlantılılık kesintisiz yola bakar.","8-bağlantılılık, 4-bağlantılılığa eşit veya daha az bileşen üretir.","m-komşuluk çapraz bağlantı belirsizliğini giderir."]],
+["İyileştirme ve konvolüsyon","",
+ ["3×3 konvolüsyon hesabı.","Medyan ve ortalama filtre hesabı.","Kernel 180° döner: aynı indisli elemanları doğrudan çarpmak için.","Uzamsal konvolüsyon = frekansta çarpım."],
+ ["Çift sayıda elemanda medyan, ortadaki iki değerin ortalamasıdır.","Bilateral: uzamsal yakınlık + yoğunluk benzerliği, kenar korur.","USM: I + (I − I_blur). High-boost: A·I − I_blur, A > 1.","Sobel orta katsayıda 2, Prewitt 1 kullanır.","Delta kernel (merkez 1, diğerleri 0) görüntüyü değiştirmez."]],
+["Frekans alanı, PSNR ve SSIM","",
+ ["Konvolüsyon teoremi: uzamsal konvolüsyon, frekansta çarpımdır.","fftshift düşük frekansları merkeze toplar.","Faz korunmazsa görüntü geri elde edilemez.","PSNR aynı olsa da SSIM farklı olabilir."],
+ ["Genlik enerji, faz yapı ve konum taşır.","Aliasing'i önlemek için önce alçak geçiren filtre, sonra örnekleme.","Homomorfik sıra: ln → DFT → H → IDFT → exp.","Ringing: keskin filtre. Banding: düşük bit. Clipping: sınır aşımı. Halo: aşırı keskinleştirme.","Wavelet konum ve frekansı birlikte tutar."]],
+["Uzamsal filtreleme ve HSV","",
+ ["RGB → HSV hesabı: formülü ve 0, 2, 4 katsayılarını ezberle.","Laplas yönsüzdür ve gürültüye duyarlıdır; önce Gauss uygulanır.","Sınır işleme (border handling) zorunludur."],
+ ["H: en büyük R ise +0, G ise +2, B ise +4; sonuç negatifse +360°.","Crop'ta her kenardan (k−1)/2 piksel gider.","Zero padding kenarlarda koyulaşma yapar; mirror en doğal sürekliliği verir.","Medyan doğrusal değildir ve tuz-biberde en iyisidir.","Sobel ve Prewitt 1. türev, Laplas 2. türevdir."]],
+["Frekansta filtreleme ve YUV","",
+ ["RGB → YUV dönüşümü matris çarpımıdır.","Butterworth: 1 / (1 + (D/D0)^(2n)).","n büyüdükçe ideal filtreye yaklaşır."],
+ ["İdeal: ringing var. Gauss: ringing yok. Butterworth: n ile ayarlanır.","LPF'de D0 küçüldükçe bulanıklık artar.","LPF yumuşatır, HPF kenarları vurgular.","Y parlaklık; U ve V renk farkıdır.","Sıra: FFT → fftshift → H ile çarp → ifftshift → IFFT."]],
+["Görüntü onarımı","",
+ ["Wiener filtresi bozulma ve gürültüyü birlikte ele alır.","Her hızlı değişim gürültü değildir, kenar da olabilir.","Düzenleştirme çözüme disiplin kazandırır.","Kör tersinleşimde hem görüntü hem PSF bilinmez."],
+ ["Bozulma modeli: g = h * f + η.","Ters filtre G/H, H küçükken gürültüyü büyütür.","Richardson-Lucy yinelemelidir; fazla iterasyon gürültü ve sahte detay üretir.","Tikhonov pürüzsüzleştirir, TV kenar korur, wavelet seyrek temsil kullanır.","Residual öğrenme: ağ gürültüyü tahmin eder."]],
+["Morfolojik işlemler","",
+ ["Aşındırma: küçük gürültüyü siler, ince bağı koparır.","Genişleme: kopuk parçayı birleştirir, küçük deliği kapatır.","Açma ve kapamanın sırası ve etkisi.","1×3 yapısal eleman gezdirme hesabı."],
+ ["Açma = aşındır → genişlet. Kapama = genişlet → aşındır.","Aşındırmada tam örtüşme, genişlemede en az bir örtüşme aranır.","Sınır = A − (A ⊖ B). Gradyan = (A ⊕ B) − (A ⊖ B).","Top-Hat = A − açma (parlak küçük yapı). Bottom-Hat = kapama − A (koyu küçük yapı).","Gri seviyede aşındırma min, genişleme max alır."]],
+["Renkli görüntü işleme","",
+ ["Kenar belirleme, segmentasyonun ön adımı.","İyileştirmeyi RGB'de değil, HSV/YCbCr/Lab'ın parlaklık kanalında yap.","Renk tek başına yeterli değildir; şekil, doku ve konumla kullanılır."],
+ ["Görünür ışık yaklaşık 380-780 nm.","RGB ekran ve kamera, CMYK baskı, Lab insan algısına en yakın.","Algılanan renk: ışık kaynağı + yüzey yansıtması + algılayıcı.","Ardışık kare farkı: |I2 − I1|.","Tek kanal gri görünür; kendi renginde göstermek için diğer iki kanal sıfırlanır."]],
+["Görüntü bölütleme","",
+ ["IoU ve Dice formülleri.","Yanlış bölütleme sonraki bütün aşamaları bozar.","Koşullar: kapsama, ayrıklık, bölge içi homojenlik, bölgeler arası farklılık."],
+ ["Dice, kısmi örtüşmede IoU'dan büyüktür: Dice = 2·IoU / (1 + IoU).","Benzerlik tabanlı: eşikleme, bölge büyütme, K-Means. Süreksizlik tabanlı: kenar, kontur.","Bölge büyütme tohum noktasından başlar.","Semantic sınıfı, instance her örneği ayrı maskeler.","Graf: düğüm piksel ya da bölge, kenar benzerlik ilişkisi."]],
+["Nesne tanıma","",
+ ["Metrikler (Accuracy, Precision, Recall, F1, IoU).","Doğruluk düşükse ağı değil ön işlemeyi iyileştir.","Zorluklar: ölçek, açı, aydınlatma, örtüşme.","Transformer (ViT, DETR) en güncel yaklaşım."],
+ ["Precision yanlış alarmı (FP), Recall kaçırılanı (FN) cezalandırır.","Dengesiz veride Accuracy yanıltır.","ReLU = max(0, x).","NMS: örtüşen kutulardan en yüksek skorluyu tutar.","CNN yerel, Transformer küresel ilişkide güçlüdür."]]
+];
+// [hafta, soru, [doğru, yanlış×4], açıklama]
+const Q=[
+[1,"CMOS sensörü CCD'den ayıran temel mimari özellik hangisidir?",["Her pikselde yerel transistörle okuma yapılması","Yükün pikseller boyunca tek çıkışa kaydırılması","Yalnızca kızılötesi ışığa duyarlı olması","Çalışmak için soğutma sistemi gerektirmesi","Görüntüyü film üzerinde kimyasal olarak saklaması"],"Yük kaydırma CCD'nin özelliğidir. CMOS her pikselde transistörle okur; bu yüzden hızlı, ucuz ve az güç tüketir."],
+[1,"Düşük gürültü ve yüksek duyarlılık istenen, hız ve maliyetin ikinci planda olduğu astronomi görüntülemesinde geleneksel tercih hangisidir?",["CCD","CMOS","Termal sensör","Ultrason algılayıcı","Webcam sensörü"],"CCD düşük gürültülü ve duyarlıdır; dezavantajı yavaş ve pahalı olmasıdır."],
+[1,"Bit derinliği aşırı düşürüldüğünde yumuşak ton geçişlerinin basamaklanmasına ne denir?",["Posterizasyon","Aliasing","Ringing","Halo","Moiré"],"Düşük nicemleme posterizasyon yapar. Aliasing ve Moiré yetersiz örneklemeden kaynaklanır."],
+[1,"İnsan gözünde görüntü oluşumu için hangisi doğrudur?",["Retinada ters oluşur, beyne elektrik sinyali olarak iletilir","Retinada düz oluşur, beyne elektrik sinyali olarak iletilir","Retinada ters oluşur, beyne ışık olarak iletilir","Korneada düz oluşur, beyne kimyasal olarak iletilir","Mercekte ters oluşur, beyne ışık olarak iletilir"],"Beyin, ters oluşan görüntüyü düz ve anlamlı hale getirir."],
+[1,"Düşük ışıkta ve çevresel görüşte görev yapan fotoreseptör hangisidir?",["Çubuklar","Koniler","Fovea","Kornea","Optik sinir"],"Koniler parlak ışıkta renkli görüş sağlar ve foveada yoğundur."],
+[1,"Aşağıdakilerden hangisi görüntü işlemeden çok bilgisayarlı görünün konusudur?",["Görüntüdeki nesnenin kedi olduğuna karar verme","Kontrast artırma","Gürültü giderme","Keskinleştirme","Histogram germe"],"Anlam çıkarma ve adlandırma bilgisayarlı görüye girer."],
+[1,"Girdisi görüntü, çıktısı kenar veya bölge gibi öznitelik olan işlemler hangi seviyededir?",["Orta seviye (mid-level)","Düşük seviye (low-level)","Yüksek seviye (high-level)","Donanım seviyesi","Edinim seviyesi"],"Low: görüntü → görüntü. Mid: görüntü → öznitelik. High: yorumlama."],
+[2,"Standart histogramda Y ekseni neyi gösterir?",["İlgili yoğunluktaki piksel sayısını","Piksel yoğunluk değerini","Pikselin satır konumunu","Görüntünün bit derinliğini","Kümülatif olasılığı"],"X yoğunluk değeri, Y o değere sahip piksel sayısıdır."],
+[2,"Histogram aşağıdaki bilgilerden hangisini VEREMEZ?",["Piksellerin görüntüdeki konumunu","Görüntünün genel parlaklığını","Kontrast genişliğini","Pozlama kusurunu","Bir yoğunluktaki piksel sayısını"],"Tamamen farklı iki görüntü aynı histograma sahip olabilir."],
+[2,"Histogram eşitleme hangi fonksiyona dayanır?",["Kümülatif dağılım fonksiyonu (CDF)","Gauss fonksiyonu","Nokta yayılım fonksiyonu (PSF)","Laplas operatörü","ReLU fonksiyonu"],"s = round((L−1)·CDF(r))."],
+[2,"Histogram germe ile eşitlemenin farkı için hangisi doğrudur?",["Germe doğrusaldır, eşitleme doğrusal değildir","Germe doğrusal değildir, eşitleme doğrusaldır","İkisi de doğrusaldır","Germe CDF kullanır, eşitleme min-max kullanır","Germe kontrastı azaltır, eşitleme artırır"],"Germe min-max aralığını esnetir; eşitleme CDF ile yeniden dağıtır."],
+[2,"Histogramı dar bir aralıkta toplanmış görüntü için ne söylenir?",["Düşük kontrastlıdır","Yüksek kontrastlıdır","Aşırı parlaktır","Mutlaka gürültülüdür","İkili görüntüdür"],"Geniş aralık yüksek kontrast demektir."],
+[2,"RGB histogramlarında B kanalı diğerlerinden belirgin biçimde baskınsa ne beklenir?",["Soğuk, mavimsi renk kayması","Sıcak, kızılımsı renk kayması","Dengeli beyaz","Posterizasyon","Gri tonlu görüntü"],"R baskınsa sıcak ve kızılımsı olur."],
+[2,"Normalize histogramdaki bütün değerlerin toplamı kaçtır?",["1","0","255","256","Piksel sayısı kadar"],"p(r) = n/N olasılıktır; toplamı 1'dir."],
+[3,"Koyu görüntülerdeki detayları görünür kılmak için hangi dönüşüm uygundur?",["Logaritmik dönüşüm","γ = 2,2 ile gama dönüşümü","b < 0 ile doğrusal dönüşüm","0 < a < 1 ile doğrusal dönüşüm","Yüksek T ile eşikleme"],"Log dönüşümü koyu tonları genişletir. γ > 1 ve b < 0 karartır."],
+[3,"Otsu yöntemi eşik değerini hangi ölçüte göre seçer?",["Sınıflar arası varyansı maksimize ederek","Sınıflar arası varyansı minimize ederek","Histogramın ortancasını alarak","En sık görülen yoğunluğu seçerek","Sabit 127 değerini kullanarak"],"Otsu eşiği otomatik belirler. Sınıflar arası varyansın maksimumu aranır."],
+[3,"s = c·log(1 + r) formülünde 1 eklenmesinin nedeni nedir?",["log(0) tanımsızlığını ve negatif sonucu önlemek","Görüntüyü bir ton karartmak","Kontrastı iki katına çıkarmak","Bit derinliğini artırmak","Dönüşümü doğrusal yapmak"],"r = 0 için log(0) tanımsız, 0 < r < 1 için log(r) negatiftir."],
+[3,"s = c·r^γ dönüşümünde (normalize r) γ = 0,4 seçilirse ne olur?",["Görüntü aydınlanır","Görüntü kararır","Görüntü değişmez","Görüntü ikili olur","Görüntünün negatifi oluşur"],"γ < 1 aydınlatır, γ > 1 karartır."],
+[3,"s = a·r + b dönüşümünde a = 1 ve b = 40 ise ne olur? (kırpılma yok)",["Parlaklık artar, kontrast değişmez","Kontrast artar, parlaklık değişmez","İkisi de artar","İkisi de azalır","Görüntü değişmez"],"b parlaklığı kaydırır; a = 1 farkları korur."],
+[3,"Histogram eşleştirmeyi (matching) eşitlemeden ayıran nedir?",["Seçilen bir hedef dağılıma uydurması","Dağılımı her zaman tekdüze yapması","CDF kullanmaması","Yalnızca ikili görüntüde çalışması","Komşu pikselleri kullanması"],"Eşitleme tekdüze dağılıma, eşleştirme hedef CDF'ye yaklaştırır."],
+[3,"Aydınlatmanın dengesiz olduğu bir belgede hangi eşikleme daha uygundur?",["Adaptif (yerel) eşikleme","Tek T ile global eşikleme","Negatif dönüşüm","T = 0 ile eşikleme","T = 255 ile eşikleme"],"Adaptif eşikleme her bölgeye ayrı T hesaplar."],
+[4,"Bir pikselin sınır pikseli sayılması için koşul nedir?",["Kendisi bölgede, en az bir komşusu arka planda olmalı","Kendisi arka planda, tüm komşuları bölgede olmalı","Tüm komşuları bölgede olmalı","Değeri 255 olmalı","Bölgenin merkezinde olmalı"],"Tüm komşuları bölgede olan piksel iç pikseldir."],
+[4,"N8 komşuluğundaki çapraz piksellerin merkeze Öklid uzaklığı kaçtır?",["√2","1","2","√3","1/2"],"√(1² + 1²) = √2 ≈ 1,41."],
+[4,"Yalnızca çapraz temas eden iki piksel grubu için hangisi doğrudur?",["4-bağlantılılıkta iki, 8-bağlantılılıkta bir bileşendir","4-bağlantılılıkta bir, 8-bağlantılılıkta iki bileşendir","İkisinde de iki bileşendir","İkisinde de bir bileşendir","Bileşen sayısı yoğunluğa göre belirlenir"],"8-bağlantılılık çapraz teması da bağ sayar."],
+[4,"İki pikselin hem komşu olması hem de aynı değer kümesinde bulunması hangi kavramdır?",["Bitişiklik","Komşuluk","Uzaklık","Kapalı sınır","Centroid"],"Komşuluk yalnızca konuma bakar."],
+[4,"m-komşuluğun tanımlanma amacı nedir?",["Çapraz bağlantılardaki belirsizliği gidermek","Uzaklığı negatif yapmak","Renk kanallarını ayırmak","Pencere boyutunu büyütmek","Gürültü eklemek"],"4 ve 8 komşuluk arasındaki yanlış çapraz bağları önler."],
+[4,"Hamming mesafesi hangi veriler arasında kullanılır?",["İkili (binary) diziler","Gerçel koordinatlar","HSV açıları","Fourier fazları","Gauss ağırlıkları"],"Aynı konumdaki farklı bitlerin sayısıdır."],
+[4,"Aynı iki nokta için hangi sıralama her zaman doğrudur?",["D8 ≤ De ≤ D4","D4 ≤ De ≤ D8","De ≤ D8 ≤ D4","D4 ≤ D8 ≤ De","De ≤ D4 ≤ D8"],"En büyük fark ≤ düz çizgi ≤ farkların toplamı."],
+[5,"Konvolüsyonda kernel neden 180° döndürülür?",["Aynı indisli elemanları doğrudan çarpabilmek için","Görüntüyü döndürmek için","Kernel boyutunu küçültmek için","Gürültüyü artırmak için","Kernel toplamını 1 yapmak için"],"Döndürme sonrası işlem Hadamard çarpımı ve toplamına dönüşür."],
+[5,"Merkezi 1, diğer elemanları 0 olan 3×3 kernel uygulanınca ne olur?",["Görüntü değişmez","Görüntü bulanıklaşır","Yalnızca kenarlar kalır","Görüntü tamamen siyah olur","Görüntünün negatifi oluşur"],"Bu, delta fonksiyonudur."],
+[5,"Bilateral filtre ağırlıklarını neye göre belirler?",["Uzamsal yakınlık ve yoğunluk benzerliği","Yalnızca uzamsal yakınlık","Yalnızca piksel sırası","Yalnızca frekans","Rastgele katsayılar"],"Yoğunluk farkı büyük olan kenarları bulanıklaştırmaz."],
+[5,"Unsharp masking formülü hangisidir?",["I + (I − I_blur)","I − (I − I_blur)","I_blur − I","I · I_blur","(I + I_blur) / 2"],"Detay maskesi (I − I_blur) orijinale eklenir."],
+[5,"Sobel çekirdeğinin Prewitt'ten farkı nedir?",["Orta satır veya sütunda 2 ağırlığı kullanması","İkinci türev kullanması","Yönsüz olması","Katsayı toplamının 1 olması","Yalnızca 5×5 olması"],"İkisi de 1. türev tabanlı ve yönlüdür."],
+[5,"Tuz-biber gürültüsü hangi gürültü sınıfına girer?",["Dürtü (impulse) gürültüsü","Periyodik gürültü","Gauss gürültüsü","Poisson gürültüsü","Nicemleme gürültüsü"],"Pikseller rastgele 0 ya da 255 olur."],
+[5,"Noktasal işlemlerin temel sınırlaması nedir?",["Komşuluk bilgisini kullanmaması","Çok yavaş olması","Yalnızca renkli görüntüde çalışması","Frekans dönüşümü gerektirmesi","Eğitim verisi istemesi"],"Tonları düzeltir ama yapıyı anlamaz."],
+[6,"Uzamsal alandaki konvolüsyon frekans alanında hangi işleme karşılık gelir?",["Çarpma","Toplama","Bölme","Türev alma","Konvolüsyon"],"f * h ⇔ F · H."],
+[6,"fftshift uygulandığında spektrumun merkezinde ne toplanır?",["Düşük frekanslar","Yüksek frekanslar","Yalnızca gürültü","Faz bilgisi","Kenar bilgisi"],"Merkezden uzaklaştıkça frekans artar."],
+[6,"Fourier dönüşümünde görüntünün yapı ve konum bilgisini hangi bileşen taşır?",["Faz","Genlik","DC bileşeni","Logaritma","Kesim frekansı"],"Genlik enerjiyi taşır."],
+[6,"PSNR değerleri aynı iki görüntünün algısal kalitesi neden farklı olabilir?",["PSNR yalnızca ortalama piksel hatasına baktığı için","PSNR yalnızca renge baktığı için","PSNR referans görüntü kullanmadığı için","SSIM her zaman PSNR'a eşit olduğu için","PSNR yalnızca kenarları ölçtüğü için"],"SSIM parlaklık, kontrast ve yapıyı hesaba katar."],
+[6,"Aliasing'i önlemek için küçültmede doğru sıra hangisidir?",["Önce alçak geçiren filtre, sonra örnekleme","Önce örnekleme, sonra alçak geçiren filtre","Önce yüksek geçiren filtre, sonra örnekleme","Önce örnekleme, sonra keskinleştirme","Yalnızca histogram eşitleme"],"Nyquist sınırını aşan frekanslar önce bastırılmalıdır."],
+[6,"Homomorfik filtrelemede logaritmanın görevi nedir?",["Aydınlatma ve yansıma çarpımını toplama çevirmek","Görüntüyü ikili yapmak","Fazı silmek","Örnekleme hızını artırmak","Görüntüyü döndürmek"],"ln f = ln i + ln r."],
+[6,"Aşırı keskinleştirme sonucu kenarların çevresinde oluşan parlak hale hangisidir?",["Halo","Banding","Clipping","Moiré","Posterizasyon"],"Banding düşük bitten, clipping sınır aşımından doğar."],
+[7,"RGB → HSV'de en büyük kanal B ise ton açısı formülünde parantez içine kaç eklenir?",["4","0","2","1","6"],"R → 0, G → 2, B → 4."],
+[7,"H açısı −30° çıkarsa sonuç ne yazılır?",["330°","30°","150°","210°","0°"],"Negatifse 360° eklenir."],
+[7,"Laplas filtresi için hangisi doğrudur?",["İkinci türev tabanlı ve yönsüzdür","Birinci türev tabanlı ve yönlüdür","İkinci türev tabanlı ve yönlüdür","Doğrusal olmayan bir filtredir","Alçak geçiren bir filtredir"],"Sobel ve Prewitt birinci türevdir ve yönlüdür."],
+[7,"Laplas'tan önce Gauss uygulanmasının nedeni nedir?",["İkinci türevin gürültüye çok duyarlı olması","Laplas'ın kenarları yok etmesi","Gauss'un kenarları keskinleştirmesi","Görüntü boyutunun küçülmesi","Laplas'ın yalnızca renkli görüntüde çalışması"],"Bu birleşim LoG mantığıdır."],
+[7,"Zero padding ile ortalama filtresi uygulanınca kenarlarda ne görülür?",["Yapay koyulaşma","Yapay parlama","Görüntünün küçülmesi","Renk tonu dönmesi","Hiçbir etki"],"Eklenen 0'lar ortalamayı düşürür. Küçülme crop'un sonucudur."],
+[7,"Aşağıdakilerden hangisi doğrusal olmayan bir filtredir?",["Medyan","Ortalama","Gauss","Laplas","Sobel"],"Medyan ağırlıklı toplam değil, sıralama kullanır."],
+[7,"Gauss filtresinde σ büyütülürse ne olur?",["Yumuşatma artar","Yumuşatma azalır","Kenarlar keskinleşir","Filtre doğrusal olmaktan çıkar","Bit derinliği artar"],"Ağırlıklar daha geniş alana yayılır."],
+[8,"Butterworth filtresinde derece n büyüdükçe filtre neye yaklaşır?",["İdeal filtreye","Gauss filtresine","Medyan filtreye","Ortalama filtreye","Wiener filtresine"],"Geçiş sertleşir. n küçüldükçe yumuşar."],
+[8,"Ringing etkisini en belirgin üreten filtre hangisidir?",["İdeal filtre","Gauss filtresi","n = 1 Butterworth","Medyan filtre","Bilateral filtre"],"Neden, ani kesimdir. Gauss ringing üretmez."],
+[8,"Alçak geçiren filtrede kesim frekansı D0 küçültülürse ne olur?",["Bulanıklık artar","Görüntü orijinale yaklaşır","Kenarlar belirginleşir","Gürültü artar","Görüntü değişmez"],"Daha çok yüksek frekans atılır."],
+[8,"YUV uzayında Y bileşeni neyi temsil eder?",["Parlaklık (luminance)","Sarı renk miktarı","Doygunluk","Renk tonu","Mavi renk farkı"],"U ve V renk farkı bileşenleridir."],
+[8,"Kenarları ve ince detayları öne çıkarmak için hangisi seçilir?",["Yüksek geçiren filtre","Alçak geçiren filtre","Ortalama filtre","Gauss yumuşatma","Büyük σ'lı Gauss"],"Kenarlar yüksek frekanstır."],
+[8,"Doğru Butterworth LPF formülü hangisidir?",["1 / (1 + (D/D0)^(2n))","1 / (1 + (D0/D)^(2n))","1 − exp(−D² / (2D0²))","exp(−D² / (2D0²))","1 / (1 − (D/D0)^n)"],"(D0/D) olan HPF'dir. Üstel olanlar Gauss HPF ve LPF'dir."],
+[8,"Frekans uzayında filtrelemenin doğru sırası hangisidir?",["FFT → H ile çarpma → ters FFT","H ile çarpma → FFT → ters FFT","Ters FFT → H ile çarpma → FFT","FFT → ters FFT → H ile çarpma","FFT → medyan → eşikleme"],"Merkezleme yapıldıysa ters FFT'den önce geri alınır."],
+[9,"Wiener filtresinin ters filtreden temel farkı nedir?",["Bozulma ve gürültüyü birlikte dikkate alması","Yalnızca bozulmayı tersine çevirmesi","Gürültüyü büyütmesi","PSF kullanmaması","Yalnızca ikili görüntüde çalışması"],"Ters filtre gürültüyü hesaba katmaz ve kararsızlaşır."],
+[9,"\"Yüksek frekansların tamamı gürültüdür\" yargısı neden yanlıştır?",["Gerçek kenar ve detaylar da yüksek frekanslıdır","Gürültü her zaman düşük frekanslıdır","Yüksek frekans arka planı temsil eder","Yüksek frekans yalnızca renktir","Fourier gürültüyü siler"],"Hızlı değişim gürültü de olabilir, kenar da."],
+[9,"Kör tersinleşimi zor yapan nedir?",["Hem temiz görüntünün hem PSF'nin bilinmemesi","Görüntünün renkli olması","PSF'nin kesin bilinmesi","Gürültünün hiç olmaması","Bozuk görüntünün elde bulunmaması"],"Standart dekonvolüsyonda PSF bilinir."],
+[9,"Kenarları koruyarak düzenleştirme yapan yöntem hangisidir?",["Toplam Değişim (TV)","Tikhonov","Ortalama filtre","Ters filtre","İdeal LPF"],"Tikhonov pürüzsüzleştirir ve kenarı zayıflatabilir."],
+[9,"Richardson-Lucy'de iterasyon sayısı çok artırılırsa ne olur?",["Gürültü büyür, sahte detaylar oluşur","Görüntü her zaman kusursuzlaşır","PSF bilinmez hale gelir","Görüntü gri tona döner","Algoritma tek adıma iner"],"Yinelemeli yöntemlerde aşırı iterasyon risktir."],
+[9,"g = h * f + η modelinde h neyi temsil eder?",["Bozulma fonksiyonunu (PSF)","Temiz görüntüyü","Gürültüyü","Gözlenen görüntüyü","Histogramı"],"f temiz görüntü, η gürültü, g gözlenen görüntüdür."],
+[9,"Residual öğrenmede ağ neyi tahmin eder?",["Görüntüden çıkarılacak gürültüyü","Temiz görüntünün sınıf etiketini","Kamera modelini","Eşik değerini","Renk uzayını"],"Temiz ≈ Bozuk − tahmin edilen gürültü."],
+[10,"Morfolojik açma hangi sırayla yapılır?",["Aşındırma, sonra genişleme","Genişleme, sonra aşındırma","İki kez aşındırma","İki kez genişleme","Eşikleme, sonra genişleme"],"Kapama bunun tersidir."],
+[10,"Nesne içindeki küçük delikleri nesne boyutunu büyük ölçüde koruyarak kapatan işlem hangisidir?",["Kapama","Açma","Aşındırma","Top-Hat","Sınır çıkarma"],"Kapama: genişlet, sonra aşındır."],
+[10,"Birbirine ince bağla değen iki nesneyi boyutlarını büyük ölçüde koruyarak ayırmak için hangisi uygundur?",["Açma","Kapama","Genişleme","Bottom-Hat","Delik doldurma"],"Aşındırma bağı koparır, genişleme boyutu geri getirir."],
+[10,"Aşındırmada çıkışın 1 olması için koşul nedir?",["Yapısal elemanın tamamının nesne içinde kalması","En az bir pikselin örtüşmesi","Hiç örtüşme olmaması","Merkezin 0 olması","Piksellerin yarısının örtüşmesi"],"En az bir örtüşme genişlemenin koşuludur."],
+[10,"Sınır çıkarma formülü hangisidir?",["A − (A ⊖ B)","(A ⊕ B) − (A ⊖ B)","A − (A ○ B)","(A • B) − A","(A ⊖ B) ⊕ B"],"Sırasıyla diğerleri: gradyan, Top-Hat, Bottom-Hat, açma."],
+[10,"Karanlık zemindeki parlak küçük yapıları vurgulayan dönüşüm hangisidir?",["Top-Hat","Bottom-Hat","Kapama","İskelet çıkarma","Genişleme"],"Bottom-Hat parlak zemindeki koyu yapıları vurgular."],
+[10,"Gri seviye morfolojide genişleme penceredeki hangi değeri alır?",["Maksimumu","Minimumu","Ortalamayı","Medyanı","Varyansı"],"Aşındırma minimumu alır. (Düz yapısal eleman için.)"],
+[11,"Renkli görüntüde kontrast iyileştirme neden HSV'nin V kanalında yapılır?",["Renk tonunu bozmadan parlaklığı değiştirmek için","Dosya boyutunu küçültmek için","Kanal sayısını bire indirmek için","Baskıya hazırlamak için","Gürültüyü artırmak için"],"RGB'de parlaklık ve renk iç içedir."],
+[11,"Baskı sistemlerinde kullanılan renk uzayı hangisidir?",["CMYK","RGB","HSV","YUV","CIE-Lab"],"RGB ışığa dayalı ekran ve kamera modelidir."],
+[11,"İnsan gözünün duyarlı olduğu yaklaşık dalga boyu aralığı hangisidir?",["380-780 nm","38-78 nm","780-1400 nm","100-380 nm","3800-7800 nm"],"780 nm üstü kızılötesi, 380 nm altı morötesidir."],
+[11,"İnsan algısına en yakın ve renk farkı analizinde kullanılan uzay hangisidir?",["CIE-Lab","RGB","CMYK","YUV","Binary"],"Lab algısal olarak tasarlanmıştır."],
+[11,"Renkli kenar belirlemenin gri seviyeye göre avantajı nedir?",["Parlaklığı aynı, rengi farklı sınırları yakalaması","Hiç hesaplama gerektirmemesi","Gürültüden hiç etkilenmemesi","Yalnızca tek kanal kullanması","Sınırları tamamen silmesi"],"Gri seviyede eşit parlaklıktaki renkler ayırt edilemez."],
+[11,"Hareket analizinde ardışık kare farkı nasıl bulunur?",["İki karenin mutlak farkı alınarak","İki karenin çarpımı alınarak","İki karenin ortalaması alınarak","Tek karenin histogramı eşitlenerek","Tek karenin negatifi alınarak"],"|I2 − I1|: durağan bölgeler sıfırlanır."],
+[11,"Renk bilgisinin tek başına yeterli olmamasının nedeni hangisidir?",["Aynı nesnenin farklı ışıkta farklı renkte görünebilmesi","Rengin her koşulda sabit kalması","Kameraların renk algılayamaması","Rengin yalnızca baskıda bulunması","Renkli görüntünün tek kanallı olması"],"Şekil, doku ve konumla birlikte kullanılmalıdır."],
+[12,"Tahmin A ve referans B maskeleri için IoU formülü hangisidir?",["|A ∩ B| / |A ∪ B|","2|A ∩ B| / (|A| + |B|)","|A ∪ B| / |A ∩ B|","|A ∩ B| / |A|","|A| / |B|"],"2|A ∩ B| / (|A| + |B|) Dice katsayısıdır."],
+[12,"Kısmen örtüşen aynı iki maske için hangisi doğrudur?",["Dice, IoU'dan büyüktür","IoU, Dice'tan büyüktür","İkisi her zaman eşittir","Dice 1'den büyük olabilir","IoU negatif olabilir"],"Dice = 2·IoU / (1 + IoU). Yalnızca 0 ve 1'de eşittirler."],
+[12,"Hangisi süreksizlik tabanlı bölütlemeye örnektir?",["Kenar tespiti","K-Means","Bölge büyütme","Eşikleme","Bölgeleri birleştirme"],"Diğerleri benzerlik tabanlıdır."],
+[12,"Bölge büyütme algoritması nereden başlar?",["Tohum noktasından","Görüntünün tamamından","Histogramın tepe noktasından","Sınırlayıcı kutudan","Fourier merkezinden"],"Böl-birleştir ise büyük bölgeyi bölerek başlar."],
+[12,"Aynı sınıftaki her nesneyi ayrı ayrı maskeleyen bölütleme hangisidir?",["Instance segmentation","Semantic segmentation","Global eşikleme","Otsu eşikleme","Histogram germe"],"Semantic, aynı sınıftaki nesneleri ayırmaz."],
+[12,"K-Means'te K çok büyük seçilirse ne olur?",["Nesneler aşırı parçalanır","Farklı nesneler birleşir","Görüntü bulanıklaşır","Tek bölge oluşur","Sonuç değişmez"],"K çok küçükse nesneler birleşir."],
+[12,"\"Bir piksel birden fazla bölgeye ait olamaz\" koşulu hangisidir?",["Ayrıklık","Kapsama","Homojenlik","Farklılık","Dualite"],"Kapsama: her piksel bir bölgeye ait olmalıdır."],
+[13,"Güncel bir ağla istenen doğruluk alınamıyorsa ilk ne iyileştirilmelidir?",["Ön işleme","Ağ mimarisi","Ekran kartı","Sınıf isimleri","Dosya biçimi"],"Güncel ağlar arasında geçiş küçük kazanç sağlar; daha iyi girdi öznitelik çıkarımını iyileştirir."],
+[13,"Dengesiz veri kümesinde tek başına yanıltıcı olabilen metrik hangisidir?",["Accuracy","Precision","Recall","F1-skoru","IoU"],"Model hep baskın sınıfı söyleyerek yüksek accuracy alabilir."],
+[13,"Kaçırılan nesneleri (FN) doğrudan cezalandıran metrik hangisidir?",["Recall","Precision","Specificity","PSNR","SSIM"],"Recall = TP / (TP + FN). Precision FP'yi cezalandırır."],
+[13,"Aynı nesne için üretilen örtüşen kutulardan en iyisini seçen yöntem hangisidir?",["Non-Maximum Suppression","Max pooling","Flatten","ReLU","Histogram eşitleme"],"En yüksek güven skorlu kutu tutulur."],
+[13,"Transformer tabanlı modellerin CNN'e göre temel üstünlüğü nedir?",["Uzak bölgeler arasındaki küresel ilişkiyi modellemesi","Hiç veri gerektirmemesi","Yalnızca kenar bulması","Görüntüyü parçalara ayırmaması","Yalnızca gri görüntüde çalışması"],"CNN yerel örüntülerde güçlüdür."],
+[13,"Nesne tespitini (detection) sınıflandırmadan ayıran nedir?",["Nesnenin konumunu da vermesi","Yalnızca etiket vermesi","Renk uzayını değiştirmesi","Eğitim gerektirmemesi","Yalnızca videoda çalışması"],"Detection ne ve nerede sorularını birlikte yanıtlar."],
+[13,"ReLU −3 ve 5 girişleri için sırasıyla ne verir?",["0 ve 5","−3 ve 5","3 ve 5","0 ve 1","−3 ve 0"],"f(x) = max(0, x)."]
+];
+const F=[
+["Bit ve seviye","L = 2^k, aralık [0, L−1]","1"],["Renkli bit derinliği","kanal × kanal başına bit (3×8 = 24)","1"],
+["Normalize histogram","p(r) = n / N","2"],["Eşitleme","s = round((L−1) · CDF(r))","2"],["Germe","s = (I − Imin) / (Imax − Imin) · (L−1)","2"],
+["Doğrusal","s = a·r + b","3"],["Negatif","s = (L−1) − r","3"],["Logaritmik","s = c · log(1 + r)","3"],["Gama","s = c · r^γ","3"],["Eşikleme","f ≥ T ise 1, değilse 0","3"],
+["Öklid","De = √(Δx² + Δy²)","4"],["Manhattan","D4 = |Δx| + |Δy|","4"],["Chessboard","D8 = max(|Δx|, |Δy|)","4"],["Hamming","farklı bit sayısı","4"],
+["Konvolüsyon","kernel 180° döndür, eleman eleman çarp, topla","5"],["Unsharp masking","I + (I − I_blur)","5"],["High-boost","A·I − I_blur, A > 1","5"],
+["Konvolüsyon teoremi","f * h ⇔ F · H","6"],["Genlik, faz","√(Re² + Im²), arctan(Im / Re)","6"],["Nyquist","fs ≥ 2·fmax","6"],["PSNR","10 · log10((L−1)² / MSE)","6"],["Homomorfik","ln f = ln i + ln r","6"],
+["HSV: V, S","V = Cmax, S = Δ / Cmax (EZBERLE)","7"],["HSV: H","R: 60[(G−B)/Δ + 0]; G: 60[(B−R)/Δ + 2]; B: 60[(R−G)/Δ + 4]; negatifse +360 (EZBERLE)","7"],["Gradyan","√(Gx² + Gy²), arctan(Gy / Gx)","7"],["Crop kaybı","her kenardan (k−1)/2","7"],["Laplas","4 komşu: merkez 4, komşular −1; 8 komşu: merkez 8, komşular −1","7"],
+["Gauss LPF","exp(−D² / (2·D0²)); HPF = 1 − LPF","8"],["Butterworth LPF","1 / (1 + (D/D0)^(2n))","8"],["Butterworth HPF","1 / (1 + (D0/D)^(2n))","8"],["YUV: Y","0,299R + 0,587G + 0,114B (matris verilir)","8"],
+["Bozulma modeli","g = h * f + η","9"],["Ters filtre","F̂ = G / H","9"],["Wiener","F̂ = H* / (|H|² + K) · G","9"],
+["Açma","(A ⊖ B) ⊕ B","10"],["Kapama","(A ⊕ B) ⊖ B","10"],["Sınır, gradyan","A − (A ⊖ B), (A ⊕ B) − (A ⊖ B)","10"],["Top-Hat, Bottom-Hat","A − (A ○ B), (A • B) − A","10"],
+["Kare farkı","|I2 − I1|","11"],["IoU","|A ∩ B| / |A ∪ B|","12"],["Dice","2|A ∩ B| / (|A| + |B|)","12"],
+["Accuracy","(TP + TN) / toplam","13"],["Precision","TP / (TP + FP)","13"],["Recall","TP / (TP + FN)","13"],["Specificity","TN / (TN + FP)","13"],["F1","2PR / (P + R)","13"],["ReLU","max(0, x)","13"]
+];
+/* ---------- İŞLEM SORUSU ÜRETİCİLERİ ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=(x,d=2)=>{const s=(Math.round((x+Number.EPSILON)*10**d)/10**d).toString().replace("-","−").replace(".",",");return s==="−0"?"0":s};
+const mat=m=>m.map(r=>"[ "+r.map(v=>nf(v).padStart(3,"\u2007")).join("  ")+" ]").join("\n");
+// sayısal şıklar: doğru + mantıklı hatalar, eksik kalırsa yakın değerler
+function num(w,q,ans,wrong,steps,o={}){
+  const d=o.d??2,u=o.u||"",step=o.step||1,min=o.min??-Infinity,max=o.max??Infinity,set=[nf(ans,d)+u];
+  for(const x of shuf(wrong)){const s=nf(x,d)+u;if(Number.isFinite(x)&&x>=min&&x<=max&&!set.includes(s)&&set.length<5)set.push(s)}
+  for(let k=1;set.length<5&&k<60;k++)for(const x of [ans+k*step,ans-k*step]){const s=nf(x,d)+u;if(x>=min&&x<=max&&!set.includes(s)&&set.length<5)set.push(s)}
+  return [w,q,set,steps];
+}
+const G={
+"Bit aralığı"(){const k=ri(2,7),L=2**k;return num(1,`${k} bitlik gri seviyeli bir görüntüde en büyük piksel değeri kaçtır?`,L-1,[L,2*k,L/2-1,2*L-1],`L = 2^${k} = ${L}\nEn büyük değer L − 1 = ${L-1}`,{min:0})},
+"Histogram eşitleme"(){for(;;){const n=[ri(1,8),ri(1,8),ri(1,8),ri(0,5),ri(1,4)],N=n.reduce((a,b)=>a+b),r=ri(0,3);let c=0;for(let i=0;i<=r;i++)c+=n[i];const v=7*c/N,fr=v%1;if(Math.abs(fr-.5)<.04||n[r]===0)continue;const s=Math.round(v);return num(2,`3 bitlik ve ${N} pikselli bir görüntüde piksel sayıları:\n${n.map((x,i)=>`r=${i}: ${x}`).join(",  ")}\nHistogram eşitleme sonrası r=${r} değeri kaç olur? (en yakın tam sayıya yuvarla)`,s,[Math.round(8*c/N),Math.round(7*n[r]/N),r,Math.floor(v)===s?s+1:s-1],`L − 1 = 7\nCDF(${r}) = ${c}/${N} = ${nf(c/N,3)}\ns = 7 × ${nf(c/N,3)} = ${nf(v)} → ${s}`,{min:0,max:8})}},
+"Histogram germe"(){const a=ri(20,80),b=a+pick([51,85,102]),r=a+ri(5,b-a-5),s=(r-a)/(b-a)*255;return num(2,`8 bitlik görüntüde en küçük değer ${a}, en büyük değer ${b}. Germe sonrası ${r} değeri kaç olur?`,s,[(r-a)/(b-a)*256+2,r-a,r/b*255,(r-a)/b*255],`s = (${r} − ${a}) / (${b} − ${a}) × 255\n= ${r-a} / ${b-a} × 255 = ${nf(s)}`,{d:0,min:0,max:255,step:7})},
+"Negatif"(){const k=pick([6,7,8,8]),M=2**k-1,r=ri(5,M-5);return num(3,`${k} bitlik görüntüde değeri ${r} olan pikselin negatifi kaçtır?`,M-r,[M+1-r,r,k===8?127-r:255-r,M-r-1],`s = (L − 1) − r = ${M} − ${r} = ${M-r}\nL = ${M+1} değerinden çıkarmak yaygın hatadır.`,{min:0})},
+"Doğrusal dönüşüm"(){const a=pick([.5,.8,1.2,1.5]),b=pick([-10,10,20]),p=ri(4,9)*10,q=p+pick([20,30,40]),f=(q-p)*a;return num(3,`s = ${nf(a)}·r ${b<0?"−":"+"} ${Math.abs(b)} dönüşümü uygulanıyor. Değerleri ${p} ve ${q} olan iki piksel arasındaki yeni fark kaç olur?`,f,[q-p,f+b,f+Math.abs(b),(q-p)/a],`${p} → ${nf(a*p+b)},  ${q} → ${nf(a*q+b)}\nFark = ${nf(f)}. b farkı değiştirmez; ${a>1?"a > 1 kontrastı artırır.":"0 < a < 1 kontrastı azaltır."}`,{min:0})},
+"Eşikleme"(){const T=ri(8,15)*10,m=shuf([T,T,...Array.from({length:7},()=>{let v;do v=ri(30,250);while(v===T);return v})]),c=m.filter(v=>v>=T).length;return num(3,`Aşağıdaki pencerede T = ${T} ve "f ≥ T ise 1" kuralı uygulanırsa kaç piksel 1 olur?\n${mat([m.slice(0,3),m.slice(3,6),m.slice(6)])}`,c,[c-2,9-c,c-1,c+1],`${T} ve üstündeki değerler: ${m.filter(v=>v>=T).join(", ")}\nToplam ${c}. Eşitlik olduğu için T değerindeki pikseller de 1 olur.`,{min:0,max:9})},
+"Uzaklık"(){const [x,y]=pick([[3,4],[4,3],[6,8],[8,6],[5,12],[12,5]]),a=ri(0,5),b=ri(0,5),t=pick(["De","D4","D8"]),e=Math.hypot(x,y),v={De:e,D4:x+y,D8:Math.max(x,y)},ad={De:"Öklid",D4:"Manhattan (D4)",D8:"Chessboard (D8)"};return num(4,`p = (${a}, ${b}) ve q = (${a+x}, ${b+y}) arasındaki ${ad[t]} uzaklığı kaçtır?`,v[t],[e,x+y,Math.max(x,y),Math.min(x,y),e*e],`|Δx| = ${x}, |Δy| = ${y}\nÖklid = √(${x*x} + ${y*y}) = ${e}\nD4 = ${x} + ${y} = ${x+y}\nD8 = max(${x}, ${y}) = ${Math.max(x,y)}`,{min:0})},
+"Hamming"(){const n=8,a=Array.from({length:n},()=>ri(0,1)),k=ri(2,5),ix=shuf([...a.keys()]).slice(0,k),b=a.map((v,i)=>ix.includes(i)?1-v:v);return num(4,`${a.join("")} ile ${b.join("")} arasındaki Hamming mesafesi kaçtır?`,k,[n-k,k+1,k-1,k+2],`Farklı konumlar (soldan): ${ix.map(i=>i+1).sort((x,y)=>x-y).join(", ")}\nToplam ${k} fark.`,{min:0,max:8})},
+"Konvolüsyon"(){const K=pick([[[-1,-1,-1],[-2,10,-2],[-1,-1,-1]],[[0,-1,0],[-1,4,-1],[0,-1,0]],[[0,-1,0],[-1,5,-1],[0,-1,0]],[[-1,-1,-1],[-1,8,-1],[-1,-1,-1]],[[-1,0,1],[-2,0,2],[-1,0,1]],[[-1,-2,-1],[0,0,0],[1,2,1]],[[-1,0,1],[-1,0,1],[-1,0,1]]]),R=K.map(r=>r.slice().reverse()).reverse();
+ let f,g,c;do{f=[0,1,2].map(()=>[0,1,2].map(()=>ri(4,12)*5));g=0;c=0;for(let i=0;i<3;i++)for(let j=0;j<3;j++){g+=R[i][j]*f[i][j];c+=K[i][j]*f[i][j]}}while(g===0);
+ const t=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(R[i][j])t.push(`(${nf(R[i][j])}×${f[i][j]})`);
+ return num(5,`Kernel K:\n${mat(K)}\n\nGörüntü parçası F:\n${mat(f)}\n\nKonvolüsyon sonrası merkez piksel kaç olur? (kırpma yok)`,g,[c,-g,g+f[1][1],g-f[1][1],g+10],`1) Kernel 180° döndürülür:\n${mat(R)}\n2) Aynı konumdakiler çarpılıp toplanır:\n${t.join(" + ")}\n= ${nf(g)}${c!==g?`\nDöndürmeden hesaplayan ${nf(c)} bulur; bu tuzaktır.`:"\nKernel simetrik olduğu için döndürme sonucu değiştirmez."}`,{step:5})},
+"Medyan"(){const m=shuf([pick([0,255]),...Array.from({length:8},()=>ri(40,160))]),s=m.slice().sort((a,b)=>a-b),av=m.reduce((a,b)=>a+b)/9;return num(5,`Aşağıdaki pencerede 3×3 medyan filtre sonrası merkez piksel kaç olur?\n${mat([m.slice(0,3),m.slice(3,6),m.slice(6)])}`,s[4],[s[3],s[5],Math.round(av),m[4]],`Sırala: ${s.join(", ")}\n5. değer = ${s[4]}`,{step:3,min:0,max:255})},
+"Ortalama"(){const m=Array.from({length:8},()=>ri(20,120));let z;for(z=20;(m.reduce((a,b)=>a+b)+z)%9;z++);m.splice(4,0,z);const T=m.reduce((a,b)=>a+b),s=m.slice().sort((a,b)=>a-b);return num(5,`Aşağıdaki pencerede 3×3 ortalama filtre sonrası merkez piksel kaç olur?\n${mat([m.slice(0,3),m.slice(3,6),m.slice(6)])}`,T/9,[s[4],Math.round(T/8),z,Math.round((T-z)/9)],`Toplam = ${T}\n${T} / 9 = ${T/9}`,{step:4,min:0,max:255})},
+"PSNR"(){const [e,p]=pick([[650.25,20],[65.025,30],[6.5025,40],[65025,0]].slice(0,3));return num(6,`8 bitlik iki görüntü arasında MSE = ${nf(e,4)} ise PSNR kaç dB'dir? (255² = 65025)`,p,[p/10,p+10,p-10,p*2],`PSNR = 10·log10(65025 / ${nf(e,4)})\n= 10·log10(${nf(65025/e)}) = 10 × ${p/10} = ${p} dB`,{u:" dB",min:0,step:5})},
+"Nyquist"(){const f=ri(3,30)*5;return num(6,`En yüksek frekansı ${f} Hz olan sinyal aliasing olmadan en az kaç Hz ile örneklenmelidir?`,2*f,[f,f/2,3*f,4*f],`fs ≥ 2·fmax = 2 × ${f} = ${2*f} Hz`,{u:" Hz"})},
+"HSV"(){const mx=pick([200,240,250]),dl=pick([60,120]),mn=mx-dl,md=mn+dl*pick([1/6,1/3,1/2,2/3]),i=ri(0,2),up=pick([1,-1]),c=[];c[i]=mx;c[(i+(up>0?1:2))%3]=md;c[(i+(up>0?2:1))%3]=mn;const [R,Gn,B]=c,fr=[(Gn-B),(B-R),(R-Gn)][i]/dl;let h=60*(fr+2*i);const raw=h;if(h<0)h+=360;const nm="RGB"[i],ex=["(G−B)","(B−R)","(R−G)"][i];
+ return num(7,`RGB = (${R}, ${Gn}, ${B}) pikselinin ton açısı (H) kaç derecedir?`,h,[60*(fr+2*((i+1)%3)),60*(fr+2*((i+2)%3)),60*(-fr+2*i),h+180,h+30],`En büyük kanal ${nm} = ${mx}, en küçük = ${mn}, Δ = ${dl}\n(255'e bölmek oranı değiştirmez.)\nH = 60 × [${ex}/Δ + ${2*i}] = 60 × (${nf(fr)} + ${2*i}) = ${nf(raw)}°${raw<0?`\nNegatif olduğu için +360 → ${nf(h)}°`:""}\nEk: S = ${nf(dl/mx)}, V = ${nf(mx/255)}`,{u:"°",d:0,min:0,max:359,step:20})},
+"Crop boyutu"(){const n=pick([64,100,128,256]),k=pick([3,5,7,9]);const s=x=>`${x}×${x}`;return [7,`${s(n)} görüntüye sınır işleme yapılmadan (crop) ${s(k)} filtre uygulanırsa çıktı boyutu ne olur?`,[s(n-k+1),s(n-k),s(n),s(n-(k-1)/2),s(n+k-1)],`Her kenardan (${k} − 1)/2 = ${(k-1)/2} piksel gider.\n${n} − ${k-1} = ${n-k+1}`]},
+"YUV parlaklık"(){const r=ri(2,25)*10,g=ri(2,25)*10,b=ri(2,25)*10,y=.299*r+.587*g+.114*b;return num(8,`Y = 0,299R + 0,587G + 0,114B veriliyor. RGB = (${r}, ${g}, ${b}) için Y kaçtır?`,y,[(r+g+b)/3,.587*r+.299*g+.114*b,.114*r+.587*g+.299*b,.299*r+.114*g+.587*b],`0,299×${r} + 0,587×${g} + 0,114×${b}\n= ${nf(.299*r)} + ${nf(.587*g)} + ${nf(.114*b)} = ${nf(y)}`,{step:6,min:0,max:255})},
+"Butterworth"(){const n=ri(1,2),k=pick([1,2,3]),D0=pick([20,30,40]),v=1/(1+k**(2*n));return num(8,`D0 = ${D0}, n = ${n} olan Butterworth alçak geçiren filtrede D = ${D0*k} için H kaçtır?`,v,[1/(1+k**n),1-v,1/(1+k*2*n),1/k**(2*n),0],`H = 1 / (1 + (${D0*k}/${D0})^${2*n})\n= 1 / (1 + ${k**(2*n)}) = ${nf(v,3)}${k===1?"\nD = D0 iken H, n'den bağımsız olarak 0,5'tir.":""}`,{d:3,step:.1,min:0,max:1})},
+"Morfoloji"(){const er=pick([true,false]),op=(a,e)=>a.map((_,i)=>{const t=[a[i-1]||0,a[i],a[i+1]||0];return e?+t.every(Boolean):+t.some(Boolean)}),j=a=>a.join(" ");let a,r;do{a=Array.from({length:9},()=>+(Math.random()<.55));r=op(a,er)}while(new Set([j(a),j(op(a,true)),j(op(a,false)),j(op(op(a,true),false))]).size<4||j(r)==="0 0 0 0 0 0 0 0 0");
+ const c=j(r),S=[c];for(const x of [op(a,!er),a,op(op(a,true),false),r.map(v=>1-v),op(op(a,false),true)]){if(!S.includes(j(x))&&S.length<5)S.push(j(x))}while(S.length<5){const x=r.slice(),i=ri(0,8);x[i]=1-x[i];if(!S.includes(j(x)))S.push(j(x))}
+ return [10,`A = ${j(a)}\nMerkezli [1 1 1] yapısal elemanı ve sıfır doldurma ile ${er?"aşındırma":"genişleme"} sonucu nedir?`,S,er?`Bir konum yalnızca kendisi ve iki yanı da 1 ise 1 olur.\nSonuç: ${c}`:`Bir konumun kendisinde veya yanlarında en az bir 1 varsa 1 olur.\nSonuç: ${c}`]},
+"IoU ve Dice"(){const k=ri(2,8)*10,a=k+ri(1,6)*10,b=k+ri(1,6)*10,U=a+b-k,io=k/U,di=2*k/(a+b),t=pick([0,1]);return num(12,`Tahmin maskesi ${a}, referans maske ${b}, kesişimleri ${k} piksel. ${t?"Dice":"IoU"} kaçtır?`,t?di:io,[io,di,k/a,k/(a+b),k/b],`Birleşim = ${a} + ${b} − ${k} = ${U}\nIoU = ${k}/${U} = ${nf(io)}\nDice = 2×${k} / (${a} + ${b}) = ${nf(di)}`,{step:.07,min:0,max:1})},
+"Başarı metrikleri"(){const TP=ri(4,9)*10,FP=ri(1,4)*10,FN=ri(1,4)*10,TN=ri(3,9)*10,P=TP/(TP+FP),R=TP/(TP+FN),v={Accuracy:(TP+TN)/(TP+TN+FP+FN),Precision:P,Recall:R,F1:2*P*R/(P+R),Specificity:TN/(TN+FP)},t=pick(Object.keys(v));return num(13,`TP = ${TP}, FP = ${FP}, FN = ${FN}, TN = ${TN} ise ${t} kaçtır?`,v[t],Object.values(v),`Accuracy = ${TP+TN}/${TP+TN+FP+FN} = ${nf(v.Accuracy)}\nPrecision = ${TP}/${TP+FP} = ${nf(P)}\nRecall = ${TP}/${TP+FN} = ${nf(R)}\nF1 = 2PR/(P+R) = ${nf(v.F1)}\nSpecificity = ${TN}/${TN+FP} = ${nf(v.Specificity)}`,{step:.06,min:0,max:1})}
+};
+/* ---------- ARAYÜZ ---------- */
+if(typeof document!=="undefined"){
+const $=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,b]of Object.entries(p))a in e?e[a]=b:e.setAttribute(a,b);e.append(...k);return e};
+const main=document.getElementById("main"),nav=document.getElementById("nav"),KEY="gi-final-v1";
+let st={wrong:[],done:{},exams:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const LET="ABCDE";
+const card=(...k)=>$("div",{className:"card"},...k);
+// tek soru kartı; live=true ise tıklanınca cevabı gösterir
+function qcard(q,label,live,cb){
+  const opts=shuf(q[2].map((t,i)=>({t,ok:i===0}))),c=card($("div",{className:"mut",textContent:label}),$("p",{className:"q",textContent:q[1]}));
+  const bs=opts.map((o,i)=>$("button",{className:"opt",textContent:`${LET[i]}) ${o.t}`}));let sel=-1;
+  const reveal=()=>{bs.forEach((b,i)=>{b.disabled=true;if(opts[i].ok){b.classList.add("ok");b.textContent+="  ✓"}else if(i===sel){b.classList.add("no");b.textContent+="  ✗"}});c.append($("div",{className:"exp",textContent:q[3]}))};
+  bs.forEach((b,i)=>b.onclick=()=>{sel=i;if(live){reveal();cb(opts[i].ok,c)}else{bs.forEach((x,j)=>{x.classList.toggle("sel",i===j);x.setAttribute("aria-pressed",i===j)});cb()}});
+  c.append(...bs);c.reveal=reveal;c.result=()=>sel<0?null:opts[sel].ok;return c;
+}
+function mark(q,ok){const id=Q.indexOf(q);if(id<0)return;st.wrong=st.wrong.filter(x=>x!==id);if(!ok)st.wrong.push(id);st.done[id]=ok?1:0;save()}
+const V={
+"Özet"(){
+  const date=$("input",{type:"date",id:"dt"}),out=$("div");
+  date.onchange=()=>{out.textContent="";const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(date.value+"T00:00")-t)/864e5);if(!(n>0)){out.textContent="Bugünden sonraki bir tarih seç.";return}
+    const jobs=[...WEEKS.map((w,i)=>`${i+1}. hafta: ${w[0]}`),"14. hafta (ders notu eklenince)","İşlem soruları tekrarı","Deneme ve yanlışların tekrarı"],days=Math.min(n,jobs.length),tb=$("table");
+    for(let d=0;d<days;d++){const dt=new Date(t);dt.setDate(t.getDate()+d);tb.append($("tr",{},$("td",{textContent:dt.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"})}),$("td",{textContent:jobs.slice(Math.floor(d*jobs.length/days),Math.floor((d+1)*jobs.length/days)).join("; ")})))}
+    out.append(tb);if(n>days)out.append($("p",{className:"mut",textContent:`Kalan ${n-days} günde her gün bir deneme çöz ve yanlışlarını tekrar et.`}))};
+  main.append(card($("h2",{textContent:"Çalışma planı"}),$("label",{htmlFor:"dt",textContent:"Sınav tarihi: "}),date,out));
+  WEEKS.forEach((w,i)=>{const d=$("details",{open:i===0},$("summary",{textContent:`${i+1}. hafta: ${w[0]}`}),$("h3",{textContent:"Öne çıkan konular"}),...w[2].map(t=>$("div",{className:"tip",textContent:t})),$("h3",{textContent:"Kısa notlar"}),$("ul",{},...w[3].map(t=>$("li",{textContent:t}))));main.append(card(d))});
+},
+"Soru bankası"(){
+  const s=$("select",{"aria-label":"Hafta"},$("option",{value:"0",textContent:"Tüm haftalar"}),...WEEKS.map((w,i)=>$("option",{value:i+1,textContent:`${i+1}. ${w[0]}`})),$("option",{value:"w",textContent:"Yanlışlarım"})),info=$("span",{className:"mut"}),box=$("div");
+  let list=[],k=0,ok=0;
+  const show=()=>{box.textContent="";if(!list.length){box.append(card("Bu listede soru yok."));return}if(k>=list.length){box.append(card($("h2",{textContent:`Bitti: ${ok}/${list.length} doğru`}),$("button",{className:"pri",textContent:"Yeniden başlat",onclick:start})));return}
+    const q=list[k];box.append(qcard(q,`Soru ${k+1}/${list.length}, ${q[0]}. hafta`,true,(r,c)=>{mark(q,r);if(r)ok++;stat();const b=$("button",{className:"pri",textContent:"Sonraki soru",onclick:()=>{k++;show()}});c.append($("p",{},b));b.focus()}))};
+  const stat=()=>info.textContent=`Çözülen ${Object.keys(st.done).length}/${Q.length}, tekrar bekleyen yanlış ${st.wrong.length}`;
+  const start=()=>{list=shuf(s.value==="w"?st.wrong.map(i=>Q[i]).filter(Boolean):Q.filter(q=>s.value==="0"||q[0]==s.value));k=ok=0;stat();show()};
+  s.onchange=start;main.append($("div",{className:"row"},s,info),box);start();
+},
+"İşlem soruları"(){
+  const names=Object.keys(G),s=$("select",{"aria-label":"İşlem türü"},$("option",{value:"",textContent:"Karışık"}),...names.map(n=>$("option",{value:n,textContent:n}))),info=$("span",{className:"mut",textContent:"Her seferinde yeni sayılar üretilir."}),box=$("div");let n=0,ok=0;
+  const show=()=>{box.textContent="";const t=s.value||pick(names),q=G[t]();box.append(qcard(q,`${t}, ${q[0]}. hafta`,true,(r,c)=>{n++;if(r)ok++;info.textContent=`Bu oturum: ${ok}/${n} doğru`;const b=$("button",{className:"pri",textContent:"Yeni soru",onclick:show});c.append($("p",{},b));b.focus()}))};
+  s.onchange=show;main.append($("div",{className:"row"},s,info),box);show();
+},
+"Deneme"(){
+  const box=$("div");
+  const intro=()=>{box.textContent="";box.append(card($("h2",{textContent:"20 soruluk deneme"}),$("p",{textContent:"Her haftadan 1 kavram sorusu ve 7 işlem sorusu. Konvolüsyon ile HSV her denemede var."}),st.exams.length?$("p",{className:"mut",textContent:"Önceki denemeler: "+st.exams.slice(-8).map(x=>x+"/20").join(", ")}):"",$("button",{className:"pri",textContent:"Denemeyi başlat",onclick:run})))};
+  const run=()=>{box.textContent="";const gs=["Konvolüsyon","HSV",...shuf(Object.keys(G).filter(x=>x!=="Konvolüsyon"&&x!=="HSV")).slice(0,5)].map(n=>G[n]()),qs=shuf([...WEEKS.map((_,i)=>pick(Q.filter(q=>q[0]===i+1))),...gs]);
+    const p=$("p",{className:"mut",textContent:"İşaretlenen: 0/20"}),cs=qs.map((q,i)=>qcard(q,`Soru ${i+1}`,false,()=>p.textContent=`İşaretlenen: ${cs.filter(c=>c.result()!==null).length}/20`));
+    const b=$("button",{className:"pri",textContent:"Denemeyi bitir"});b.onclick=()=>{const bos=cs.filter(c=>c.result()===null).length;if(bos&&!confirm(`${bos} soru boş. Yine de bitirilsin mi?`))return;const ok=cs.filter(c=>c.result()).length,by={};cs.forEach((c,i)=>{c.reveal();c.firstChild.textContent+=`, ${qs[i][0]}. hafta`+(c.result()===null?", boş":"");mark(qs[i],c.result()===true);if(!c.result())by[qs[i][0]]=1});st.exams.push(ok);save();b.remove();
+      const wk=Object.keys(by).map(Number).sort((a,b)=>a-b);box.prepend(card($("h2",{textContent:`Sonuç: ${ok}/20`}),$("p",{textContent:wk.length?"Tekrar edilecek haftalar: "+wk.join(", "):"Tüm sorular doğru."}),$("button",{textContent:"Yeni deneme",onclick:run})));scrollTo(0,0)};
+    box.append(p,...cs,b);scrollTo(0,0)};
+  main.append(box);intro();
+},
+"Formüller"(){
+  const t=$("table",{},$("tr",{},...["Hafta","Konu","Formül"].map(x=>$("th",{textContent:x}))),...F.map(f=>$("tr",{},$("td",{textContent:f[2]}),$("td",{textContent:f[0]}),$("td",{className:"f",textContent:f[1]}))));
+  main.append(card($("h2",{textContent:"Formül listesi"}),$("p",{className:"mut",textContent:"Yazdırmak için Ctrl+P."}),$("div",{className:"scroll"},t)));
+}};
+const go=n=>{main.textContent="";[...nav.children].forEach(b=>{b.classList.toggle("on",b.textContent===n);b.setAttribute("aria-current",b.textContent===n?"page":"false")});V[n]()};
+Object.keys(V).forEach(n=>nav.append($("button",{textContent:n,onclick:()=>go(n)})));go("Özet");
+}
+</script>
+</body>
+</html>

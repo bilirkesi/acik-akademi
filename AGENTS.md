@@ -81,7 +81,8 @@ Rules for the bundle itself live in `okf/AGENTS.md`.
   emblem (an open book with light behind it) into `favicon.svg`, `crest.svg` and the PWA icons.
   `storageKey` stays as it is: it is the learners' local-progress key and must not change with the name.
 - **Scope**: this repository is self-contained: the platform infrastructure and the Oracle/IFS
-  programme. The AÖF and İÜ İlahiyat courses are published from a separate repository
+  programme, plus one standalone study page outside the course catalog (`site/goruntu-isleme/`, see
+  `site/AGENTS.md`). The AÖF and İÜ İlahiyat courses are published from a separate repository
   (`bilirkesi/acik-ilahiyat-site`), which has its own copy of the infrastructure. The two repositories
   are independent from 2026-11-16: nothing is synchronised between them, and a change here is not
   expected in the other one.
