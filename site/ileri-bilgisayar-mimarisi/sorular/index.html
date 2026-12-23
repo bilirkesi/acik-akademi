@@ -651,6 +651,9 @@ Devre kurulumu (toplam 3 adet NAND kapısı):
 <label><input type="checkbox"> Öğrendim</label>
 </article></section>
 </main><script>
+/* ana sayfadaki "cevabı ve çözümüyle göster" ayarı; varsayılan açık */
+const solved=()=>{try{return localStorage.getItem("pu.solved")!=="0"}catch(e){return true}},SOLVED=solved();
+addEventListener("pageshow",e=>{if(e.persisted&&solved()!==SOLVED)location.reload()});
 const K="ibm-vurgu-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),h=document.getElementById("hide"),all=document.getElementById("all");
 let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 const draw=()=>{const off=h.getAttribute("aria-pressed")==="true";let d=0;C.forEach(c=>{const x=!!s[c.dataset.k];d+=x;c.classList.toggle("done",x);c.querySelector("input").checked=x;c.hidden=(w.value&&c.dataset.w!==w.value)||(off&&x)});document.querySelectorAll("section").forEach(z=>z.hidden=![...z.querySelectorAll("article")].some(c=>!c.hidden));document.getElementById("n").textContent=`Öğrenilen: ${d}/${C.length}`};
@@ -658,5 +661,5 @@ C.forEach(c=>c.querySelector("input").onchange=e=>{if(e.target.checked)s[c.datas
 w.onchange=draw;h.onclick=()=>{const v=h.getAttribute("aria-pressed")!=="true";h.setAttribute("aria-pressed",v);h.textContent=v?"Tümünü göster":"Öğrendiklerimi gizle";draw()};
 const open=v=>document.querySelectorAll("details").forEach(d=>d.open=v);
 all.onclick=()=>{const v=all.textContent.startsWith("Tüm");open(v);all.textContent=v?"Cevapları kapat":"Tüm cevapları aç"};
-addEventListener("beforeprint",()=>open(true));draw();
+addEventListener("beforeprint",()=>open(true));draw();if(SOLVED)all.click();
 </script></body></html>

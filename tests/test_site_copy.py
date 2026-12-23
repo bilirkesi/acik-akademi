@@ -174,6 +174,18 @@ class TestBothContentPaths(unittest.TestCase):
             self.assertEqual(questions.count("<article"), p["questions"], p["path"])
             self.assertEqual(questions.count('class="card must"'), p["must"], p["path"])
 
+    def test_the_solved_setting_reaches_every_question_page(self) -> None:
+        """Ana sayfadaki "çözümüyle göster" ayarını soru sayfalarının hepsi okur; deneme sınavları okumaz."""
+        src = template_source()
+        self.assertIn('const SOLVED_KEY = "pu.solved";', src)
+        self.assertIn("${STUDY_PAGES.length ? solvedToggleHtml() : \"\"}", src)
+        pages = json.loads((ROOT / "university.json").read_text(encoding="utf-8-sig"))["studyPages"]
+        for p in pages:
+            base = ROOT / "site" / p["path"]
+            for page in (base / "index.html", *base.glob("*/index.html")):
+                reads = 'localStorage.getItem("pu.solved")!=="0"' in page.read_text(encoding="utf-8")
+                self.assertEqual(reads, page.parent.name not in ("final", "kontrol"), str(page))
+
     def test_the_glossary_deck_is_wired_to_the_course(self) -> None:
         """Kelime destesi dersten açılır ve seçim çubuğundan kelime alır."""
         src = template_source()

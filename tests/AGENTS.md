@@ -22,7 +22,7 @@
   refuses an empty pool, and the bilingual reading view only appears for a course whose `pair` exists and
   whose counterpart has that chapter, plus the glossary deck's route, pick action, Leitner schedule and its
   share of the daily streak. The catalog test keeps passive courses off the home page and compares each `studyPages`
-  card's question counts with its page.
+  card's question counts with its page, and another checks that every question page reads the `pu.solved` setting.
 - `test_build.py` — `generator/scripts/build.py`'s `clean()`: numbered and by-title citation markers are dropped, markdown links and the reference list survive, and an escaped product identifier (`V\\(CLUSTER_INTERCONNECTS`) is restored to `V$CLUSTER_INTERCONNECTS` while real LaTeX is kept.
 - `test_chat.py` — the question-and-answer corpus: the generator reads the model's JSON (including the invalid escapes it writes), the prompt asks for source citations, the export drops incomplete items, the OKF page groups the corpus by chapter, and the retrieval rule rejects a hit below a third of the best possible score or below 40% question-term coverage. The stop words and both thresholds are read from `app.js`, so the test cannot drift from the site.
 - `test_check_chat_corpus.py` — `scripts/check_chat_corpus.py`: a clean corpus has no findings, a missing answer or
@@ -47,7 +47,7 @@
 - Keep the suite stdlib-only (`unittest`); do not add pytest.
 
 ## Verification
-- `py -3 -m unittest discover -s tests` — 191 tests, must exit 0. Run after any change to `data/`, `coursegraph/`, or the export scripts.
+- `py -3 -m unittest discover -s tests` — 192 tests, must exit 0. Run after any change to `data/`, `coursegraph/`, or the export scripts.
 - CI runs the same command on every push to `main` and on every pull request (`.github/workflows/tests.yml`).
 
 ## Child DOX Index

@@ -18,7 +18,7 @@ table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);pad
 @media print{.row,summary{display:none}body{background:#fff;color:#000;font-size:12px}.card{break-inside:avoid;margin:6px 0;padding:8px 10px}.done{opacity:1}}
 </style></head><body><main>
 <h1>İleri Bilgisayar Mimarisi: çözümlü uygulama soruları</h1>
-<p class="mut">52 çözümlü soru, 5 şıklı. Bir şıkka dokununca cevap ve çözüm açılır. Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a> · <a href="../kontrol/">Sınav kontrol listesi</a></p>
+<p class="mut">52 çözümlü soru, 5 şıklı. <span id="mode">Bir şıkka dokununca cevap ve çözüm açılır.</span> Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a> · <a href="../kontrol/">Sınav kontrol listesi</a></p>
 <div class="row"><select id="w" aria-label="Hafta"><option value="">Tüm haftalar</option><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option><option value="5">5. hafta</option><option value="6">6. hafta</option><option value="7">7. hafta</option><option value="8">8. hafta</option><option value="9">9. hafta</option><option value="10">10. hafta</option><option value="11">11. hafta</option><option value="12">12. hafta</option><option value="13">13. hafta</option><option value="14">14. hafta</option><option value="x">Yanlışlarım</option></select>
 <button id="reset">Baştan çöz</button><span id="n" class="mut" aria-live="polite"></span></div>
 <article class="card" data-w="1">
@@ -490,13 +490,17 @@ MIPS = 8 × 10^6 / (0,02 × 10^6) = 400
 MFLOPS = 2 × 10^6 / (0,02 × 10^6) = 100</div><div class="tip">Tuzak: MIPS bütün komutları, MFLOPS yalnızca kayan noktalı işlemleri sayar.</div></details>
 </article>
 </main><script>
+/* ana sayfadaki "cevabı ve çözümüyle göster" ayarı; varsayılan açık */
+const solved=()=>{try{return localStorage.getItem("pu.solved")!=="0"}catch(e){return true}},SOLVED=solved();
+addEventListener("pageshow",e=>{if(e.persisted&&solved()!==SOLVED)location.reload()});
 const K="ibm-uygulama-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),n=document.getElementById("n");
 let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
-const stat=()=>{const v=Object.values(s);n.textContent=`Çözülen ${v.length}/${C.length}, doğru ${v.filter(x=>x[1]).length}`};
-const paint=(c,i)=>{const b=[...c.querySelectorAll(".opt")],r=s[i];b.forEach((x,k)=>{x.disabled=!!r;x.classList.toggle("ok",!!r&&"ok" in x.dataset);x.classList.toggle("no",!!r&&k===r[0]&&!r[1])});c.querySelector("details").open=!!r};
+const stat=()=>{if(SOLVED)return;const v=Object.values(s);n.textContent=`Çözülen ${v.length}/${C.length}, doğru ${v.filter(x=>x[1]).length}`};
+const paint=(c,i)=>{const b=[...c.querySelectorAll(".opt")],r=SOLVED?[-1,1]:s[i];b.forEach((x,k)=>{x.disabled=!!r;x.classList.toggle("ok",!!r&&"ok" in x.dataset);x.classList.toggle("no",!!r&&k===r[0]&&!r[1])});c.querySelector("details").open=!!r};
 C.forEach((c,i)=>{c.querySelectorAll(".opt").forEach((b,k)=>b.onclick=()=>{s[i]=[k,"ok" in b.dataset?1:0];save();paint(c,i);stat()});paint(c,i)});
 const filt=()=>C.forEach((c,i)=>c.hidden=w.value==="x"?!(s[i]&&!s[i][1]):!!w.value&&c.dataset.w!==w.value);
 w.onchange=filt;document.getElementById("reset").onclick=()=>{C.forEach((c,i)=>{if(!c.hidden){delete s[i];paint(c,i)}});save();stat()};
 addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));stat();
+if(SOLVED){document.getElementById("mode").innerHTML='Cevaplar ve çözümler açık. Kendin çözmek istersen <a href="../../">ana sayfadaki</a> ayarı kapat.';document.getElementById("reset").hidden=true;w.querySelector('[value="x"]').remove()}
 </script></body></html>

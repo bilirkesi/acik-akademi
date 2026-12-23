@@ -244,13 +244,16 @@ let st={wrong:[],done:{},exams:[]};try{st=Object.assign(st,JSON.parse(localStora
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const LET="ABCDE";
 const card=(...k)=>$("div",{className:"card"},...k);
-// tek soru kartı; live=true ise tıklanınca cevabı gösterir
+/* ana sayfadaki "cevabı ve çözümüyle göster" ayarı; varsayılan açık */
+const solved=()=>{try{return localStorage.getItem("pu.solved")!=="0"}catch(e){return true}},SOLVED=solved();
+addEventListener("pageshow",e=>{if(e.persisted&&solved()!==SOLVED)location.reload()});
+// tek soru kartı; live=true ise cevabı tıklanınca, ayar açıksa hemen gösterir
 function qcard(q,label,live,cb){
   const opts=shuf(q[2].map((t,i)=>({t,ok:i===0}))),c=card($("div",{className:"mut",textContent:label}),$("p",{className:"q",textContent:q[1]}));
   const bs=opts.map((o,i)=>$("button",{className:"opt",textContent:`${LET[i]}) ${o.t}`}));let sel=-1;
   const reveal=()=>{bs.forEach((b,i)=>{b.disabled=true;if(opts[i].ok){b.classList.add("ok");b.textContent+="  ✓"}else if(i===sel){b.classList.add("no");b.textContent+="  ✗"}});c.append($("div",{className:"exp",textContent:q[3]}))};
   bs.forEach((b,i)=>b.onclick=()=>{sel=i;if(live){reveal();cb(opts[i].ok,c)}else{bs.forEach((x,j)=>{x.classList.toggle("sel",i===j);x.setAttribute("aria-pressed",i===j)});cb()}});
-  c.append(...bs);c.reveal=reveal;c.result=()=>sel<0?null:opts[sel].ok;return c;
+  c.append(...bs);c.reveal=reveal;c.result=()=>sel<0?null:opts[sel].ok;if(live&&SOLVED){reveal();cb(null,c)}return c;
 }
 function mark(q,ok){const id=Q.indexOf(q);if(id<0)return;st.wrong=st.wrong.filter(x=>x!==id);if(!ok)st.wrong.push(id);st.done[id]=ok?1:0;save()}
 const V={
@@ -271,15 +274,15 @@ const V={
 "Soru bankası"(){
   const s=$("select",{"aria-label":"Hafta"},$("option",{value:"0",textContent:"Tüm haftalar"}),...WEEKS.map((w,i)=>$("option",{value:i+1,textContent:`${i+1}. ${w[0]}`})),$("option",{value:"w",textContent:"Yanlışlarım"})),info=$("span",{className:"mut"}),box=$("div");
   let list=[],k=0,ok=0;
-  const show=()=>{box.textContent="";if(!list.length){box.append(card("Bu listede soru yok."));return}if(k>=list.length){box.append(card($("h2",{textContent:`Bitti: ${ok}/${list.length} doğru`}),$("button",{className:"pri",textContent:"Yeniden başlat",onclick:start})));return}
-    const q=list[k];box.append(qcard(q,`Soru ${k+1}/${list.length}, ${q[0]}. hafta`,true,(r,c)=>{mark(q,r);if(r)ok++;stat();const b=$("button",{className:"pri",textContent:"Sonraki soru",onclick:()=>{k++;show()}});c.append($("p",{},b));b.focus()}))};
+  const show=()=>{box.textContent="";if(!list.length){box.append(card("Bu listede soru yok."));return}if(k>=list.length){box.append(card($("h2",{textContent:SOLVED?`Bitti: ${list.length} soru`:`Bitti: ${ok}/${list.length} doğru`}),$("button",{className:"pri",textContent:"Yeniden başlat",onclick:start})));return}
+    const q=list[k];box.append(qcard(q,`Soru ${k+1}/${list.length}, ${q[0]}. hafta`,true,(r,c)=>{if(r!==null)mark(q,r);if(r)ok++;stat();const b=$("button",{className:"pri",textContent:"Sonraki soru",onclick:()=>{k++;show()}});c.append($("p",{},b));b.focus()}))};
   const stat=()=>info.textContent=`Çözülen ${Object.keys(st.done).length}/${Q.length}, tekrar bekleyen yanlış ${st.wrong.length}`;
   const start=()=>{list=shuf(s.value==="w"?st.wrong.map(i=>Q[i]).filter(Boolean):Q.filter(q=>s.value==="0"||q[0]==s.value));k=ok=0;stat();show()};
   s.onchange=start;main.append($("div",{className:"row"},s,info),box);start();
 },
 "İşlem soruları"(){
   const names=Object.keys(G),s=$("select",{"aria-label":"İşlem türü"},$("option",{value:"",textContent:"Karışık"}),...names.map(n=>$("option",{value:n,textContent:n}))),info=$("span",{className:"mut",textContent:"Her seferinde yeni sayılar üretilir."}),box=$("div");let n=0,ok=0;
-  const show=()=>{box.textContent="";const t=s.value||pick(names),q=G[t]();box.append(qcard(q,`${t}, ${q[0]}. hafta`,true,(r,c)=>{n++;if(r)ok++;info.textContent=`Bu oturum: ${ok}/${n} doğru`;const b=$("button",{className:"pri",textContent:"Yeni soru",onclick:show});c.append($("p",{},b));b.focus()}))};
+  const show=()=>{box.textContent="";const t=s.value||pick(names),q=G[t]();box.append(qcard(q,`${t}, ${q[0]}. hafta`,true,(r,c)=>{if(r!==null){n++;if(r)ok++;info.textContent=`Bu oturum: ${ok}/${n} doğru`}const b=$("button",{className:"pri",textContent:"Yeni soru",onclick:show});c.append($("p",{},b));b.focus()}))};
   s.onchange=show;main.append($("div",{className:"row"},s,info),box);show();
 },
 "Deneme"(){

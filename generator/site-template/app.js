@@ -450,8 +450,21 @@
         <div class="crest-lg">${crest()}</div>
       </section>
       ${ACTIVE.length ? chatCtaHtml() : ""}
+      ${STUDY_PAGES.length ? solvedToggleHtml() : ""}
       <div class="catalog">${pages}${cards}${ghost}</div>`;
   }
+
+  // Çalışma sayfaları (site/<ders>/) bu ayarı kendileri okur: "0" değilse soruları cevabı ve çözümüyle açar.
+  const SOLVED_KEY = "pu.solved";
+  function solvedToggleHtml() {
+    let on = true;
+    try { on = localStorage.getItem(SOLVED_KEY) !== "0"; } catch (e) { /* özel mod */ }
+    return `<label class="chk-inline" style="margin:0 0 1rem"><input type="checkbox" id="solved-toggle"${on ? " checked" : ""}><span>Soruları cevabı ve çözümüyle göster<small class="muted">Kapatırsan cevap, sen bir şık seçince ya da "Cevabı göster" deyince açılır. Deneme sınavlarında cevaplar hep sonda açılır.</small></span></label>`;
+  }
+  document.addEventListener("change", (e) => {
+    if (e.target.id !== "solved-toggle") return;
+    try { if (e.target.checked) localStorage.removeItem(SOLVED_KEY); else localStorage.setItem(SOLVED_KEY, "0"); } catch (err) { /* özel mod */ }
+  });
 
   // Katalogdaki "soru sor" cagrisi: korpus varsa gosterilir. Sayi build aninda data.js'e yazilir,
   // boylece katalog 1 MB'lik chat.js paketini yuklemek zorunda kalmaz.
