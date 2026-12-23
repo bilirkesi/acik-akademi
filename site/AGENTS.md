@@ -20,6 +20,7 @@
 - `assets/<slug>/` — course images (jpg/webp) served to the page and packed for offline use.
 - `goruntu-isleme/index.html` — hand-written, self-contained image-processing exam study page (Turkish, inline CSS/JS, no build step). `build.py` neither writes nor deletes it, and it is outside the course catalog, the PWA shell and the OKF bundle. Its progress key is `localStorage["gi-final-v1"]`. It is public: keep verbatim lecturer quotes out of it. Lecture videos load on click from `youtube-nocookie.com`; ids in `NO_EMBED` forbid embedding and get only a YouTube link.
 - `goruntu-isleme/sorular/index.html` — companion page of 52 priority questions with answers and timestamped YouTube links, under the same rules (hand-written, public, no lecturer quotes). The 15 `.must` cards are the highest priority. Progress key: `localStorage["gi-vurgu-v1"]`.
+- `ileri-bilgisayar-mimarisi/index.html` and `ileri-bilgisayar-mimarisi/sorular/index.html` — the same pair for advanced computer architecture (14 weeks; 72 priority questions, 23 of them `.must`), under the same rules. Every lecture video forbids embedding, so both pages only link to YouTube. Progress keys: `localStorage["ibm-final-v1"]` and `localStorage["ibm-vurgu-v1"]`.
 - `audio/<slug>/chapter-N.mp3` — committed chapter audio overviews from `scripts/generate_chapter_audio.py`; the builder only lists them (it never writes or deletes them).
 
 ## Local Contracts

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="İleri bilgisayar mimarisi için öncelikli sorular, cevapları ve ilgili ders videosu anları.">
+<title>İleri Bilgisayar Mimarisi: öncelikli sorular</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--tip:#7a5200;--tipbg:#fdf3dc;--must:#fff0d6;--mustln:#d97706;--badge:#9a3412}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--tip:#f0c667;--tipbg:#392e17;--must:#33260f;--mustln:#f59e0b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.25rem;margin:1.6em 0 .3em}h3{font-size:1.05rem;margin:.3em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:anywhere}
+.must{background:var(--must);border:2px solid var(--mustln);border-left-width:8px}.must h3{font-size:1.2rem}.must .q{font-size:1.08rem;font-weight:700}.must .mut{color:var(--ink)}
+.badge{display:inline-block;background:var(--badge);color:#fff;font-weight:700;font-size:.85rem;border-radius:999px;padding:3px 12px;margin-bottom:8px}
+.card.done{opacity:.6}.mut{color:var(--mut);font-size:.92rem}.q{font-weight:600;white-space:pre-line}.a{white-space:pre-line;margin:8px 0}
+
+.note{border-top:1px solid var(--line);padding-top:8px;color:var(--mut);white-space:pre-line}.must .note{color:var(--ink)}
+summary,label{cursor:pointer}summary{color:var(--acc);font-weight:600;padding:4px 0}label{display:inline-block;margin-top:8px}a{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+@media print{.must,.badge{print-color-adjust:exact;-webkit-print-color-adjust:exact}.row,label,summary{display:none}body{background:#fff;color:#000}.card{break-inside:avoid}.card.done{opacity:1}}
+</style></head><body><main>
+<h1>İleri Bilgisayar Mimarisi: öncelikli sorular</h1>
+<p class="mut">14 haftadan 72 soru ve cevabı. Renkli kartlar önce çalışılacak sorulardır. Öncelik sırası tahmindir. Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a></p>
+<div class="row"><select id="w" aria-label="Hafta"><option value="">Tüm haftalar</option><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option><option value="5">5. hafta</option><option value="6">6. hafta</option><option value="7">7. hafta</option><option value="8">8. hafta</option><option value="9">9. hafta</option><option value="10">10. hafta</option><option value="11">11. hafta</option><option value="12">12. hafta</option><option value="13">13. hafta</option><option value="14">14. hafta</option></select>
+<button id="hide" aria-pressed="false">Öğrendiklerimi gizle</button><button id="all">Tüm cevapları aç</button><span id="n" class="mut"></span></div>
+<section><h2>1. Mutlaka çalışılacak sorular (23)</h2>
+<p class="mut">Çıkma olasılığı yüksek görülen konular, önem sırasına göre.</p>
+<article class="card must" data-w="14" data-k="14-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">1. soru, 14. hafta, videoda <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=165s" target="_blank" rel="noopener">00:02:45</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=425s" target="_blank" rel="noopener">00:07:05</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=471s" target="_blank" rel="noopener">00:07:51</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=853s" target="_blank" rel="noopener">00:14:13</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2819s" target="_blank" rel="noopener">00:46:59</a></div>
+<h3>Tek Döngüde Statik Dallanma Öngörüsü (Dallanma VAR / YOK)</h3>
+<p class="q">MOV CX, 100 (veya 50 / 10) ile başlayan ve sonunda JNZ LOOP bulunan tek bir döngüde Statik Dallanma Öngörüsü kullanılmaktadır. (a) Başlangıç kararı &#x27;Dallanma VAR&#x27; ise, (b) Başlangıç kararı &#x27;Dallanma YOK&#x27; ise kaç doğru ve kaç yanlış öngörü yapılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">N adımlı tek bir döngüde ilk (N - 1) adımda dallanma GERÇEKLEŞİR (yukarı çıkar), yalnızca N. (son) adımda döngüden çıkılır (dallanma OLMAZ).
+• (a) Statik &#x27;Dallanma VAR&#x27; (Her zaman dallanır): (N - 1) Doğru, 1 Yanlış.   [N=100 → 99 Doğru, 1 Yanlış | N=50 → 49 Doğru, 1 Yanlış | N=10 → 9 Doğru, 1 Yanlış]
+• (b) Statik &#x27;Dallanma YOK&#x27; (Hiç dallanmaz): (N - 1) Yanlış, 1 Doğru.   [N=100 → 99 Yanlış, 1 Doğru | N=50 → 49 Yanlış, 1 Doğru | N=10 → 9 Yanlış, 1 Doğru]</div><p class="note">Statik öngörüde karar çalışma boyunca hiç değişmez. Yanlış tahmin yapıldığında komut decode aşamasında fark edilir ve 3 saat çevrimi (cycle) ceza beklenir.</p></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="14" data-k="14-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">2. soru, 14. hafta, videoda <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=585s" target="_blank" rel="noopener">00:09:45</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=731s" target="_blank" rel="noopener">00:12:11</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=829s" target="_blank" rel="noopener">00:13:49</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=1143s" target="_blank" rel="noopener">00:19:03</a></div>
+<h3>Tek Döngüde 1-Bit Dinamik Dallanma Öngörüsü (p=1 ve p=0 Başlangıcı)</h3>
+<p class="q">N = 100 (veya 10) adımlı tek bir döngüde 1-bitlik Dinamik Dallanma Öngörüsü kullanılıyor. Başlangıç öngörü biti (a) p = 1 (&#x27;Dallanma VAR&#x27;) ise, (b) p = 0 (&#x27;Dallanma YOK&#x27;) ise kaç doğru ve kaç yanlış öngörü yapılır; döngü sonunda p değeri ne olur?</p>
+<details><summary>Cevabı göster</summary><div class="a">• (a) Başlangıç p = 1 (Dallanma VAR): İlk (N - 1) adım doğru, son (N.) adımda çıkışta 1 yanlış → (N - 1) Doğru, 1 Yanlış. [N=100 → 99D, 1Y | N=10 → 9D, 1Y]. Çıkışta p kendini günceller: p = 0 olur.
+• (b) Başlangıç p = 0 (Dallanma YOK): 1. adımda dallandığı halde &#x27;yok&#x27; tahmin ettiği için 1. YANLIŞ yapılır (ve p hemen 1&#x27;e güncellenir); ortadaki (N - 2) adımda DOĞRU tahmin yapılır; N. adımda çıkışta 2. YANLIŞ yapılır (ve p tekrar 0&#x27;a döner) → (N - 2) Doğru, 2 Yanlış. [N=100 → 98D, 2Y | N=10 → 8D, 2Y].</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="14" data-k="14-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">3. soru, 14. hafta, videoda <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=1473s" target="_blank" rel="noopener">00:24:33</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=1545s" target="_blank" rel="noopener">00:25:45</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=1650s" target="_blank" rel="noopener">00:27:30</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2759s" target="_blank" rel="noopener">00:45:59</a></div>
+<h3>Amdahl Yasası ile Hızlanma (Speedup) Hesabı</h3>
+<p class="q">Tek işlemcide toplam 100 ns süren bir programın %20&#x27;si seri (paralelleştirilemeyen), %80&#x27;i ise paralelleştirilebilen kısımdan oluşmaktadır. Bu program 5 işlemcili paralel bir sistemde çalıştırıldığında yeni toplam süre kaç ns olur ve Amdahl Yasası&#x27;na göre hızlanma (Speedup) kaç katıdır?</p>
+<details><summary>Cevabı göster</summary><div class="a">• Seri kısım (bölünemez): 100 × 0,20 = 20 ns (sabit kalır).
+• Paralel kısım (5 işlemciye bölünür): (100 × 0,80) / 5 = 80 / 5 = 16 ns.
+• Yeni toplam süre: 20 + 16 = 36 ns.
+• Hızlanma (Speedup): S = 100 / 36 = 2,777... ≈ 2,78.</div><p class="note">Formül notu: Toplam süre (100 ns) verilmese bile oranlarla doğrudan aynı sonuç çıkar: S = 1 / (Seri_Oran + Paralel_Oran / P) = 1 / (0,20 + 0,80/5) = 1 / 0,36 ≈ 2,78.</p></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="14" data-k="14-4">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">4. soru, 14. hafta, videoda <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2145s" target="_blank" rel="noopener">00:35:45</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2365s" target="_blank" rel="noopener">00:39:25</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2595s" target="_blank" rel="noopener">00:43:15</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2650s" target="_blank" rel="noopener">00:44:10</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2715s" target="_blank" rel="noopener">00:45:15</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2747s" target="_blank" rel="noopener">00:45:47</a></div>
+<h3>Ortalama CPI ve MIPS Rate Hesabı</h3>
+<p class="q">Bir programdaki komut türlerinin kullanım oranları ve CPI değerleri şöyledir: Aritmetik/Lojik (%60, CPI=1), Veri Transferi/Load (%18, CPI=2), Bellek (%12, CPI=4), Kontrol/Dallanma (%10, CPI=8). İşlemci saat frekansı 400 MHz (veya 2,3 GHz) ise (a) Ortalama CPI ve (b) MIPS değeri nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">• (a) Ortalama CPI (Ağırlıklı Ortalama / Karışım Kuralı):  CPI = (0,60 × 1) + (0,18 × 2) + (0,12 × 4) + (0,10 × 8) = 0,60 + 0,36 + 0,48 + 0,80 = 2,24.
+• (b) MIPS Formülü: MIPS = f / (CPI × 10<sup>6</sup>)
+  - 400 MHz için: (400 × 10<sup>6</sup>) / (2,24 × 10<sup>6</sup>) = 400 / 2,24 ≈ 178,57 MIPS.
+  - 2,3 GHz için: (2,3 × 10<sup>9</sup>) / (2,24 × 10<sup>6</sup>) = 2300 / 2,24 ≈ 1026,79 MIPS.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="14" data-k="14-5">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">5. soru, 14. hafta, videoda <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2785s" target="_blank" rel="noopener">00:46:25</a></div>
+<h3>Bellek Bitiş Adresi Hatırlatması (1 KB, 100 KB vb.)</h3>
+<p class="q">0&#x27;dan başlayan 1 KB&#x27;lık ve 100 KB&#x27;lık belleklerin hexadecimal (16&#x27;lık) bitiş adresleri nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">• 1 KB = 1024 byte → Bitiş adresi = 1024 - 1 = 1023<sub>10</sub> = 3FFh (10 bit).
+• 100 KB = 100 × 1024 = 102.400 byte → Bitiş adresi = 102.399<sub>10</sub> = 18FFFh. (Parçalama yöntemiyle: 64 KB [00000–0FFFF] + 32 KB [10000–17FFF] + 4 KB [18000–18FFF] = 18FFFh.)</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="13" data-k="13-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">6. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=2210s" target="_blank" rel="noopener">00:36:50</a> / <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=2255s" target="_blank" rel="noopener">00:37:35</a> / <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=2521s" target="_blank" rel="noopener">00:42:01</a></div>
+<h3>Tek Döngüde 1-Bit Dallanma Öngörüsü (Branch Prediction)</h3>
+<p class="q">counter ← 100 ile başlayan ve sonunda BNZ LOOP bulunan döngüde başlangıçta p=1 (&#x27;Dallanma VAR&#x27;) ise kaç doğru ve kaç yanlış öngörü yapılır; döngü sonunda p kaç olur?</p>
+<details><summary>Cevabı göster</summary><div class="a">İlk 99 çalışmada dallanma gerçekleşir ve p=1 olduğu için 99 DOĞRU öngörü yapılır. 100. çalışmada döngüden çıkılır (dallanma yok) ancak p=1 tahmin ettiği için 1 YANLIŞ olur ve p ← 0 olarak güncellenir. Başarı: %99.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="9" data-k="9-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">7. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=479s" target="_blank" rel="noopener">00:07:59</a> / <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=1220s" target="_blank" rel="noopener">00:20:20</a></div>
+<h3>1 KB&#x27;lık Belleğin Hexadecimal Bitiş Adresi</h3>
+<p class="q">000h adresinden başlayan 1 KB&#x27;lık belleğin adres bit sayısı kaçtır ve hexadecimal bitiş adresi nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">1 KB = 2<sup>10</sup> = 1024 byte → 10 bit adres gerekir. Bitiş adresi = 2<sup>10</sup> - 1 = 1023 = (11 1111 1111)<sub>2</sub>. Sağdan 4&#x27;erli gruplanınca (0011)(1111)(1111) = 3FFh.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="9" data-k="9-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">8. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=734s" target="_blank" rel="noopener">00:12:14</a> / <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=816s" target="_blank" rel="noopener">00:13:36</a> / <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=1220s" target="_blank" rel="noopener">00:20:20</a></div>
+<h3>1 MB&#x27;lık Belleğin Adres Bit Sayısı ve Hex Bitiş Adresi</h3>
+<p class="q">1 MB&#x27;lık belleği adreslemek için kaç bit gerekir ve hexadecimal bitiş adresi nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">1 MB = 2<sup>20</sup> byte → 20 bit adres. Bitiş adresi 20 adet 1 demektir; sağdan 4&#x27;erli 5 tam grup oluşur → FFFFFh (5 tane F).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="9" data-k="9-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">9. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=816s" target="_blank" rel="noopener">00:13:36</a> / <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=879s" target="_blank" rel="noopener">00:14:39</a> / <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=1231s" target="_blank" rel="noopener">00:20:31</a></div>
+<h3>1 GB&#x27;lık Belleğin Adres Bit Sayısı ve Hex Bitiş Adresi</h3>
+<p class="q">1 GB&#x27;lık belleği adreslemek için kaç bit gerekir ve hexadecimal bitiş adresi nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">1 GB = 2<sup>30</sup> byte → 30 bit adres. 30 adet 1 sağdan 4&#x27;erli ayrıldığında 7 tam grup (28 bit = 7 tane F) ve en solda 2 bit (11<sub>2</sub> = 3) kalır → 3FFFFFFFh.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="9" data-k="9-5">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">10. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=590s" target="_blank" rel="noopener">00:09:50</a> / <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=1297s" target="_blank" rel="noopener">00:21:37</a></div>
+<h3>Hex Bitiş Adresinden Bellek Boyutu Bulma (7FFh)</h3>
+<p class="q">000h adresinden başlayıp 7FFh adresinde biten belleğin boyutu kaç KB&#x27;tır?</p>
+<details><summary>Cevabı göster</summary><div class="a">7FFh = (111 1111 1111)<sub>2</sub> → 3 + 4 + 4 = 11 bit. Bellek boyutu = 2<sup>11</sup> = 2 × 2<sup>10</sup> = 2 KB.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="10" data-k="10-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">11. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1444s" target="_blank" rel="noopener">00:24:04</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1688s" target="_blank" rel="noopener">00:28:08</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=2276s" target="_blank" rel="noopener">00:37:56</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=2456s" target="_blank" rel="noopener">00:40:56</a></div>
+<h3>DMA Zamanlama Problemi 1 – 1. ve 2. Sözcük Bitiş Zamanı</h3>
+<p class="q">Komut çevrimi [Komut alma: 60 ns (bellekli), Çözme: 20 ns (belleksiz), Operand alma: 60 ns (bellekli), Yürütme: 30 ns (belleksiz)] ve bellek/G-Ç erişimi 50 ns olan sistemde, örtülü (fly-by) ve çevrim çalmalı DMAC t=5 ns&#x27;de istek yaparsa 1. ve 2. sözcük aktarımı ne zaman biter?</p>
+<details><summary>Cevabı göster</summary><div class="a">• 1. Sözcük: MİB Komut Alma&#x27;yı (0..60 ns) bitirir → DMAC yolu alır (50 ns) → 60 + 50 = 110 ns.
+• 2. Sözcük: MİB Çözme&#x27;yi (60..80 ns) paralel bitirip 110 ns&#x27;ye kadar bekler; t=110&#x27;da Operand Alma&#x27;yı (60 ns → 170 ns) yapar → DMAC yolu alır (50 ns) → 170 + 50 = 220 ns.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="10" data-k="10-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">12. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1805s" target="_blank" rel="noopener">00:30:05</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1860s" target="_blank" rel="noopener">00:31:00</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=2010s" target="_blank" rel="noopener">00:33:30</a></div>
+<h3>DMA Zamanlama Problemi 1 (b &amp; c) – İlk Komut, 10 Sözcük ve Program Bitişi</h3>
+<p class="q">Aynı sistemde (a) MİB ilk komutu ne zaman bitirir? (b) DMAC 10 sözcüğü ne zaman bitirir? (c) 10 komutluk program ne zaman biter?</p>
+<details><summary>Cevabı göster</summary><div class="a">• (a) İlk komut: 60 (Komut alma) + 50 (Çözme 20 + bekleme 30) + 60 (Operand alma) + 30 (Yürütme, DMA ile paralel) = 200 ns.
+• (b) 10 Sözcük: 1 komut çevriminde (220 ns) 2 sözcük aktarılır → 5 × 220 = 1100 ns.
+• (c) 10 Komutluk Program: Kalan 5 komut DMA&#x27;sız (60+20+60+30 = 170 ns/komut) çalışır → 1100 + (5 × 170) = 1950 ns.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="10" data-k="10-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">13. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=2055s" target="_blank" rel="noopener">00:34:15</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=2272s" target="_blank" rel="noopener">00:37:52</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=2403s" target="_blank" rel="noopener">00:40:03</a></div>
+<h3>DMA Zamanlama Problemi 2 – 1., 2. ve 3. Sözcük Bitiş Zamanları</h3>
+<p class="q">Komut çevrimi [Komut alma+çözme: 60 ns (B), Operand alma: 70 ns (B), Yürütme: 30 ns (belleksiz), Sonuç yazma: 60 ns (B)] ve erişim süresi 50 ns iken, t=20 ns&#x27;de istek yapan örtülü/çevrim çalmalı DMAC 1., 2. ve 3. sözcükleri ne zaman bitirir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Çevrim çalmada DMAC her bellek erişimli yol çevrimi bittiğinde yolu alabilir:
+• 1. Sözcük: 60 + 50 = 110 ns.
+• 2. Sözcük: 110 + 70 (Operand alma) + 50 = 230 ns (Yürütme 30 ns bu aralıkta paralel biter).
+• 3. Sözcük: 230 + 60 (Sonuç yazma; 1. komut t=290 ns&#x27;de biter) + 50 = 340 ns.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="12" data-k="12-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">14. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=1745s" target="_blank" rel="noopener">00:29:05</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=2587s" target="_blank" rel="noopener">00:43:07</a></div>
+<h3>Tek Blokta Kalan Dizide Hit / Miss ve Bitiş Adresi</h3>
+<p class="q">Ana Bellek 256K, Cep Bellek 2K ve Blok Boyu 16 sözcük olan sistemde başlangıç adresi $00002 olan 10 sözcüklük dizinin bitiş adresi nedir; kaç Miss ve kaç Hit gerçekleşir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Blok 0 ($00000–$0000F) 16 sözcüktür. $00002&#x27;den itibaren 10 sözcük (2,3,4,5,6,7,8,9,A,B) → Bitiş adresi $0000B. Tümü tek bloğa sığar: İlk sözcükte 1 Miss (Blok 0&#x27;ın tamamı cebe kopyalanır), kalan 9 sözcükte 9 Hit (%90 vuru, 1 çerçeve).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="12" data-k="12-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">15. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=584s" target="_blank" rel="noopener">00:09:44</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=1950s" target="_blank" rel="noopener">00:32:30</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=2270s" target="_blank" rel="noopener">00:37:50</a></div>
+<h3>Sonraki Bloğa Taşan Dizide Hit / Miss ve Çerçeve Sayısı</h3>
+<p class="q">Aynı sistemde (Blok Boyu = 16 sözcük) başlangıç adresi $0000A olan 10 sözcüklük dizinin bitiş adresi, Miss/Hit sayısı ve kapladığı çerçeve sayısı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Blok 0&#x27;da A,B,C,D,E,F (6 sözcük → 1 Miss, 5 Hit); Blok 1&#x27;e taşan 0,1,2,3 ($00010–$00013, 4 sözcük → 1 Miss, 3 Hit). Toplam: Son adres $00013 | 2 Miss, 8 Hit (%80 vuru) | 2 Çerçeve.</div><p class="note">Kısayol: Miss Sayısı = Dokunulan Blok Sayısı; Hit Sayısı = Toplam Sözcük - Miss Sayısı.</p></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="12" data-k="12-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">16. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=1287s" target="_blank" rel="noopener">00:21:27</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=1815s" target="_blank" rel="noopener">00:30:15</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=2592s" target="_blank" rel="noopener">00:43:12</a></div>
+<h3>Ana Bellek Blok Sayısı ve Cep Bellek Çerçeve Sayısı Hesabı</h3>
+<p class="q">256 KB ana bellek ve 2 KB cep bellekli sistemde blok boyu 16 sözcük ise toplam kaç blok ve kaç çerçeve vardır? (1 MB / 512 B ve 64 KB / 256 B için de hesaplayınız.)</p>
+<details><summary>Cevabı göster</summary><div class="a">• 256K / 16 = 2<sup>18</sup> / 2<sup>4</sup> = 2<sup>14</sup> = 16.384 blok; 2K / 16 = 2<sup>11</sup> / 2<sup>4</sup> = 2<sup>7</sup> = 128 çerçeve.
+• 1 MB / 512 B = 2<sup>20</sup> / 2<sup>9</sup> = 2<sup>11</sup> = 2048 blok.
+• 64 KB / 256 B = 2<sup>16</sup> / 2<sup>8</sup> = 2<sup>8</sup> = 256 blok.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="11" data-k="11-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">17. soru, 11. hafta, videoda <a href="https://www.youtube.com/watch?v=nhTVqtduxg4&amp;t=877s" target="_blank" rel="noopener">00:14:37</a> / <a href="https://www.youtube.com/watch?v=nhTVqtduxg4&amp;t=937s" target="_blank" rel="noopener">00:15:37</a></div>
+<h3>Manyetik Disk Kapasitesi Hesaplama</h3>
+<p class="q">Her sektörde 512 byte, her izde ortalama 300 sektör, her yüzeyde 20.000 iz, her plakada 2 yüzey ve toplam 5 plaka bulunan diskin kapasitesi kaç GB&#x27;tır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Kapasite = 512 × 300 × 20.000 × 2 × 5 = 30.720.000.000 byte. GB için 2<sup>30</sup>&#x27;a (1.073.741.824) bölünür → ≈ 28,61 GB (28,6 GB).</div><p class="note">Mutlaka 2<sup>30</sup>&#x27;a bölünmelidir; desimal 10<sup>9</sup> ile bölme yapılmamalıdır.</p></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="11" data-k="11-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">18. soru, 11. hafta, videoda <a href="https://www.youtube.com/watch?v=nhTVqtduxg4&amp;t=1414s" target="_blank" rel="noopener">00:23:34</a> / <a href="https://www.youtube.com/watch?v=nhTVqtduxg4&amp;t=1492s" target="_blank" rel="noopener">00:24:52</a></div>
+<h3>Manyetik Disk Toplam Erişim Süresi (Access Time) Hesaplama</h3>
+<p class="q">Dönüş hızı 7200 RPM, ortalama konumlanma süresi (Ts) 9 ms ve iz başına ortalama 400 sektör olan diskte; (a) Ortalama dönüş gecikmesi (Tr), (b) 1 sektör aktarım süresi (Tts) ve (c) Toplam erişim süresi (Ta) kaç ms&#x27;dir?</p>
+<details><summary>Cevabı göster</summary><div class="a">• Tr = (1/2) × (60/7200) × 1000 = 30.000 / 7200 = 4,17 ms.
+• Tts = (60/7200) × (1/400) × 1000 = 0,0208 ms ≈ 0,02 ms.
+• Ta = Ts + Tr + Tts = 9 + 4,17 + 0,02 = 13,19 ms (Tr yaklaşık 4 ms alınırsa 13,02 ms).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="11" data-k="11-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">19. soru, 11. hafta, videoda <a href="https://www.youtube.com/watch?v=nhTVqtduxg4&amp;t=1787s" target="_blank" rel="noopener">00:29:47</a> / <a href="https://www.youtube.com/watch?v=nhTVqtduxg4&amp;t=2483s" target="_blank" rel="noopener">00:41:23</a> / <a href="https://www.youtube.com/watch?v=nhTVqtduxg4&amp;t=2600s" target="_blank" rel="noopener">00:43:20</a></div>
+<h3>RAID 0, RAID 1 ve RAID 5 Özellikleri</h3>
+<p class="q">RAID 0, RAID 1 ve RAID 5 düzeylerinin temel çalışma yöntemlerini, disk sayılarını ve arıza toleranslarını açıklayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">• RAID 0 (Striping – Şeritleme): Veriler parçalara (strip/chunk) ayrılıp disklere dağıtılır (N disk). En yüksek hız ama arıza koruması YOKTUR (1 disk bozulursa tüm veri gider).
+• RAID 1 (Mirroring – Aynalama): Verinin birebir kopyası diğer diske yazılır (2N disk). 1 disk bozulsa da sistem çalışır, yeni disk takılınca Rebuild yapılır.
+• RAID 5 (Dağıtılmış Eşlik): Eşlik (P) bilgileri tüm disklere çapraz dağıtılır (N+1 disk). RAID 4&#x27;teki tek eşlik diski darboğazını çözer; 1 disk arızasına dayanır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="13" data-k="13-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">20. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=840s" target="_blank" rel="noopener">00:14:00</a> / <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=1180s" target="_blank" rel="noopener">00:19:40</a> / <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=2256s" target="_blank" rel="noopener">00:37:36</a></div>
+<h3>İş Hattı Saat Çevrim Zamanı (tp) Hesabı</h3>
+<p class="q">Katman süreleri S1=30 ns, S2=30 ns, S3=40 ns ve saklayıcı (register) gecikmesi dl=5 ns olan iş hattının saat çevrim zamanı (tp) nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">tp = max(τi) + dl = max(30, 30, 40) + 5 = 40 + 5 = 45 ns.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="13" data-k="13-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">21. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=1077s" target="_blank" rel="noopener">00:17:57</a> / <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=1240s" target="_blank" rel="noopener">00:20:40</a> / <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=1293s" target="_blank" rel="noopener">00:21:33</a></div>
+<h3>3 Farklı Bölme Senaryosunda Hızlanma (Speedup) Karşılaştırması</h3>
+<p class="q">Toplam süresi tn=100 ns, dl=5 ns ve n=10 komut için Durum A (50, 50), Durum B (25, 25, 50) ve Durum C (30, 30, 40) hızlanma (Speedup) değerlerini hesaplayıp en iyisini seçiniz.</p>
+<details><summary>Cevabı göster</summary><div class="a">Seri süre = n·tn = 10 × 100 = 1000 ns. Formül: S = (n·tn) / ((k + n - 1)·tp).
+• Durum A (k=2, tp=55): 1000 / (11×55) = 1000 / 605 ≈ 1,65.
+• Durum B (k=3, tp=55): 1000 / (12×55) = 1000 / 660 ≈ 1,52.
+• Durum C (k=3, tp=45): 1000 / (12×45) = 1000 / 540 ≈ 1,85 → EN İYİ / EN VERİMLİ.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="7" data-k="7-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">22. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1685s" target="_blank" rel="noopener">00:28:05</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1944s" target="_blank" rel="noopener">00:32:24</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1963s" target="_blank" rel="noopener">00:32:43</a></div>
+<h3>Harvard vs. Von Neumann Mimarisi</h3>
+<p class="q">Komut ve verinin aynı anda paralel olarak getirilebildiği mimari hangisidir? Von Neumann mimarisinden farkı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">HARVARD mimarisinde komut ve veri ayrı belleklerde saklanır ve ayrı adres/veri yollarına sahip olduğu için komut ile veri AYNI ANDA getirilebilir (daha hızlı ama pahalı). VON NEUMANN mimarisinde ise komut ve veri tek bir bellekte saklanır ve tek yol kullanıldığı için aynı anda getirilemez (sırayla getirilir, daha ucuzdur).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="7" data-k="7-7">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">23. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=2145s" target="_blank" rel="noopener">00:35:45</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=2227s" target="_blank" rel="noopener">00:37:07</a></div>
+<h3>İşlemci Performansı &amp; CPI</h3>
+<p class="q">Bir programda 5 ns süren A komutundan 50 adet ve 3 ns süren B komutundan 100 adet varsa toplam çalışma süresi ve komut başına ortalama süre (veya CPI mantığı) nasıl hesaplanır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Toplam süre = (50 × 5) + (100 × 3) = 250 + 300 = 550 ns. Toplam komut sayısı = 150. Ortalama komut süresi = 550 / 150 ≈ 3,67 ns/komut. (Aynı ağırlıklı ortalama formülü saat çevrimi cinsinden verildiğinde ortalama CPI&#x27;yı verir.)</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article></section>
+<section><h2>2. Temel konular (28)</h2>
+<p class="mut">Haftaya göre sıralı.</p>
+<article class="card" data-w="1" data-k="1-1">
+
+<div class="mut">24. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2203s" target="_blank" rel="noopener">00:36:43</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2469s" target="_blank" rel="noopener">00:41:09</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2490s" target="_blank" rel="noopener">00:41:30</a></div>
+<h3>Program Counter (PC) ve Instruction Register (IR) Görevleri</h3>
+<p class="q">İşlemcideki Program Counter (PC) ve Instruction Register (IR) kaydedicilerinin temel görevleri nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Program Counter (PC): Çalıştırılacak bir sonraki komutun bellek adres bilgisini saklar (atlama/dallanma komutlarında da sıradaki hedef adresi tutar). Instruction Register (IR): O anda yürütülmekte olan (aktif) komutu saklar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="1" data-k="1-2">
+
+<div class="mut">25. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=518s" target="_blank" rel="noopener">00:08:38</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=830s" target="_blank" rel="noopener">00:13:50</a></div>
+<h3>Bir Sistemin Bilgisayar Olması İçin Gereken Temel Birimler</h3>
+<p class="q">Bir sistemin bilgisayar olarak adlandırılabilmesi için sahip olması gereken 4 temel yapısal birim nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">1) Giriş/Çıkış (G/Ç – I/O) Ünitesi, 2) Bellek (Ana Bellek / Main Memory), 3) Kontrol Ünitesi ve 4) İşlemci (CPU). Üst düzey mimari şemada bunları birbirine bağlayan Sistem Yolu (System Bus) da yer alır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="1" data-k="1-3">
+
+<div class="mut">26. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=1061s" target="_blank" rel="noopener">00:17:41</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2612s" target="_blank" rel="noopener">00:43:32</a></div>
+<h3>İşlemcinin (CPU) İçerisindeki Temel Yapısal Bileşenler</h3>
+<p class="q">Merkezi İşlem Birimi (CPU) içerisinde hangi temel donanım bileşenleri yer alır?</p>
+<details><summary>Cevabı göster</summary><div class="a">1) Kaydediciler (Registers), 2) Aritmetik Lojik Ünite (ALU – modern işlemcilerde ek olarak FPU), 3) Kontrol Ünitesi (Control Unit), 4) İç Veri Yolu (Internal Bus: adres, veri ve kontrol yolları).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="1" data-k="1-4">
+
+<div class="mut">27. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2014s" target="_blank" rel="noopener">00:33:34</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2153s" target="_blank" rel="noopener">00:35:53</a></div>
+<h3>ALU İçerisinde Yer Alan Register (MBR – Memory Buffer Register)</h3>
+<p class="q">IAS mimarisinde bellek ile veri alışverişini tamponlayan ve ALU tarafında yer alan register hangisidir? ALU içinde hangi registerlar bulunur?</p>
+<details><summary>Cevabı göster</summary><div class="a">Memory Buffer Register (MBR) bellek ile veri alışverişini tamponlar. IAS şemasında ALU (veri işleme) bloğu içerisinde AC (Akümülatör), MQ (Multiplier-Quotient) ve MBR (Memory Buffer Register) yer alır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="2" data-k="2-1">
+
+<div class="mut">28. soru, 2. hafta, videoda <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=2066s" target="_blank" rel="noopener">00:34:26</a> / <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=2146s" target="_blank" rel="noopener">00:35:46</a> / <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=2192s" target="_blank" rel="noopener">00:36:32</a></div>
+<h3>Sistem Yolunda (System Bus) Tek Yönlü ve Çift Yönlü Yollar</h3>
+<p class="q">CPU ile ana bellek (RAM) arasındaki iletişimde Sistem Yolu&#x27;nu oluşturan Veri Yolu, Adres Yolu ve Kontrol Yolu&#x27;ndan hangisi tek yönlü, hangileri çift yönlüdür?</p>
+<details><summary>Cevabı göster</summary><div class="a">Adres Yolu (Address Bus) TEK YÖNLÜDÜR (adresi yalnızca işlemci/CPU üretip belleğe gönderir; belleğin adres üretme yeteneği yoktur). Veri Yolu (Data Bus) ve Kontrol Yolu (Control Bus) ise ÇİFT YÖNLÜDÜR.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="2" data-k="2-2">
+
+<div class="mut">29. soru, 2. hafta, videoda <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=1005s" target="_blank" rel="noopener">00:16:45</a> / <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=1880s" target="_blank" rel="noopener">00:31:20</a> / <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=1916s" target="_blank" rel="noopener">00:31:56</a> / <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=1983s" target="_blank" rel="noopener">00:33:03</a></div>
+<h3>Bit Sayısından Bellek (RAM) Boyutu Hesaplama</h3>
+<p class="q">Her bellek hücresinin 1 byte kabul edildiği bir sistemde 10 bitlik, 16 bitlik ve 20 bitlik adres yolu ile maksimum ne kadar büyüklükte RAM adreslenebilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">• 10 bit → 2<sup>10</sup> byte = 1.024 byte = 1 KB
+• 16 bit → 2<sup>16</sup> byte = 2<sup>6</sup> × 2<sup>10</sup> byte = 64 KB
+• 20 bit → 2<sup>20</sup> byte = 2<sup>10</sup> × 2<sup>10</sup> byte = 1 MB</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="2" data-k="2-3">
+
+<div class="mut">30. soru, 2. hafta, videoda <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=138s" target="_blank" rel="noopener">00:02:18</a></div>
+<h3>PC (Program Counter) ve IR (Instruction Register) Ayrımı</h3>
+<p class="q">&#x27;Çalıştırılacak bir sonraki komutun adresini tutan kaydedici&#x27; ve &#x27;o anda çalıştırılan komutu tutan kaydedici&#x27; sorulduğunda cevaplar sırasıyla nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Bir sonraki komutun adresi: PC (Program Counter). O anda çalıştırılan komut: IR (Instruction Register).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="3" data-k="3-1">
+
+<div class="mut">31. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=1453s" target="_blank" rel="noopener">00:24:13</a> / <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=1538s" target="_blank" rel="noopener">00:25:38</a> / <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=1581s" target="_blank" rel="noopener">00:26:21</a></div>
+<h3>1 KB, 1 MB ve 1 GB İçin Gereken Bit Sayısı</h3>
+<p class="q">1 KB, 1 MB ve 1 GB büyüklüğünde farklı adres/sayı üretebilmek için sırasıyla kaç bit gerekir?</p>
+<details><summary>Cevabı göster</summary><div class="a">• 1 KB (2<sup>10</sup> = 1.024) → 10 bit
+• 1 MB (2<sup>20</sup> = 1.048.576) → 20 bit
+• 1 GB (2<sup>30</sup>) → 30 bit</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="3" data-k="3-2">
+
+<div class="mut">32. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=2516s" target="_blank" rel="noopener">00:41:56</a> / <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=2529s" target="_blank" rel="noopener">00:42:09</a></div>
+<h3>İkilik Tabanda Tümleme (Negatif Alma)</h3>
+<p class="q">3 bitlik ikilik (binary) 101<sub>2</sub> sayısının 2&#x27;ye tümleyeni (negatifi) kaçtır?</p>
+<details><summary>Cevabı göster</summary><div class="a">2<sup>3</sup> ifadesi onluk 8 olarak değil, ikilik 1000<sub>2</sub> olarak yazılır: 1000<sub>2</sub> - 101<sub>2</sub> = 011<sub>2</sub>. (Kısayol: bitleri tersle 010 + 1 = 011<sub>2</sub>.) Yanlış olan &#x27;8 - 101 = -93&#x27; çeldiricisine düşülmemelidir!</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-1">
+
+<div class="mut">33. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=1449s" target="_blank" rel="noopener">00:24:09</a> / <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=1613s" target="_blank" rel="noopener">00:26:53</a> / <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=1666s" target="_blank" rel="noopener">00:27:46</a></div>
+<h3>Virgüllü (Kesirli) Onluk Sayıyı İkilik Sisteme Çevirme</h3>
+<p class="q">Onluk sistemdeki 0,625 (veya 0,5) sayısını ikilik (binary) sisteme çeviriniz.</p>
+<details><summary>Cevabı göster</summary><div class="a">0,625 × 2 = 1,25 → tam kısım 1 (kalan 0,25)
+0,25 × 2 = 0,50 → tam kısım 0 (kalan 0,50)
+0,50 × 2 = 1,00 → tam kısım 1 (kalan 0, işlem biter).
+Yukarıdan aşağı yazılır: 0,625<sub>10</sub> = 0,101<sub>2</sub>. (Aynı yöntemle 0,5<sub>10</sub> = 0,1<sub>2</sub>.)</div><p class="note">Tam kısımda kalanlar tersten yazılırken, VİRGÜLDEN SONRAKİ kısımda elde edilen tam kısımlar YUKARIDAN AŞAĞI (düz sırayla) yazılır!</p></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-2">
+
+<div class="mut">34. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=2234s" target="_blank" rel="noopener">00:37:14</a> / <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=2265s" target="_blank" rel="noopener">00:37:45</a> / <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=2575s" target="_blank" rel="noopener">00:42:55</a></div>
+<h3>NAND ve NOR Özel (Evrensel) Kapılar Tanımı</h3>
+<p class="q">Lojik devrelerde NAND ve NOR kapıları hangi özel isimle anılır ve en temel özellikleri nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">NAND ve NOR kapıları &#x27;Evrensel Kapılar&#x27; (Universal Gates, özel kapılar da denir) olarak adlandırılır. En temel özellikleri, yalnızca NAND veya yalnızca NOR kapıları kullanılarak diğer tüm lojik kapıların (NOT, AND, OR, XOR vb.) ve bütün sayısal devrelerin tasarlanabilmesidir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-3">
+
+<div class="mut">35. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=2245s" target="_blank" rel="noopener">00:37:25</a></div>
+<h3>Decoder ve Encoder Görevleri</h3>
+<p class="q">Sayısal devrelerde Decoder (Kod Çözücü) ve Encoder (Kodlayıcı) birimlerinin temel görevleri nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Decoder (Kod Çözücü): n bitlik ikilik giriş kodunu çözerek en fazla 2<sup>n</sup> çıkıştan yalnızca birini aktif eder (ör. bellek adresleme ve çip seçimi). Encoder (Kodlayıcı): Bunun tam tersini yapar; 2<sup>n</sup> girişten aktif olan hattı n bitlik ikilik koda dönüştürür.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="5" data-k="5-1">
+
+<div class="mut">36. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=276s" target="_blank" rel="noopener">00:04:36</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=340s" target="_blank" rel="noopener">00:05:40</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=1116s" target="_blank" rel="noopener">00:18:36</a></div>
+<h3>Özel / Evrensel Kapılar (NAND ve NOR)</h3>
+<p class="q">Tüm lojik devrelerin tek başına gerçekleştirilebildiği özel (evrensel) mantık kapıları hangileridir ve donanımda neden tercih edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">NAND ve NOR kapılarıdır. Tercih edilme nedenleri: 1) Tek başlarına tüm diğer kapıları (NOT, AND, OR vb.) üretebilmeleri, 2) CMOS fabrikasyonunda bir NAND kapısının 4 transistörle üretilmesi (ayrı AND + NOT ise 6 transistör gerektirir) sayesinde alan, maliyet ve güç tasarrufu sağlamasıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="5" data-k="5-2">
+
+<div class="mut">37. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=2107s" target="_blank" rel="noopener">00:35:07</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=2335s" target="_blank" rel="noopener">00:38:55</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=2425s" target="_blank" rel="noopener">00:40:25</a></div>
+<h3>XOR ve XNOR Devresi</h3>
+<p class="q">XOR ve XNOR kapılarının Boole (minterm) ifadelerini yazınız ve temel kapılarla (AND, OR, NOT) devre yapısını açıklayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">• XOR: F = X&#x27;Y + XY&#x27; (İki adet NOT, iki adet AND ve bunları birleştiren bir adet OR kapısı).
+• XNOR: F = X&#x27;Y&#x27; + XY (X ve Y değillenip 1. AND kapısına, X ve Y doğrudan 2. AND kapısına girer; iki AND çıkışı OR kapısında birleşir).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="5" data-k="5-3">
+
+<div class="mut">38. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=241s" target="_blank" rel="noopener">00:04:01</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=2360s" target="_blank" rel="noopener">00:39:20</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=2453s" target="_blank" rel="noopener">00:40:53</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=2688s" target="_blank" rel="noopener">00:44:48</a></div>
+<h3>A + BC İfadesinin Sadece NAND Kapılarıyla Gerçekleştirilmesi</h3>
+<p class="q">F = A + BC lojik ifadesini yalnızca NAND kapıları kullanarak nasıl ifade eder ve devresini nasıl kurarsınız?</p>
+<details><summary>Cevabı göster</summary><div class="a">İfadeye çift tümleme (De Morgan) uygulanır:
+F = A + BC = ((A + BC)&#x27;)&#x27; = (A&#x27; · (BC)&#x27;)&#x27;
+Devre kurulumu (toplam 3 adet NAND kapısı):
+1) 1. NAND kapısı: İki girişine de A bağlanır → çıkış A&#x27;.
+2) 2. NAND kapısı: Girişlerine B ve C bağlanır → çıkış (BC)&#x27;.
+3) 3. NAND kapısı: Girişlerine A&#x27; ve (BC)&#x27; bağlanır → çıkış (A&#x27; · (BC)&#x27;)&#x27; = A + BC.</div><p class="note">Sadece NOR ile yapılmak istenseydi De Morgan adımları devam ettirilerek tüm çarpımlar toplama çevrilir: A + BC = ((A + (B&#x27; + C&#x27;)&#x27;)&#x27;)&#x27; şeklinde tamamen NOR kapılarına indirgenir.</p></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-1">
+
+<div class="mut">39. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=1810s" target="_blank" rel="noopener">00:30:10</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=2746s" target="_blank" rel="noopener">00:45:46</a></div>
+<h3>Multiplexer (MUX – Veri Seçici) Görevi</h3>
+<p class="q">Multiplexer (MUX) devresinin temel görevi nedir ve kaç seçme (select) ucu gerektirir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Çok sayıda giriş hattından (örneğin 2<sup>n</sup> giriş) seçme (select) uçlarına (n bit) verilen koda göre yalnızca 1 tanesini seçerek tek çıkışa aktaran kombinasyonel devredir (4 kamera → 2 seçme ucu → 1 ekran; 8 giriş → 3 seçme ucu; 16 giriş → 4 seçme ucu).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-2">
+
+<div class="mut">40. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=1831s" target="_blank" rel="noopener">00:30:31</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=1952s" target="_blank" rel="noopener">00:32:32</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=2120s" target="_blank" rel="noopener">00:35:20</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=2746s" target="_blank" rel="noopener">00:45:46</a></div>
+<h3>Demultiplexer (DEMUX), Decoder ve Encoder Görevleri</h3>
+<p class="q">DEMUX, Decoder ve Encoder devrelerinin görevlerini tek cümleyle karşılaştırınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">• Demultiplexer (DEMUX): MUX&#x27;un tersidir; tek bir giriş hattını seçme uçlarına göre birden fazla çıkıştan seçilen birine yönlendirir (postane / santral örneği).
+• Decoder (Kod Çözücü): Az sayıda (n bit) ikilik giriş kodunu çözerek çok sayıda (2<sup>n</sup>) çıkıştan yalnızca birini aktif eder (RAM adresleme, 7-segment ekran).
+• Encoder (Kodlayıcı): Decoder&#x27;ın tersidir; çok sayıda (2<sup>n</sup>) girişten aktif olanı az sayıda (n bit) ikilik koda dönüştürür (klavyede tuşa basınca ASCII ikilik koda çevirme).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-3">
+
+<div class="mut">41. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=2476s" target="_blank" rel="noopener">00:41:16</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=2495s" target="_blank" rel="noopener">00:41:35</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=2723s" target="_blank" rel="noopener">00:45:23</a></div>
+<h3>Flip-Flop, Latch Farkı ve Flip-Flop Çeşitleri</h3>
+<p class="q">Flip-Flop nedir, Latch (tutucu) ile farkı nedir ve 4 temel Flip-Flop çeşidi hangileridir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Flip-Flop: Saat sinyali (clock) ile senkronize tetiklenerek 1 bitlik veriyi saklayan ardışıl bellek elemanıdır. Latch (Tutucu): Clock (saat sinyali) olmadan çalışan 1 bitlik tutucu devredir. 4 temel Flip-Flop çeşidi: SR (Set-Reset), D (Data), JK ve T (Toggle).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-4">
+
+<div class="mut">42. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=445s" target="_blank" rel="noopener">00:07:25</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=1157s" target="_blank" rel="noopener">00:19:17</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=1177s" target="_blank" rel="noopener">00:19:37</a></div>
+<h3>XOR ve XNOR Devresi</h3>
+<p class="q">XOR ve XNOR devrelerinin Boole (minterm) fonksiyonları nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">XOR (eldesiz toplama / girişler farklıyken 1): F = A&#x27;B + AB&#x27;.  |  XNOR (XOR&#x27;un tersi / girişler aynıyken 1): F = A&#x27;B&#x27; + AB.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-1">
+
+<div class="mut">43. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1035s" target="_blank" rel="noopener">00:17:15</a></div>
+<h3>En Hızlı Bellek Birimi (Register)</h3>
+<p class="q">Bilgisayar bellek hiyerarşisinde işlemciye en yakın ve en hızlı bellek hangisidir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Register (Kaydedici). İşlemcinin doğrudan içinde yer aldığı için en hızlı bellek katmanıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-2">
+
+<div class="mut">44. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1282s" target="_blank" rel="noopener">00:21:22</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1510s" target="_blank" rel="noopener">00:25:10</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1773s" target="_blank" rel="noopener">00:29:33</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=1860s" target="_blank" rel="noopener">00:31:00</a></div>
+<h3>CISC vs. RISC Temel Özellikleri (Mikrokod vs. Pipeline)</h3>
+<p class="q">CISC (Complex Instruction Set Computer) ve RISC (Reduced Instruction Set Computer) mimarilerinin en ayırt edici özellikleri nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">• CISC: Çok sayıda karmaşık ve farklı uzunlukta/sürede komut içerir; doğrudan bellek (RAM) üzerinde işlem yapabilir; komutların yürütülmesinde MİKROKOD (Microcode) kullanır; pahalı ve karmaşıktır (örn. Intel x86).
+• RISC: Az sayıda basit, sabit uzunlukta ve eşit sürede çalışan komut içerir; işlemler donanım seviyesinde REGISTER&#x27;lar üzerinden yapılır (hızlı); her komut eşit sürede bittiği için PIPELINE (boru hattı / paralel yürütme) yapısına çok uygundur.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-4">
+
+<div class="mut">45. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=2380s" target="_blank" rel="noopener">00:39:40</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=2442s" target="_blank" rel="noopener">00:40:42</a></div>
+<h3>İşlemcinin 16-bit / 32-bit / 64-bit Olma Sebebi (Data Bus vs. Address Bus)</h3>
+<p class="q">Bir işlemcinin 16-bit, 32-bit veya 64-bit olarak adlandırılması hangi veri yoluna bağlıdır? 8086 işlemcisinin data/adres pin sayısı ve maksimum bellek kapasitesi nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">İşlemcinin bit genişliği (16/32/64-bit) Veri Yolu (Data Bus) uzunluğundan gelir. Adresleyebileceği maksimum RAM kapasitesi ise Adres Yolu (Address Bus) uzunluğuna bağlıdır. Intel 8086&#x27;da 16 Data pini (16-bit işlemci) ve 20 Adres pini vardır; maksimum 2<sup>20</sup> byte = 1 MB bellek adresler.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-5">
+
+<div class="mut">46. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=315s" target="_blank" rel="noopener">00:05:15</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=395s" target="_blank" rel="noopener">00:06:35</a></div>
+<h3>SR ve JK Flip-Flop&#x27;ta 1–1 Giriş Durumu Farkı</h3>
+<p class="q">SR (Set-Reset) ve JK Flip-Flop devrelerinde her iki girişe de 1–1 uygulandığında çıkış ne olur?</p>
+<details><summary>Cevabı göster</summary><div class="a">• SR Flip-Flop&#x27;ta S=1, R=1 durumu YASAKLI (kararsız/geçersiz) giriş durumudur.
+• JK Flip-Flop bu yasaklı durumu çözmek için geliştirilmiştir; J=1, K=1 uygulandığında önceki çıkış değerini TERSLER / TÜMLER (Toggle: 0→1, 1→0).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-1">
+
+<div class="mut">47. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=160s" target="_blank" rel="noopener">00:02:40</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=301s" target="_blank" rel="noopener">00:05:01</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=387s" target="_blank" rel="noopener">00:06:27</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=615s" target="_blank" rel="noopener">00:10:15</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=757s" target="_blank" rel="noopener">00:12:37</a></div>
+<h3>Donanım Kesmeleri Ayrımı: NMI vs. INTR ve INTA</h3>
+<p class="q">8086 işlemcisindeki NMI, INTR ve INTA kesme pinlerinin ortak yönü ve yazılımla kontrol edilme açısından temel farkı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Üçü de DONANIM KESMESİDİR (Hardware Interrupt). Ancak:
+• NMI (Non-Maskable Interrupt): Saf/doğrudan donanım kesmesidir; yazılımla ilgili DEĞİLDİR, hiçbir şekilde maskelenemez/engellenemez.
+• INTR (Interrupt Request) ve INTA (Interrupt Acknowledge): Donanım kesmesi olmalarına rağmen YAZILIMLA kontrol edilip açılıp kapatılabilirler. Kontrol işlemi Flag Register (Interrupt Flag – IF) üzerinden STI (Set Interrupt – aktif et) ve CLI (Clear Interrupt – pasif et) assembly komutlarıyla yapılır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-2">
+
+<div class="mut">48. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=655s" target="_blank" rel="noopener">00:10:55</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=717s" target="_blank" rel="noopener">00:11:57</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=860s" target="_blank" rel="noopener">00:14:20</a></div>
+<h3>Yazılım Kesmelerini (Software Interrupts) Tanıma</h3>
+<p class="q">Aşağıdaki ifadelerden hangileri Yazılım Kesmesi (Software Interrupt) örneğidir? Nasıl ayırt edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">&#x27;INT&#x27; komutunun yanında sayısal veya heksadesimal bir kesme numarası bulunan tüm ifadeler (örn. INT 16, INT 21h, INT 01, INT 4Ch, INT A4h) yazılım kesmesidir. (H harfi heksadesimal olduğunu gösterir; 4C ve A4 gibi harf-rakam ikilileri 16&#x27;lık sayıdır.)</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-3">
+
+<div class="mut">49. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=975s" target="_blank" rel="noopener">00:16:15</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=1047s" target="_blank" rel="noopener">00:17:27</a></div>
+<h3>CPU – Bellek İletişiminde Adres Yolu Yönü</h3>
+<p class="q">Mikroişlemci ile ana bellek (RAM/ROM) arasındaki iletişimde Adres, Veri ve Kontrol yollarının yönleri nasıldır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Adres Yolu TEK YÖNLÜDÜR (RAM ve ROM&#x27;un adresi üretecek beyni yoktur; adresi sadece CPU/Kontrol Ünitesi üretir). Veri Yolu ve Kontrol Yolu ÇİFT YÖNLÜDÜR.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="9" data-k="9-4">
+
+<div class="mut">50. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=943s" target="_blank" rel="noopener">00:15:43</a></div>
+<h3>8086 Mikroişlemcisi Adres/Data Pinleri ve Maksimum Bellek</h3>
+<p class="q">8086 mikroişlemcisinde kaç adres pini, kaç data pini vardır ve maksimum kaç MB bellek adresleyebilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">20 adres pini, 16 data pini vardır. 2<sup>20</sup> byte = 1 MB maksimum bellek adresleyebilir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="13" data-k="13-4">
+
+<div class="mut">51. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=2608s" target="_blank" rel="noopener">00:43:28</a> / <a href="https://www.youtube.com/watch?v=5niz3ve_m_c&amp;t=2694s" target="_blank" rel="noopener">00:44:54</a></div>
+<h3>İç İçe Döngüde 1-Bit Dinamik Dallanma Öngörüsü</h3>
+<p class="q">100 adımlı iç döngü bir dış döngü tarafından 10 kez çalıştırılırsa 1-bit dinamik öngörüde 2. ve sonraki her turda kaç doğru/yanlış yapılır? 10 tur sonunda toplam kaç doğru/yanlış olur?</p>
+<details><summary>Cevabı göster</summary><div class="a">1. tur (p=1): 99 Doğru, 1 Yanlış (çıkışta p=0 olur). 2. ve sonraki her tur (p=0 ile girer): girişte 1 yanlış (p←1), ortada 98 doğru, çıkışta 1 yanlış (p←0) → her turda 98 Doğru, 2 Yanlış. 10 tur toplamı: 99 + 9×98 = 981 Doğru, 1 + 9×2 = 19 Yanlış (%98,1).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article></section>
+<section><h2>3. Diğer önemli konular (21)</h2>
+<p class="mut">Haftaya göre sıralı.</p>
+<article class="card" data-w="1" data-k="1-5">
+
+<div class="mut">52. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=1134s" target="_blank" rel="noopener">00:18:54</a></div>
+<h3>FPU (Floating Point Unit) Görevi</h3>
+<p class="q">Modern işlemcilerde ALU&#x27;nun yanında yer alan FPU (Floating Point Unit) ne işe yarar?</p>
+<details><summary>Cevabı göster</summary><div class="a">Kayan noktalı (ondalıklı/kesirli) sayılarla ilgili yüksek hassasiyet gerektiren aritmetik işlemleri yürütür.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="1" data-k="1-6">
+
+<div class="mut">53. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=1390s" target="_blank" rel="noopener">00:23:10</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=1419s" target="_blank" rel="noopener">00:23:39</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=1640s" target="_blank" rel="noopener">00:27:20</a></div>
+<h3>Von Neumann Makinesi ve Stored Program (Saklı Program) İlkesi</h3>
+<p class="q">Von Neumann mimarisinin (ve IAS bilgisayarının) modern bilgisayarlara getirdiği en temel devrimsel yenilik nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Saklı Program (Stored Program) konsepti: Program komutlarının ve verilerin kablolarla fiziksel olarak yeniden bağlanmak yerine aynı ana bellek içerisinde birlikte saklanmasıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="1" data-k="1-7">
+
+<div class="mut">54. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2349s" target="_blank" rel="noopener">00:39:09</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2481s" target="_blank" rel="noopener">00:41:21</a> / <a href="https://www.youtube.com/watch?v=UCa4_FLqhnU&amp;t=2535s" target="_blank" rel="noopener">00:42:15</a></div>
+<h3>MAR ve IBR Registerları</h3>
+<p class="q">Kontrol ünitesinde bulunan MAR ve IBR kaydedicilerinin görevleri nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">MAR (Memory Address Register): Ana bellekten okunacak veya yazılacak verinin/komutun adres bilgisini tutar. IBR (Instruction Buffer Register): IAS mimarisinde 40-bitlik kelimedeki ikinci (sağdaki) komutu geçici olarak yedekte tutar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="2" data-k="2-4">
+
+<div class="mut">55. soru, 2. hafta, videoda <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=855s" target="_blank" rel="noopener">00:14:15</a> / <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=1348s" target="_blank" rel="noopener">00:22:28</a> / <a href="https://www.youtube.com/watch?v=tta_TwMq4ns&amp;t=1578s" target="_blank" rel="noopener">00:26:18</a></div>
+<h3>Veri Yolu (32/64-bit İşlemci) ile Adres Yolu (Maksimum RAM) Farkı</h3>
+<p class="q">Bir işlemcinin &#x27;32-bit işlemci&#x27; olması ile &#x27;maksimum 4 GB RAM desteklemesi&#x27; hangi yolların genişliği ile ilgilidir?</p>
+<details><summary>Cevabı göster</summary><div class="a">&#x27;32-bit işlemci&#x27; ifadesi Veri Yolu (Data Bus) genişliğini; &#x27;maksimum 4 GB RAM&#x27; ifadesi ise 32-bit Adres Yolu (Address Bus: 2<sup>32</sup> byte = 4 GB) genişliğini ifade eder.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="3" data-k="3-3">
+
+<div class="mut">56. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=583s" target="_blank" rel="noopener">00:09:43</a> / <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=863s" target="_blank" rel="noopener">00:14:23</a> / <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=1345s" target="_blank" rel="noopener">00:22:25</a></div>
+<h3>Taban Dönüşümleri (Onluk ↔ 2&#x27;lik, 8&#x27;lik, 16&#x27;lık)</h3>
+<p class="q">Onluk sistemdeki 63 sayısını 16&#x27;lık (heksadesimal) sisteme ve 1101110011<sub>2</sub> (veya ikilik gruplu) sayıları 8&#x27;lik/16&#x27;lık sisteme nasıl çevirirsiniz?</p>
+<details><summary>Cevabı göster</summary><div class="a">63 ÷ 16 = 3 bölüm, 15 (F) kalan → tersten yazılır: 3Fh. İkilikten 8&#x27;liğe geçerken sağdan 3&#x27;er bit, 16&#x27;lığa geçerken sağdan 4&#x27;er bit gruplanır.</div><p class="note">İkinci sayının çevrimi: 1101110011₂ = 1 101 110 011 = 1563₈ ve 11 0111 0011 = 373h (onlukta 883).</p></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="3" data-k="3-4">
+
+<div class="mut">57. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=1904s" target="_blank" rel="noopener">00:31:44</a> / <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=1970s" target="_blank" rel="noopener">00:32:50</a> / <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=2136s" target="_blank" rel="noopener">00:35:36</a></div>
+<h3>Heksadesimal Adres Genişliği ve 1 Ekleme (FFFFh)</h3>
+<p class="q">0000h&#x27;den başlayıp FFFFh ve FFFFFh ile biten bellekler kaç bitliktir? FFFFh adresine 1 eklenirse hangi adres elde edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">FFFFh: 4×4 = 16 bit (2<sup>16</sup> = 64 KB), +1 eklenince 10000h olur. FFFFFh: 5×4 = 20 bit (2<sup>20</sup> = 1 MB).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="3" data-k="3-5">
+
+<div class="mut">58. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=E7tbI8XZYjc&amp;t=2725s" target="_blank" rel="noopener">00:45:25</a></div>
+<h3>1&#x27;e Tümleyip +1 Ekleme (2&#x27;ye Tümleme Kısayolu)</h3>
+<p class="q">Veri yolu 8 bit olan bir sistemde 25 sayısının ikilik gösterimi ve -25 (2&#x27;ye tümleyen) gösterimi nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">+25 (8-bit): 00011001<sub>2</sub>. Bitleri ters çevrilir (1&#x27;e tümleyen): 11100110<sub>2</sub>. +1 eklenir (2&#x27;ye tümleyen): 11100111<sub>2</sub>.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-4">
+
+<div class="mut">59. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=285s" target="_blank" rel="noopener">00:04:45</a> / <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=439s" target="_blank" rel="noopener">00:07:19</a> / <a href="https://www.youtube.com/watch?v=3NFYLnonLVU&amp;t=1010s" target="_blank" rel="noopener">00:16:50</a></div>
+<h3>r-1&#x27;e Tümleme + 1 Kısayol Yöntemi</h3>
+<p class="q">8&#x27;lik tabandaki 66<sub>8</sub> sayısının 8&#x27;e tümleyeni (r-1 yöntemiyle) nasıl bulunur?</p>
+<details><summary>Cevabı göster</summary><div class="a">100<sub>8</sub>&#x27;ün bir eksiği 77<sub>8</sub>&#x27;dir. (77<sub>8</sub> - 66<sub>8</sub>) + 1 = 11<sub>8</sub> + 1 = 12<sub>8</sub>.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="5" data-k="5-4">
+
+<div class="mut">60. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=1070s" target="_blank" rel="noopener">00:17:50</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=1125s" target="_blank" rel="noopener">00:18:45</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=1180s" target="_blank" rel="noopener">00:19:40</a></div>
+<h3>NAND ve NOR Kapısı ile NOT (Değilleme) Yapma</h3>
+<p class="q">Bir NAND veya NOR kapısını kullanarak NOT (tersleyici) kapısı nasıl elde edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Giriş sinyali (A) NAND veya NOR kapısının her iki girişine birden bağlanır: (A · A)&#x27; = A&#x27; (NAND) ve (A + A)&#x27; = A&#x27; (NOR).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="5" data-k="5-5">
+
+<div class="mut">61. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=680s" target="_blank" rel="noopener">00:11:20</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=854s" target="_blank" rel="noopener">00:14:14</a> / <a href="https://www.youtube.com/watch?v=-ehm_UuokUw&amp;t=882s" target="_blank" rel="noopener">00:14:42</a></div>
+<h3>Boole Cebiri Soğurma (Yutma) Özelliği ve De Morgan Kuralları</h3>
+<p class="q">Boole cebirindeki Soğurma (Absorption) özelliklerini ve De Morgan kurallarını yazınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">Soğurma: A + AB = A ve A(A + B) = A.  |  De Morgan Kuralları: (A + B)&#x27; = A&#x27; · B&#x27; ve (A · B)&#x27; = A&#x27; + B&#x27; (ifadedeki tüm terimlerin ve işlemin değili alınır).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-5">
+
+<div class="mut">62. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=1993s" target="_blank" rel="noopener">00:33:13</a> / <a href="https://www.youtube.com/watch?v=l8BNbj2qPgc&amp;t=2165s" target="_blank" rel="noopener">00:36:05</a></div>
+<h3>Decoder&#x27;ın Kullanım Alanı (RAM Adresleme) ve Encoder Örneği (Klavye/ASCII)</h3>
+<p class="q">Decoder ve Encoder devrelerinin bilgisayar sistemlerindeki en tipik kullanım alanları nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Decoder: RAM bellekte bellek hücresi/çip adresleme (ör. 2 bit adres → 4 bellek hücresi) ve 7-segment göstergeler. Encoder: Klavye tuş vuruşlarını 8-bit ASCII ikilik koda çevirme (büyük A = 65, küçük a = 97).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-6">
+
+<div class="mut">63. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=2563s" target="_blank" rel="noopener">00:42:43</a> / <a href="https://www.youtube.com/watch?v=jj6unapep4A&amp;t=2575s" target="_blank" rel="noopener">00:42:55</a></div>
+<h3>NMI (Non-Maskable Interrupt) – Safkan Donanım Kesmesi</h3>
+<p class="q">8086 işlemcisindeki NMI pini ne anlama gelir ve diğer kesmelerden farkı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">NMI (Non-Maskable Interrupt), maskelenemeyen / engellenemeyen saf donanım kesmesidir. Sinyal geldiğinde işlemci yazılım izinlerine bakmaksızın mevcut işi kesip bunu işlemek zorundadır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-4">
+
+<div class="mut">64. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=1320s" target="_blank" rel="noopener">00:22:00</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=1434s" target="_blank" rel="noopener">00:23:54</a></div>
+<h3>Bellek Hiyerarşisi Piramidi ve En Hızlı Bellek (Register)</h3>
+<p class="q">Bellek hiyerarşisi piramidinde yukarıdan aşağıya (Register → L1/L2/L3 Cache → DRAM → SSD/HDD) gidildikçe hız, kapasite ve bit başına maliyet nasıl değişir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Yukarıdan aşağı inildikçe: Hız DÜŞER (erişim süresi uzar), Kapasite ARTAR, Bit başına maliyet DÜŞER. Tepedeki en hızlı ve en pahalı bellek Register&#x27;dır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-5">
+
+<div class="mut">65. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=1767s" target="_blank" rel="noopener">00:29:27</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=1868s" target="_blank" rel="noopener">00:31:08</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=2027s" target="_blank" rel="noopener">00:33:47</a></div>
+<h3>Başvuru Yöreselliği (Locality of Reference) ve DRAM vs. SRAM</h3>
+<p class="q">Zamansal ve Coğrafi (Uzaysal) yöresellik nedir? DRAM ile SRAM arasındaki temel donanım farkı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Zamansal yöresellik: Yakın zamanda erişilen veriye tekrar erişilir (for döngüleri). Coğrafi yöresellik: Erişilen adresin komşularına yakında erişilir (diziler/array). DRAM: 1 transistör + 1 kondansatör, tazeleme (refresh) gerekir, ucuz/yavaş. SRAM: 6 transistör (flip-flop), tazeleme gerekmez, hızlı/pahalı (Cache).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-6">
+
+<div class="mut">66. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=1995s" target="_blank" rel="noopener">00:33:15</a> / <a href="https://www.youtube.com/watch?v=RWA2IoCDxsE&amp;t=2054s" target="_blank" rel="noopener">00:34:14</a></div>
+<h3>Erişim Süresi (Access Time) vs. Çevrim Süresi (Cycle Time)</h3>
+<p class="q">DRAM ve SRAM&#x27;de Erişim Süresi (Access Time) ile Çevrim Süresi (Cycle Time) arasındaki ilişki nasıldır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Erişim süresi istenen verinin gelme süresidir; çevrim süresi ise belleğin bir sonraki erişime hazır hale gelme süresidir. DRAM&#x27;de tazeleme/toparlanma nedeniyle Erişim Süresi &lt; Çevrim Süresidir; SRAM&#x27;de ise bu iki süre birbirine çok yakındır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="9" data-k="9-6">
+
+<div class="mut">67. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=2084s" target="_blank" rel="noopener">00:34:44</a> / <a href="https://www.youtube.com/watch?v=-UBx4-MxMMo&amp;t=2206s" target="_blank" rel="noopener">00:36:46</a></div>
+<h3>8 Eşit Parçaya Bölünen 1 MB Bellekte Seçici Lojik Eleman</h3>
+<p class="q">1 MB&#x27;lık bellek 8 eşit parçaya bölündüğünde bölgeleri seçmek için hangi lojik eleman kullanılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">3 × 8 Decoder (3&#x27;ten 8&#x27;e Kod Çözücü). Bölgeler arasında yalnızca en soldaki 3 bit (log2(8) = 3) değişir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="10" data-k="10-4">
+
+<div class="mut">68. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=763s" target="_blank" rel="noopener">00:12:43</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1245s" target="_blank" rel="noopener">00:20:45</a></div>
+<h3>Açık DMA (Flow-through) vs. Örtülü DMA (Fly-by) Farkı</h3>
+<p class="q">Açık DMA ile Örtülü DMA arasındaki hız ve bellekten belleğe aktarım farkı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Örtülü (Fly-by) DMA daha hızlıdır (veri DMAC&#x27;tan geçmeden tek çevrimde doğrudan aktarılır) ancak yolda tek adres olduğu için bellekten belleğe aktarım YAPILAMAZ. Açık (Flow-through) DMA daha yavaştır (2 aşamalı) ama bellekten belleğe aktarım YAPILABİLİR.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="10" data-k="10-5">
+
+<div class="mut">69. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1268s" target="_blank" rel="noopener">00:21:08</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1282s" target="_blank" rel="noopener">00:21:22</a> / <a href="https://www.youtube.com/watch?v=yKrM6-oQU-o&amp;t=1310s" target="_blank" rel="noopener">00:21:50</a></div>
+<h3>DMA El Sıkışma Sinyalleri, Yüksek Empedans ve Maskelenememe</h3>
+<p class="q">DMA aktarımında hangi sinyaller kullanılır, MİB yolu bırakırken hangi duruma geçer ve DMAC isteklerini maskeleyebilir mi?</p>
+<details><summary>Cevabı göster</summary><div class="a">Sinyaller: G/Ç↔DMAC arasında DMA Req / DMA Ack; DMAC↔MİB arasında BR (Bus Request) / BG (Bus Grant). MİB o anki yol çevrimini bitirip 3. konuma (yüksek empedans) geçer ve DMAC isteklerini KESİNLİKLE MASKELEYEMEZ.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="12" data-k="12-4">
+
+<div class="mut">70. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=806s" target="_blank" rel="noopener">00:13:26</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=957s" target="_blank" rel="noopener">00:15:57</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=1044s" target="_blank" rel="noopener">00:17:24</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=1125s" target="_blank" rel="noopener">00:18:45</a></div>
+<h3>Yer Değiştirme Algoritmaları: FIFO, LRU ve Optimal (Belady)</h3>
+<p class="q">4 çerçeveli belleğe [1, 2, 3, 4, 5, 1, 3, 1, 6, 3, 2, 3] istek dizisi geldiğinde FIFO, LRU ve Optimal (Belady) algoritmalarında kaç Miss (Fault) ve kaç Hit oluşur?</p>
+<details><summary>Cevabı göster</summary><div class="a">• FIFO (İlk giren ilk çıkar): 9 Miss, 3 Hit.
+• LRU (En uzun süredir kullanılmayan): 8 Miss, 4 Hit.
+• Optimal / Belady (Gelecekte en geç kullanılacak olan): 6 Miss, 6 Hit.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="12" data-k="12-5">
+
+<div class="mut">71. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=437s" target="_blank" rel="noopener">00:07:17</a> / <a href="https://www.youtube.com/watch?v=MZt7q4XPgHw&amp;t=1387s" target="_blank" rel="noopener">00:23:07</a></div>
+<h3>Adres Gönderimi (MUX) ve Takı (Tag) Alanı</h3>
+<p class="q">İşlemci adresi nasıl gönderir, MUX seçme ucu nasıl çalışır ve Cep Bellekteki Takı (Tag) alanı ne işe yarar?</p>
+<details><summary>Cevabı göster</summary><div class="a">İşlemci adresi AYNI ANDA hem cep belleğe hem ana belleğe yollar. MUX ucunda S=1 (Hit) ise veri cep bellekten, S=0 (Miss) ise ana bellekten alınır. Takı (Tag) alanı, bir çerçevede hangi ana bellek bloğunun tutulduğunu gösteren etikettir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="14" data-k="14-6">
+
+<div class="mut">72. soru, 14. hafta, videoda <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2530s" target="_blank" rel="noopener">00:42:10</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2550s" target="_blank" rel="noopener">00:42:30</a> / <a href="https://www.youtube.com/watch?v=WBUSf16rPYs&amp;t=2634s" target="_blank" rel="noopener">00:43:54</a></div>
+<h3>MFLOPS ile MIPS Arasındaki Fark</h3>
+<p class="q">MFLOPS nedir, hangi alanlarda kullanılır ve hesaplanırken MIPS&#x27;ten tek farkı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">MFLOPS (Million Floating-Point Operations Per Second), saniyede gerçekleştirilen milyon cinsinden kayan noktalı (ondalıklı) işlem sayısıdır; özellikle oyun programlama ve bilimsel hesaplamalarda kullanılır. MIPS&#x27;te tüm komutlar (float + integer) paya alınırken, MFLOPS&#x27;ta yalnızca kayan noktalı (float) komut sayısı alınır (MFLOPS = N_float / (T × 10<sup>6</sup>)).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article></section>
+</main><script>
+const K="ibm-vurgu-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),h=document.getElementById("hide"),all=document.getElementById("all");
+let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const draw=()=>{const off=h.getAttribute("aria-pressed")==="true";let d=0;C.forEach(c=>{const x=!!s[c.dataset.k];d+=x;c.classList.toggle("done",x);c.querySelector("input").checked=x;c.hidden=(w.value&&c.dataset.w!==w.value)||(off&&x)});document.querySelectorAll("section").forEach(z=>z.hidden=![...z.querySelectorAll("article")].some(c=>!c.hidden));document.getElementById("n").textContent=`Öğrenilen: ${d}/${C.length}`};
+C.forEach(c=>c.querySelector("input").onchange=e=>{if(e.target.checked)s[c.dataset.k]=1;else delete s[c.dataset.k];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}draw()});
+w.onchange=draw;h.onclick=()=>{const v=h.getAttribute("aria-pressed")!=="true";h.setAttribute("aria-pressed",v);h.textContent=v?"Tümünü göster":"Öğrendiklerimi gizle";draw()};
+const open=v=>document.querySelectorAll("details").forEach(d=>d.open=v);
+all.onclick=()=>{const v=all.textContent.startsWith("Tüm");open(v);all.textContent=v?"Cevapları kapat":"Tüm cevapları aç"};
+addEventListener("beforeprint",()=>open(true));draw();
+</script></body></html>

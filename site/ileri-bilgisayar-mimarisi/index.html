@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="İleri bilgisayar mimarisi için konu özetleri, soru bankası, çözümlü işlem soruları ve deneme sınavları.">
+<title>İleri Bilgisayar Mimarisi final çalışma sayfası</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--accbg:#e6f0fa;--ok:#13703a;--okbg:#e2f4e9;--no:#a82323;--nobg:#fbe7e7;--tip:#7a5200;--tipbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--accbg:#1c3148;--ok:#7fd6a0;--okbg:#17352a;--no:#f39a9a;--nobg:#40201f;--tip:#f0c667;--tipbg:#392e17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.2rem;margin:0 0 .6em}h3{font-size:1rem;margin:1em 0 .3em}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on,button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.mut{color:var(--mut);font-size:.92rem}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.exp{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.q{white-space:pre-wrap;font-variant-numeric:tabular-nums;font-weight:600}
+.tip{background:var(--tipbg);color:var(--tip);border-radius:8px;padding:8px 12px;margin:6px 0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.f{font-family:Consolas,monospace;font-size:.95rem}.scroll{overflow-x:auto}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;padding:4px 0}
+a{color:var(--acc)}
+@media print{nav,.row,button{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>İleri Bilgisayar Mimarisi final çalışma sayfası</h1>
+<div class="mut">14 konu özeti, ders videoları, soru bankası, çözümlü işlem soruları ve 20 soruluk denemeler. Resmî ders materyali değildir. <a href="sorular/"><b>★ Öncelikli sorular</b></a> · <a href="../">Açık Akademi ana sayfa</a></div>
+<nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+"use strict";
+/* ---------- VERİ ---------- */
+const WEEKS=[
+["Mimari, organizasyon, Von Neumann ve IAS","UCa4_FLqhnU",
+ ["PC bir sonraki komutun adresini, IR o an yürütülen komutu tutar.","Bilgisayarın 4 birimi: giriş/çıkış, bellek, kontrol ünitesi, işlemci.","CPU içinde: register, ALU, kontrol ünitesi, internal bus.","IAS şemasında ALU tarafındaki tampon register MBR'dir."],
+ ["Mimari programcının gördüğüdür, organizasyon bunun donanımda nasıl yapıldığıdır.","Saklı program: komut ve veri aynı bellekte durur.","MAR adres, MBR veri taşır.","FPU ondalıklı sayı işlemlerini yapar.","Nesiller: vakum tüpü → transistör → entegre devre."],
+ ["Vakum tüpü ve delikli kart ayrıntıları","AC/IBR ayrıntıları, left-right komut akışı","1940 opcode tablosu örneği"]],
+["Sistem yolu, bit-kapasite, sinyaller","tta_TwMq4ns",
+ ["CPU ile RAM arasında adres yolu tek yönlü, veri ve kontrol yolları çift yönlüdür.","10 bit = 1 KB, 16 bit = 64 KB, 20 bit = 1 MB, 30 bit = 1 GB, 32 bit = 4 GB.","İşlemcinin kaç bitlik olduğunu veri yolu, en büyük RAM'i adres yolu belirler."],
+ ["n bit 2^n farklı değer üretir.","int32 aralığı: −2^31 ile 2^31 − 1.","Flip-flop saatle, latch saatsiz çalışır.","BCD her onluk rakamı ayrı 4 bitle yazar.","Gray kodunda ardışık iki kod 1 bit farklıdır (Hamming uzaklığı 1)."],
+ ["IAS 1940-5941 çalışma örneği","CMP / JNZ / JE komut listesi","Gerilimi 0-255'e sayısallaştırma"]],
+["Sayı sistemleri ve tümleme","E7tbI8XZYjc",
+ ["1 KB için 10, 1 MB için 20, 1 GB için 30 bit gerekir.","Tuzak: 101₂'nin tümleyeninde 2³, 8 olarak değil 1000₂ olarak yazılır. Sonuç 011₂.","FFFFh = 16 bit; 1 eklenince 10000h olur."],
+ ["Onluktan r tabanına: sürekli böl, kalanları tersten yaz.","2'lik → 8'lik: sağdan 3'er bit. 2'lik → 16'lık: sağdan 4'er bit.","2'ye tümleyen: bitleri ters çevir, 1 ekle.","n bitle yazılan en büyük işaretsiz sayı 2^n − 1'dir.","344₅ = 99₁₀."],
+ ["Karmaşık onaltılık toplama","Uzun 16 bitlik ikilik çıkarma"]],
+["Kesirli dönüşüm ve mantık kapıları","3NFYLnonLVU",
+ ["0,625 gibi kısa biten kesri ikiliğe çevirme: 0,101₂.","NAND ve NOR evrensel (özel) kapılardır.","Decoder n → 2^n, encoder 2^n → n."],
+ ["Tam kısım: böl, tersten yaz. Kesirli kısım: çarp, yukarıdan aşağı yaz.","XOR girişler farklıysa, XNOR aynıysa 1 verir.","Taşma: iki pozitifin toplamı negatif ya da iki negatifin toplamı pozitif çıkar.","Bellek adresleri işaretsizdir.","(r−1)'e tümle, 1 ekle: r'ye tümleyen."],
+ ["444₇ gibi zor tümlemeler","Bitmeyen kesirler ve ln formülü","Kapılardan uzun işlem"]],
+["Boole cebiri, NAND/NOR devreleri","-ehm_UuokUw",
+ ["Özel kapılar sorulursa: NAND ve NOR.","XOR = X'Y + XY'. XNOR = X'Y' + XY.","A + BC yalnızca NAND ile: (A'·(BC)')', toplam 3 kapı."],
+ ["Bir NAND'ın iki girişine A verilirse çıkış A' olur.","Soğurma: A + AB = A, A(A + B) = A.","De Morgan: (A+B)' = A'·B', (A·B)' = A' + B'.","Tri-state buffer'ın üçüncü durumu yüksek empedanstır.","Minterm 1'lere, maxterm 0'lara bakar."],
+ ["Uzun Boole sadeleştirmeleri","Karnaugh haritası"]],
+["Kombinasyonel ve ardışık devreler","l8BNbj2qPgc",
+ ["MUX çok girişten birini seçer, DEMUX tek girişi çok çıkıştan birine yollar.","Decoder RAM adreslemede, encoder klavyede kullanılır.","Flip-flop saatli, latch saatsiz. Çeşitler: SR, D, JK, T."],
+ ["Kombinasyonel devrenin hafızası yoktur, ardışık devrenin vardır.","MUX seçme ucu sayısı = ⌈log₂(giriş)⌉.","Yarım toplayıcı 2 bit, tam toplayıcı gelen eldeyle 3 bit toplar.","Çıkarma: B'nin bitlerini ters çevir, Cin = 1 ver.","Kurma süresi saat kenarından önce, tutma süresi sonradır."],
+ ["Karnaugh haritası","Karmaşık MUX/XOR toplama-çıkarma devreleri","Devre çizimi ve flip-flop işlemleri"]],
+["Flip-flop, CISC/RISC, Harvard, 8086","jj6unapep4A",
+ ["En hızlı bellek register'dır.","RISC → pipeline, CISC → mikrokod.","Komut ve veri aynı anda Harvard'da getirilir.","SR'de 1-1 yasaktır, JK'da çıkışı tersler.","CPI ve ortalama komut süresi, performans sorularının temelidir."],
+ ["Komut çevrimi: fetch → decode → operand fetch → execute.","8086: 20 adres, 16 data pini, en çok 1 MB.","NMI maskelenemeyen donanım kesmesidir.","T flip-flop: T = 1 iken tersler.","Von Neumann: tek bellek, tek yol, daha ucuz."],
+ ["Zamanlama diyagramı ve flip-flop çizimleri","8086 minimum/maksimum mod pin ayrıntıları"]],
+["Kesmeler, yollar, bellek hiyerarşisi","RWA2IoCDxsE",
+ ["NMI yazılımla kapatılamaz; INTR ve INTA donanım kesmesidir ama yazılımla denetlenir.","INT + sayı (INT 21h, INT 4Ch) yazılım kesmesidir.","Adres yolu CPU-RAM arasında tek yönlüdür."],
+ ["STI kesmeleri açar, CLI kapatır.","Hiyerarşide aşağı indikçe hız düşer, kapasite artar, bit maliyeti düşer.","Zamansal yöresellik: döngüler. Uzaysal yöresellik: diziler.","DRAM: 1 transistör + kondansatör, tazeleme ister. SRAM: 6 transistör, tazelemesiz.","CAM adresle değil içerikle arar."],
+ ["Exception ve trap ayrıntıları","3 GHz / 60 ns saat çevrimi hesapları"]],
+["Bellek adresleme ve bitiş adresi","-UBx4-MxMMo",
+ ["Bitiş adresleri: 1 KB 3FFh, 2 KB 7FFh, 4 KB FFFh, 1 MB FFFFFh, 1 GB 3FFFFFFFh.","7FFh ile biten bellek 11 bit, yani 2 KB'tır.","1 MB 8 parçaya bölünürse seçim için 3×8 decoder kullanılır."],
+ ["0'dan başlayan belleğin son adresi = boyut − 1.","Boyut = bitiş − başlangıç + 1.","Ara boyutları parçala: 3 KB = 2 KB + 1 KB → BFFh.","4 GB için 32 bit gerekir.","Parça boyu = toplam / parça sayısı."],
+ ["Uzun taban çevirmeleri","1 MB'ı 8 parçaya bölme tablosu (3×8 decoder'ı bil)"]],
+["DMA","yKrM6-oQU-o",
+ ["Örtülü ve çevrim çalmalı DMAC: 1. sözcük 110, 2. sözcük 220 ns örneğini çöz.","DMAC ve işlemci zaman çizgilerini ayrı hesapla.","Örtülü DMA hızlıdır ama bellekten belleğe aktaramaz."],
+ ["Sözcük süresi: örtülüde 1 erişim, açıkta 2 erişim.","Decode ve execute DMA ile paralel yürür; belleğe erişen adımlar yürümez.","BR: yol isteği. BG: yol izni.","DMA isteği yol çevrimi sonunda, kesme komut sonunda değerlendirilir.","İşlemci DMA isteğini maskeleyemez; yolu yüksek empedansla bırakır."],
+ ["Burst mode","Kesme ve KHP başlangıç hesapları"]],
+["Disk, SSD ve RAID","nhTVqtduxg4",
+ ["Disk kapasitesi: hepsini çarp, 2^30'a böl.","Erişim süresi: Ta = Ts + Tr + Tt.","RAID 0 şeritleme, RAID 1 aynalama, RAID 5 dağıtılmış eşlik."],
+ ["Tr = 30.000 / RPM ms (7200 → 4,17 ms).","1 sektör aktarımı = 60.000 / RPM / sektör sayısı ms.","RAID 5: N+1 disk, 1 arıza. RAID 6: N+2 disk, 2 arıza.","RAID yedekleme değildir.","Silindir: tüm plakalarda aynı hizadaki izler."],
+ ["LBA ayrıntıları","Disk tarihçesi ve yoğunluk istatistikleri","RAID 4 yazma cezası"]],
+["Cep bellek (cache)","MZt7q4XPgHw",
+ ["Temel soru: dizide kaç hit, kaç miss, bitiş adresi ne?","Miss = dokunulan blok sayısı, hit = sözcük − miss.","Blok sayısı = ana bellek / blok boyu, çerçeve sayısı = cep bellek / blok boyu."],
+ ["te = H·t_cep + (1−H)·t_ana.","FIFO ilk geleni, LRU en uzun süredir kullanılmayanı atar.","Tag, çerçevede hangi bloğun durduğunu gösterir.","Write through her yazmada RAM'e de yazar; write back kirli bloğu atılırken yazar.","CPU-cep arası sözcük, cep-RAM arası blok taşınır."],
+ ["Ayrıntılı adres biti ve tag hesapları","Doğrudan ve kümeli eşleme sayısal örnekleri","Erişim süresi olasılık tablosu"]],
+["İş hattı ve dallanma öngörüsü","5niz3ve_m_c",
+ ["tp = en uzun katman + register gecikmesi.","Üç bölme senaryosunu hızlanmaya göre karşılaştır.","100 adımlı döngü, p = 1: 99 doğru, 1 yanlış.","İç döngüye ikinci girişte p = 0: 98 doğru, 2 yanlış."],
+ ["Toplam çevrim = k + n − 1.","S = n·tn / ((k + n − 1)·tp); n büyürken tn/tp'ye yaklaşır.","Dengeli bölme en iyisidir.","Sorunlar: kaynak, veri, denetim. Forwarding beklemeden çözer.","2 bitlik öngörü peş peşe iki hatada karar değiştirir."],
+ ["Veri çatışması ceza hesapları","Dallanma cezası çevrim hesapları","RAW / WAR / WAW türleri"]],
+["Öngörü, Amdahl, CPI ve MIPS","WBUSf16rPYs",
+ ["Öncelikli konular: tek döngüde dallanma öngörüsü, Amdahl, ortalama CPI ve MIPS, bellek bitiş adresi.","Statik VAR: N−1 doğru, 1 yanlış. Statik YOK: tersi.","Dinamik p = 0: N−2 doğru, 2 yanlış.","100 ns, %20 seri, 5 işlemci: 36 ns, S ≈ 2,78.","MIPS = f / (CPI·10^6)."],
+ ["Frekansta 10'un, bellekte 2'nin kuvvetleri kullanılır.","P sonsuza giderken Smax = 1 / seri oran.","T = Ic·CPI / f.","MFLOPS yalnızca kayan noktalı işlemleri sayar.","Oranla CPI: Σ(oran × CPI), ayrıca bölme yapılmaz."],
+ ["İç içe döngülü karmaşık öngörü","Bellek erişimli genişletilmiş T formülü"]]
+];
+// [hafta, soru, [doğru, yanlış×4], açıklama]
+const Q=[
+[1,"Çalıştırılacak bir sonraki komutun adresini tutan kaydedici hangisidir?",["PC","IR","MBR","AC","MQ"],"IR o anda yürütülen komutu tutar."],
+[1,"O anda yürütülmekte olan komutu tutan kaydedici hangisidir?",["IR","PC","MAR","MBR","IBR"],"PC bir sonraki komutun adresini tutar."],
+[1,"IAS şemasında ALU tarafında yer alan ve bellekle veri alışverişini tamponlayan kaydedici hangisidir?",["MBR","MAR","PC","IR","IBR"],"ALU tarafında AC, MQ ve MBR bulunur."],
+[1,"Aşağıdakilerden hangisi CPU'nun iç bileşenlerinden biri DEĞİLDİR?",["Ana bellek","ALU","Kontrol ünitesi","Kaydediciler","Internal bus"],"Ana bellek CPU'nun dışındadır, sistem yoluyla bağlanır."],
+[1,"Saklı program (stored program) ilkesi neyi ifade eder?",["Komut ve verinin aynı bellekte saklanmasını","Komutların kablo bağlantısıyla değiştirilmesini","Komut ve verinin ayrı belleklerde tutulmasını","Programın yalnızca diskten yürütülmesini","Verinin yalnızca kaydedicilerde saklanmasını"],"Von Neumann/IAS makinesinin temel yeniliğidir."],
+[1,"Bir komut setinin donanımda nasıl gerçekleştirildiği hangi kavramın konusudur?",["Bilgisayar organizasyonu","Bilgisayar mimarisi","Yüksek seviyeli programlama","İşletim sistemi","Veri tipi tasarımı"],"Mimari programcının gördüğü özelliklerdir."],
+[2,"CPU ile RAM arasındaki iletişimde hangi yol tek yönlüdür?",["Adres yolu","Veri yolu","Kontrol yolu","Veri ve kontrol yolu","Hiçbiri"],"Adresi yalnızca CPU üretir."],
+[2,"Bir işlemcinin destekleyebileceği en büyük RAM kapasitesini ne belirler?",["Adres yolu genişliği","Veri yolu genişliği","Saat frekansı","ALU sayısı","Kontrol yolu genişliği"],"n bitlik adres yolu 2^n byte adresler."],
+[2,"32 bitlik adres yolu ile en çok ne kadar bellek adreslenir? (hücre 1 byte)",["4 GB","1 GB","2 GB","32 GB","64 KB"],"2^32 = 4 × 2^30."],
+[2,"Saat sinyali olmadan çalışan 1 bitlik saklama elemanı hangisidir?",["Latch","Flip-flop","Multiplexer","Decoder","Buffer"],"Flip-flop saatle senkron çalışır."],
+[2,"Ardışık iki kod arasında yalnızca 1 bitin değiştiği kodlama hangisidir?",["Gray","BCD","ASCII","Heksadesimal","Oktal"],"Ardışık kodların Hamming uzaklığı 1'dir."],
+[2,"İşaretli 32 bitlik tam sayının en büyük değeri nedir?",["2^31 − 1","2^31","2^32 − 1","2^32","2^30 − 1"],"Bir bit işarete ayrılır, 0 pozitif tarafta yer alır."],
+[3,"1 MB'lık belleği adreslemek için kaç bit gerekir?",["20","10","16","24","30"],"1 KB 10, 1 MB 20, 1 GB 30 bittir."],
+[3,"3 bitlik 101₂ sayısının 2'ye tümleyeni nedir?",["011₂","010₂","−93","111₂","110₂"],"1000₂ − 101₂ = 011₂. 8 − 101 = −93 tuzaktır."],
+[3,"FFFFh + 1 işleminin sonucu nedir?",["10000h","FFFF1h","1FFFFh","0FFFFh","G0000h"],"F en büyük rakamdır; basamaklar sıfırlanır, sola 1 taşar."],
+[3,"İkilik sayıyı onaltılığa çevirirken bitler nasıl gruplanır?",["Sağdan 4'er","Soldan 4'er","Sağdan 3'er","Soldan 3'er","Sağdan 2'şer"],"Sekizlikte sağdan 3'er gruplanır."],
+[3,"r tabanında r³ sayısı nasıl yazılır?",["1000","100","0111","3000","r000"],"r^k, 1 ve yanında k tane 0'dır."],
+[3,"Bilgisayar A − B işlemini neden tümleme ile yapar?",["Yalnızca toplama devresi yettiği için","Toplama devresi çıkarmadan yavaş olduğu için","Bellekte yer kalmadığı için","Negatif sayı saklanamadığı için","Saat sinyali gerekmediği için"],"A + (−B) toplama devresiyle bulunur."],
+[4,"Yalnızca kendisi kullanılarak bütün lojik devrelerin kurulabildiği kapılar hangileridir?",["NAND ve NOR","AND ve OR","XOR ve XNOR","NOT ve AND","OR ve XOR"],"Bunlara evrensel (özel) kapılar denir."],
+[4,"n girişi çözerek 2^n çıkıştan yalnızca birini etkin yapan devre hangisidir?",["Decoder","Encoder","Multiplexer","Yarım toplayıcı","Buffer"],"Encoder tersini yapar."],
+[4,"Kesirli kısım ikilik tabana nasıl çevrilir?",["2 ile çarpılır, tam kısımlar yukarıdan aşağı yazılır","2 ile çarpılır, tam kısımlar aşağıdan yukarı yazılır","2'ye bölünür, kalanlar yukarıdan aşağı yazılır","2'ye bölünür, kalanlar aşağıdan yukarı yazılır","Kesrin bitleri ters çevrilip 1 eklenir"],"Böl ve tersten yaz kuralı tam kısım içindir."],
+[4,"Aşağıdakilerden hangisi işaretli toplamada kesinlikle taşma göstergesidir?",["İki pozitifin toplamının negatif çıkması","Pozitif ile negatifin toplamının negatif çıkması","Sonucun sıfır çıkması","İki negatifin toplamının negatif çıkması","Sonucun tek sayı çıkması"],"İki negatifin toplamının pozitif çıkması da taşmadır."],
+[4,"Girişleri yalnızca birbirinden farklıyken 1 veren kapı hangisidir?",["XOR","XNOR","AND","OR","NAND"],"XNOR girişler aynıyken 1 verir."],
+[4,"Bellek adresleri neden işaretsiz sayıdır?",["Adresler 0'dan başlar, negatif olmaz","İşaret biti belleği yavaşlatır","RAM yalnızca tek sayı saklar","Adres yolu çift yönlüdür","Taşmayı işlemci görmez"],"Kapı numaraları gibidir."],
+[5,"XNOR kapısının ifadesi hangisidir?",["X'Y' + XY","X'Y + XY'","X'Y'","X + Y","(XY)'"],"X'Y + XY' XOR'dur."],
+[5,"A + BC ifadesinin yalnızca NAND ile yazılışı hangisidir?",["(A'·(BC)')'","(A·(BC)')'","(A'·BC)'","A'·(BC)'","((A·B)'·C)'"],"İki kez değil alınır, De Morgan uygulanır. (A'·(BC)')' = A + BC."],
+[5,"A + BC'yi yalnızca iki girişli NAND ile kurmak için kaç kapı yeter? (yalnızca A, B, C girişleri var)",["3","1","2","5","6"],"A', (BC)' ve ikisini birleştiren NAND."],
+[5,"NAND kapısının iki girişine de A verilirse çıkış ne olur?",["A'","A","0","1","2A"],"(A·A)' = A'."],
+[5,"De Morgan kuralına göre (A + B)' neye eşittir?",["A'·B'","A' + B'","A·B","(A·B)'","A + B'"],"(A·B)' ise A' + B'dür."],
+[5,"Tri-state buffer etkin değilken çıkışı hangi durumdadır?",["Yüksek empedans","Lojik 0","Lojik 1","Girişin tersi","Salınım"],"Hattı serbest bırakır, ortak yolda çakışmayı önler."],
+[6,"Çok sayıda girişten birini seçip tek çıkışa aktaran devre hangisidir?",["Multiplexer","Demultiplexer","Decoder","Encoder","Flip-flop"],"DEMUX tersini yapar."],
+[6,"Klavyede basılan tuşu ikilik koda çeviren devre türü hangisidir?",["Encoder","Decoder","Demultiplexer","Tam toplayıcı","Latch"],"Çok girişten az bitlik kod üretir."],
+[6,"RAM'de adres çözmek için kullanılan devre hangisidir?",["Decoder","Encoder","Multiplexer","Yarım toplayıcı","T flip-flop"],"n adres biti 2^n satırdan birini seçer."],
+[6,"Aşağıdakilerden hangisi flip-flop çeşidi DEĞİLDİR?",["MUX","SR","JK","D","T"],"Dört temel çeşit: SR, D, JK, T."],
+[6,"Çıkışı hem girişe hem önceki duruma bağlı devre türü hangisidir?",["Ardışık","Kombinasyonel","Kod çözücü","Toplayıcı","Veri seçici"],"Kombinasyonel devrelerin hafızası yoktur."],
+[6,"Tam toplayıcıyı yarım toplayıcıdan ayıran nedir?",["Gelen eldeyi de toplaması","Saat sinyali kullanması","Yalnızca çıkarma yapması","Hafızasının olması","Elde üretmemesi"],"Tam toplayıcı A, B ve Cin'i toplar."],
+[7,"Komut ve verinin aynı anda getirilebildiği mimari hangisidir?",["Harvard","Von Neumann","IAS","CISC","Akümülatör"],"Ayrı bellek ve ayrı yollar kullanır."],
+[7,"RISC mimarisini en iyi tanımlayan hangisidir?",["Basit komutlar ve pipeline","Karmaşık komutlar ve mikrokod","Değişken uzunlukta komutlar","Bellek üzerinde doğrudan işlem","Çok sayıda özel komut"],"Diğerleri CISC özellikleridir."],
+[7,"Mikrokod kullanan mimari hangisidir?",["CISC","RISC","Harvard","Von Neumann","SRAM"],"CISC → mikrokod, RISC → pipeline."],
+[7,"JK flip-flop'ta J = 1, K = 1 iken çıkış ne olur?",["Terslenir","Korunur","Yasaklıdır","1 olur","0 olur"],"SR'de 1-1 yasaklıdır."],
+[7,"Bellek hiyerarşisinde en hızlı bellek hangisidir?",["Register","L1 cache","DRAM","SSD","L3 cache"],"İşlemcinin içindedir."],
+[7,"8086'nın adres ve data pin sayıları sırasıyla nedir?",["20 ve 16","16 ve 20","16 ve 16","20 ve 20","32 ve 16"],"2^20 byte = 1 MB adresler, 16 bitlik işlemcidir."],
+[8,"Yazılımla kapatılamayan (maskelenemeyen) kesme hangisidir?",["NMI","INTR","INTA","INT 21h","INT 16"],"INTR yazılımla denetlenir; INT + sayı yazılım kesmesidir."],
+[8,"Aşağıdakilerden hangisi yazılım kesmesidir?",["INT 4Ch","NMI","INTR","INTA","ALE"],"INT yanında sayı varsa yazılım kesmesidir."],
+[8,"INTR kesmelerini kapatan assembly komutu hangisidir?",["CLI","STI","INT","NMI","ALE"],"STI açar."],
+[8,"DRAM için hangisi doğrudur?",["Kondansatör kullanır, tazeleme gerekir","6 transistörlüdür, tazeleme gerekmez","SRAM'den hızlı ve pahalıdır","Genellikle cache yapımında kullanılır","Güç kesilince veriyi korur"],"SRAM 6 transistörlü ve tazelemesizdir."],
+[8,"Bir dizinin elemanlarına sırayla erişmek hangi yöreselliğe örnektir?",["Uzaysal (coğrafi)","Zamansal","Çağrışımlı","Asenkron","Rastgele"],"Aynı değişkene döngüde tekrar erişmek zamansaldır."],
+[8,"Çağrışımlı belleğin (CAM) normal RAM'den farkı nedir?",["Adres yerine içerikle arama yapması","Yalnızca okunabilir olması","Tazeleme gerektirmesi","Verileri diskte saklaması","Satırları sırayla araması"],"Tüm satırlarda paralel arama yapar."],
+[9,"0'dan başlayan 1 KB'lık belleğin bitiş adresi nedir?",["3FFh","400h","7FFh","FFFh","1FFh"],"1024 − 1 = 1023 = 3FFh."],
+[9,"0'dan başlayan 1 GB'lık belleğin bitiş adresi nedir?",["3FFFFFFFh","FFFFFFFFh","7FFFFFFFh","FFFFFh","40000000h"],"30 tane 1: 7 tane F ve en solda 3."],
+[9,"000h-7FFh aralığındaki bellek kaç KB'tır?",["2","1","4","7","8"],"11 bit: 2^11 = 2 KB."],
+[9,"1 MB bellek 8 eşit parçaya bölünürse bölge seçimi için ne kullanılır?",["3×8 decoder","8×3 encoder","2×4 decoder","4×16 decoder","Tam toplayıcı"],"log₂8 = 3 bit bölgeyi seçer."],
+[9,"En çok 4 GB RAM destekleyen işlemcinin adres yolu kaç bittir?",["32","30","34","40","64"],"4 GB = 2² × 2^30."],
+[9,"3FFh ile biten 1 KB'lık bloğun hemen ardına gelen 1 KB'lık bloğun aralığı nedir?",["400h-7FFh","3FFh-7FEh","400h-800h","500h-8FFh","1000h-13FFh"],"Başlangıç 3FFh + 1, bitiş 400h + 3FFh."],
+[10,"Örtülü (fly-by) DMA için hangisi doğrudur?",["Bellekten belleğe aktarım yapamaz","Veri DMAC içinden iki adımda geçer","Açık DMA'dan yavaştır","Yalnızca kesmeyle çalışır","Her sözcük için komut yürütür"],"Tek çevrimde doğrudan aktarır, bu yüzden hızlıdır."],
+[10,"İşlemci DMAC'ın yol isteğini (BR) ne zaman kabul eder?",["Yürüyen yol çevrimi bitince","Yürüyen komut bitince","Program bitince","Kesme programı bitince","Yalnızca decode aşamasında"],"Kesmeler ise komut sonunda değerlendirilir."],
+[10,"DMA sürerken işlemci hangi aşamayı paralel yürütebilir?",["Komut çözme","Komut alma","Operandı bellekten alma","Sonucu belleğe yazma","Belleğe erişen her adım"],"Decode ve execute belleğe erişmez."],
+[10,"İşlemci yolu DMAC'a bırakırken hangi duruma geçer?",["Yüksek empedans","Lojik 0","Lojik 1","Reset","Kesme"],"Üçüncü konum olarak da anılır."],
+[10,"DMA'nın temel amacı nedir?",["Veri aktarımında işlemcinin yükünü azaltmak","Belleğin kapasitesini artırmak","Komutları hızlı çözmek","Saat frekansını yükseltmek","Kesmeleri tamamen kaldırmak"],"İşlemci yalnızca başlangıç bilgilerini verir."],
+[10,"DMAC'ın işlemciden yol istemek için kullandığı sinyal hangisidir?",["BR","BG","INTA","ALE","NMI"],"BG, işlemcinin verdiği izindir."],
+[11,"Verinin birebir kopyasını ikinci diske yazan düzey hangisidir?",["RAID 1","RAID 0","RAID 4","RAID 5","RAID 6"],"Aynalama (mirroring)."],
+[11,"RAID 0 için hangisi doğrudur?",["Arıza koruması yoktur","Eşlik tüm disklere dağıtılır","Verinin kopyasını tutar","İki disk arızasına dayanır","Tek eşlik diski kullanır"],"Yalnızca şeritleme yapar; hız sağlar."],
+[11,"Eşlik bilgisini tüm disklere dağıtan ve tek disk arızasına dayanan düzey hangisidir?",["RAID 5","RAID 0","RAID 1","RAID 4","RAID 10"],"RAID 4'te eşlik tek disktedir ve darboğaz olur."],
+[11,"Kafanın hedef ize gitme süresine ne denir?",["Seek time","Rotational latency","Transfer time","Hold time","Cycle time"],"Ts, konumlanma süresidir."],
+[11,"Ortalama dönüş gecikmesi neden yarım tur alınır?",["Hedef sektör ortalama yarım tur uzakta olduğu için","Kafa yalnızca yarım plaka okuduğu için","Her plakanın iki yüzeyi olduğu için","Sektörler 512 byte olduğu için","Motor yarım hızla döndüğü için"],"Tr = ½ × 60/RPM."],
+[11,"RAID ile ilgili hangisi doğrudur?",["Yedeklemenin yerini tutmaz","Silinen dosyayı geri getirir","Virüse karşı korur","Yangına karşı korur","Yalnızca SSD ile kurulur"],"Disk arızasında hizmet sürekliliği sağlar."],
+[12,"Blok boyu 16 sözcük; $00002'den başlayan 10 sözcük okunuyor. Cep başta boş. Sonuç nedir?",["1 miss, 9 hit","2 miss, 8 hit","9 miss, 1 hit","10 miss, 0 hit","0 miss, 10 hit"],"$00002-$0000B tek bloktadır."],
+[12,"Miss olduğunda bütün bloğun getirilmesi hangi ilkeye dayanır?",["Uzaysal yöresellik","Zamansal yöresellik","Amdahl yasası","Saklı program","De Morgan kuralı"],"Komşu adreslere yakında erişilmesi beklenir."],
+[12,"En uzun süredir kullanılmayan bloğu atan algoritma hangisidir?",["LRU","FIFO","Optimal","Write back","Interleaving"],"FIFO ilk geleni, Optimal en geç kullanılacak olanı atar."],
+[12,"Yazmayı yalnızca cebe yapıp RAM'i blok atılırken güncelleyen yöntem hangisidir?",["Write back","Write through","Read through","Direct mapping","No read through"],"Blok kirli (dirty) işaretlenir."],
+[12,"Takı (tag) alanı neyi gösterir?",["Çerçevede hangi bloğun bulunduğunu","Bloğun kaç kez okunduğunu","Verinin işaretini","Ana belleğin boyutunu","Yolun yönünü"],"Geçerliliği ise V biti gösterir."],
+[12,"Cep bellek ile ana bellek arasındaki aktarım birimi nedir?",["Blok","Sözcük","Bit","Sektör","Komut"],"CPU ile cep arasında sözcük taşınır."],
+[13,"İş hattının çevrim zamanı nasıl bulunur?",["En uzun katman + register gecikmesi","En kısa katman + register gecikmesi","Katmanların toplamı","Katmanların ortalaması","En uzun katman − register gecikmesi"],"tp = max(τi) + dl."],
+[13,"k katmanlı iş hattında n komut kaç çevrimde biter?",["k + n − 1","k · n","k + n","n − 1","k + n + 1"],"İlk komut k, sonrakiler birer çevrim."],
+[13,"tn = 100 ns ve dl = 5 ns. 10 komutta en yüksek hızlanmayı hangi bölme verir?",["30, 30, 40","50, 50","25, 25, 50","20, 20, 60","10, 40, 50"],"En dengeli bölmede tp = 45 ns olur."],
+[13,"Komut sayısı sonsuza giderken, gecikmesiz ve eşit bölünmüş k katmanlı iş hattının hızlanması neye yaklaşır?",["k","1","n","2k","k²"],"Smax = k."],
+[13,"Veri çatışmasını beklemeden, ALU çıkışını sonraki komuta aktararak çözen yöntem hangisidir?",["Forwarding","Stall","NOOP","Flush","Polling"],"Stall ve NOOP boş çevrim ekler."],
+[13,"2 bitlik dinamik öngörüde karar ne zaman değişir? (kararlı durumdan)",["Peş peşe iki yanlışta","Her yanlışta","Her doğruda","Hiçbir zaman","Yalnızca döngü başında"],"Bu yüzden iç döngüde tur başına 1 hata yapar."],
+[14,"Çalışma boyunca kararı hiç değişmeyen öngörü türü hangisidir?",["Statik","1 bit dinamik","2 bit dinamik","Uyarlamalı","Hedef tablolu"],"Dinamik öngörüde p biti güncellenir."],
+[14,"100 adımlı tek döngüde 1 bitlik dinamik öngörü p = 0 ile başlarsa sonuç nedir?",["98 doğru, 2 yanlış","99 doğru, 1 yanlış","1 doğru, 99 yanlış","2 doğru, 98 yanlış","100 doğru, 0 yanlış"],"Biri girişte, biri çıkışta 2 hata."],
+[14,"Programın %20'si seri ise işlemci sayısı sonsuza giderken hızlanma en çok kaç olur?",["5","20","2","80","Sınırsız"],"Smax = 1/0,20."],
+[14,"MFLOPS'un MIPS'ten farkı nedir?",["Yalnızca kayan noktalı işlemleri sayması","Yalnızca tam sayı komutlarını sayması","Saniye yerine dakika kullanması","Frekansı hesaba katmaması","Bellek boyutunu ölçmesi"],"MIPS tüm komutları sayar."],
+[14,"2 GHz kaç Hz'dir?",["2 × 10^9","2 × 2^30","2 × 10^6","2 × 2^20","2 × 10^12"],"Frekansta 10'un kuvvetleri kullanılır."],
+[14,"Amdahl yasasında işlemci sayısı artınca hangi kısım kısalmaz?",["Seri kısım","Paralel kısım","Her iki kısım","Toplam süre","Paralel oran"],"Hızlanmayı seri kısım sınırlar."]
+];
+const F=[
+["Dallanma, statik VAR / YOK","VAR: N−1 doğru, 1 yanlış; YOK: 1 doğru, N−1 yanlış","14"],["Dallanma, dinamik 1 bit","p=1: N−1 doğru, 1 yanlış; p=0: N−2 doğru, 2 yanlış; sonda p=0","14"],["Amdahl","S = 1 / (seri + paralel/P); Smax = 1 / seri","14"],["Ortalama CPI","Σ(oran × CPI) veya Σ(adet × CPI) / toplam adet","14"],["MIPS","f / (CPI × 10^6); f MHz ise f / CPI","14"],["İşlemci süresi","T = Ic × CPI / f","14"],["MFLOPS","kayan noktalı işlem / (T × 10^6)","14"],
+["Çevrim zamanı","tp = max(τi) + dl","13"],["Hızlanma","S = n·tn / ((k + n − 1)·tp)","13"],
+["Blok, çerçeve","ana bellek / blok boyu, cep bellek / blok boyu","12"],["Hit, miss","miss = dokunulan blok; hit = sözcük − miss","12"],["Ortalama erişim","te = H·t_cep + (1−H)·t_ana","12"],
+["Disk kapasitesi (GB)","byte × sektör × iz × yüzey × plaka / 2^30","11"],["Disk erişimi","Ta = Ts + Tr + Tt","11"],["Dönüş gecikmesi (ms)","Tr = 30.000 / RPM","11"],["Sektör aktarımı (ms)","60.000 / RPM / (sektör/iz)","11"],
+["DMA, 1. sözcük","komut alma + erişim (60 + 50 = 110)","10"],["DMA, 2. sözcük","1. sözcük + operand alma + erişim (110 + 60 + 50 = 220); çözme ≤ erişim süresi ise","10"],
+["Bitiş adresi","boyut − 1; 1 KB 3FFh, 2 KB 7FFh, 4 KB FFFh, 64 KB FFFFh, 1 MB FFFFFh, 1 GB 3FFFFFFFh","9"],["Aralık boyutu","bitiş − başlangıç + 1","9"],
+["Kapasite","n bit → 2^n byte; 10 KB, 20 MB, 30 GB basamağı","2"],["2'ye tümleyen","bitleri ters çevir + 1","3"],["r'ye tümleyen","r^n − N","3"],["Kesirli kısım","tabanla çarp, tam kısımları sırayla yaz","4"],
+["XOR, XNOR","X'Y + XY', X'Y' + XY","5"],["De Morgan","(A+B)' = A'·B', (A·B)' = A' + B'","5"],["A + BC, NAND","(A'·(BC)')'","5"],["Seçme ucu","⌈log₂(giriş sayısı)⌉","6"],["Yarım toplayıcı","S = A⊕B, C = A·B","6"],["Tam toplayıcı","S = A⊕B⊕Cin, Cout = AB + ACin + BCin","6"]
+];
+/* ---------- İŞLEM SORUSU ÜRETİCİLERİ ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=(x,d=2)=>{const s=(Math.round((x+Number.EPSILON)*10**d)/10**d).toString().replace("-","−").replace(".",",");return s==="−0"?"0":s};
+function num(w,q,ans,wrong,steps,o={}){
+  const d=o.d??2,u=o.u||"",step=o.step||1,min=o.min??-Infinity,max=o.max??Infinity,set=[nf(ans,d)+u];
+  for(const x of shuf(wrong)){const s=nf(x,d)+u;if(Number.isFinite(x)&&x>=min&&x<=max&&!set.includes(s)&&set.length<5)set.push(s)}
+  for(let k=1;set.length<5&&k<60;k++)for(const x of [ans+k*step,ans-k*step]){const s=nf(x,d)+u;if(x>=min&&x<=max&&!set.includes(s)&&set.length<5)set.push(s)}
+  return [w,q,set,steps];
+}
+// metin şıklar: doğru + adaylar, eksikse üreteç
+const txt=(w,q,ans,cand,steps,gen)=>{const set=[ans];for(const c of shuf(cand))if(!set.includes(c)&&set.length<5)set.push(c);for(let i=0;set.length<5&&i<500;i++){const c=gen(i);if(!set.includes(c))set.push(c)}return [w,q,set,steps]};
+const hx=n=>n.toString(16).toUpperCase()+"h", dy=(a,b)=>`${a} doğru, ${b} yanlış`;
+const G={
+"Dallanma öngörüsü"(){const N=pick([10,20,50,80,100,200]),t=ri(0,3),A=[[N-1,1],[1,N-1],[N-1,1],[N-2,2]][t],nm=["statik öngörü, karar hep \"dallanma VAR\"","statik öngörü, karar hep \"dallanma YOK\"","1 bitlik dinamik öngörü, başlangıç p = 1","1 bitlik dinamik öngörü, başlangıç p = 0"][t];
+ return txt(14,`Sonunda JNZ bulunan ${N} adımlı tek döngüde ${nm}. Kaç doğru, kaç yanlış öngörü yapılır?`,dy(...A),[dy(N-1,1),dy(1,N-1),dy(N-2,2),dy(2,N-2),dy(N,0)],`İlk ${N-1} adımda dallanma olur, son adımda olmaz.\n${["Hep VAR: yalnızca çıkış yanlış.","Hep YOK: yalnızca çıkış doğru.","p = 1: yalnızca çıkış yanlış, sonra p = 0.","p = 0: ilk adım yanlış (p = 1 olur), çıkış yanlış (p = 0 olur)."][t]}\nSonuç: ${dy(...A)}`)},
+"Amdahl yasası"(){const T=pick([100,200,400]),s=pick([10,20,30,40,50]),P=pick([2,4,5,8,10]),a=T*s/100,b=(T-a)/P,S=T/(a+b);return num(14,`Tek işlemcide ${T} ns süren programın %${s} kadarı seri, kalanı paralel. ${P} işlemciyle hızlanma kaç olur?`,S,[P,100/s,T/(a/P+T-a),T/(T/P+a),(a+b)/T*10],`Seri: ${nf(a)} ns (değişmez)\nParalel: ${nf(T-a)} / ${P} = ${nf(b)} ns\nYeni süre: ${nf(a+b)} ns\nS = ${T} / ${nf(a+b)} = ${nf(S)}`,{step:.35,min:.1})},
+"Ortalama CPI"(){const p=pick([[60,18,12,10],[50,20,20,10],[40,30,20,10],[70,10,10,10]]),c=[1,2,pick([3,4]),pick([5,6,8])],v=p.reduce((t,x,i)=>t+x*c[i]/100,0);return num(14,`Komut oranları ve CPI değerleri:\n${p.map((x,i)=>`%${x} → ${c[i]}`).join(",  ")}\nOrtalama CPI kaçtır?`,v,[c.reduce((a,b)=>a+b)/4,v/4,v+.4,v-.3,c.reduce((a,b)=>a+b)],p.map((x,i)=>`${nf(x/100)} × ${c[i]} = ${nf(x*c[i]/100)}`).join("\n")+`\nToplam = ${nf(v)}`,{step:.25,min:.1})},
+"MIPS"(){const g=pick([true,false]),f=g?pick([1,1.5,2,2.5,3]):pick([200,400,500,800]),c=pick([1.25,1.6,2,2.5,3.2,4]),m=g?f*1000:f,v=m/c;return num(14,`Saat frekansı ${nf(f)} ${g?"GHz":"MHz"}, ortalama CPI ${nf(c)} olan işlemcinin MIPS değeri kaçtır?`,v,[m*c,v/10,v*10,m,v*2,v/2],`MIPS = f / (CPI × 10^6)\n= ${nf(m)} MHz / ${nf(c)} = ${nf(v)}`,{step:25,min:1})},
+"Bellek bitiş adresi"(){const k=pick([1,2,3,4,5,6,8,10,12,16,20,32,64,100,128,256]),b=k*1024;return txt(9,`0'dan başlayan ${k} KB'lık belleğin onaltılık bitiş adresi nedir?`,hx(b-1),[hx(b),hx(2*b-1),hx(b/2-1),hx(b+1023),hx(k*1000-1)],`${k} × 1024 = ${b} byte\nBitiş = ${b} − 1 = ${b-1} = ${hx(b-1)}`,i=>hx(b*(i+3)-1))},
+"Adres aralığının boyutu"(){const n=pick([1,2,4,8,16]),s=n*ri(0,6)*1024,e=s+n*1024-1;return num(9,`${hx(s)} ile ${hx(e)} adresleri arasında (uçlar dahil) kaç KB bellek vardır?`,n,[n*2,n/2,n*4,n+1,n*8],`${hx(e)} − ${hx(s)} + 1 = ${hx(n*1024)}\n= ${n*1024} byte = ${n} KB`,{d:1,min:.5})},
+"Adres biti ve kapasite"(){const n=ri(8,34),f=n=>n<10?2**n+" byte":n<20?2**(n-10)+" KB":n<30?2**(n-20)+" MB":2**(n-30)+" GB";return txt(2,`Her hücresi 1 byte olan sistemde ${n} bitlik adres yolu en çok ne kadar bellek adresler?`,f(n),[f(n+1),f(n-1),f(n+2),f(n-2)],`2^${n} byte = ${f(n)}\n(2^10 = 1 KB, 2^20 = 1 MB, 2^30 = 1 GB)`,i=>f(n+3+i))},
+"Tümleyen (8 bit)"(){const x=ri(3,120),b=n=>((n%256+256)%256).toString(2).padStart(8,"0"),i=255-x;return txt(3,`8 bitlik sistemde −${x} sayısının 2'ye tümleyen gösterimi nedir?`,b(-x),[b(i),b(x),b(x+128),b(-x+1)],`+${x} = ${b(x)}\nTers çevir: ${b(i)}\n1 ekle: ${b(-x)}`,k=>b(-x-1-k))},
+"Taban dönüşümü"(){let x;do{x=ri(20,250)}while(x%16===0);const r=pick([8,16]),s=n=>n.toString(r).toUpperCase(),a=s(x),d=[];for(let n=x;n;n=Math.floor(n/r))d.push(`${n} ÷ ${r} = ${Math.floor(n/r)}, kalan ${s(n%r)}`);return txt(3,`Onluk ${x} sayısının ${r===8?"sekizlik":"onaltılık"} karşılığı nedir?`,a,[[...a].reverse().join("").replace(/^0+/,""),s(x+1),s(x-1),s(x+r)],d.join("\n")+`\nKalanlar tersten: ${a}`,k=>s(x+2+k))},
+"Kesirli sayı → ikilik"(){const m=ri(2,4),k=2*ri(0,2**(m-1)-1)+1,v=k/2**m,b=(k,m)=>"0,"+k.toString(2).padStart(m,"0"),L=[];let y=v;while(y){L.push(`${nf(y,4)} × 2 = ${nf(y*2,4)} → ${Math.floor(y*2)}`);y=y*2%1}return txt(4,`Onluk ${nf(v,4)} sayısının ikilik karşılığı nedir?`,b(k,m),[b(k,m+1),"0,"+[...b(k,m).slice(2)].reverse().join("").replace(/0+$/,"")],L.join("\n")+`\nYukarıdan aşağı: ${b(k,m)}`,()=>{const q=ri(1,4);return b(2*ri(0,2**(q-1)-1)+1,q)})},
+"MUX seçme ucu"(){const n=pick([2,3,4,5,6,8,10,12,16,20,32,64]),v=Math.ceil(Math.log2(n));return num(6,`${n} girişli bir multiplexer için en az kaç seçme ucu gerekir?`,v,[v+1,v-1,n,n/2,v+2],`2^${v} = ${2**v} ≥ ${n}${v>1?`, 2^${v-1} = ${2**(v-1)} yetmez`:""}`,{d:0,min:0})},
+"Ortalama komut süresi"(){const a=ri(2,8)*10,b=ri(2,8)*10,x=ri(2,9),y=ri(2,9),v=(a*x+b*y)/(a+b);return num(7,`Bir programda ${x} ns süren A komutundan ${a} adet, ${y} ns süren B komutundan ${b} adet var. Ortalama komut süresi kaç ns'dir?`,v,[(x+y)/2,(a*y+b*x)/(a+b),x+y,(a*x+b*y)/100],`Toplam: ${a}×${x} + ${b}×${y} = ${a*x+b*y} ns\nKomut: ${a+b}\nOrtalama = ${nf(v)} ns`,{step:.6,min:.1})},
+"DMA sözcük zamanı"(){const a=pick([50,60,70,80]),io=pick([40,50,60]),c=pick([10,20,30]),o=pick([50,60,70,80]),e=pick([20,30]),w=ri(1,2),w1=a+io,w2=w1+o+io;return num(10,`Komut çevrimi: komut alma ${a} ns (bellekli), çözme ${c} ns (belleksiz), operand alma ${o} ns (bellekli), yürütme ${e} ns (belleksiz). Bellek ve G/Ç erişimi ${io} ns.\nÖrtülü ve çevrim çalmalı DMAC t = 5 ns'de istek yaparsa ${w}. sözcük kaçıncı ns'de biter?`,w===1?w1:w2,[w1,w2,a+c+io,w2+c,a+c+o+io,5+io,w1+io],`1. sözcük: ${a} + ${io} = ${w1} ns\nÇözme (${c} ns) bu sırada paralel biter.\n2. sözcük: ${w1} + ${o} + ${io} = ${w2} ns`,{d:0,step:10,min:1})},
+"Disk kapasitesi"(){const s=pick([200,300,400,500]),t=pick([10000,20000,30000]),p=ri(2,6),B=512*s*t*2*p,v=B/2**30;return num(11,`Sektör 512 byte, izde ${s} sektör, yüzeyde ${t.toLocaleString("tr-TR")} iz, plakada 2 yüzey, diskte ${p} plaka var. Kapasite kaç GB'tır? (2^30'a böl)`,v,[B/1e9,v/2,v*2,v/p],`512 × ${s} × ${t} × 2 × ${p} = ${B.toLocaleString("tr-TR")} byte\n/ 2^30 = ${nf(v)} GB\n10^9'a bölmek (${nf(B/1e9)}) yaygın hatadır.`,{step:3,min:.1})},
+"Disk erişim süresi"(){const R=pick([5400,7200,10000,15000]),s=ri(4,12),k=pick([200,400,500]),r=30000/R,t=60000/R/k,v=s+r+t;return num(11,`${R} RPM diskte ortalama konumlanma ${s} ms, izde ${k} sektör var. 1 sektör için toplam erişim süresi kaç ms'dir?`,v,[s+2*r+t,s+t,r+t,s+r/2+t],`Tr = 30.000 / ${R} = ${nf(r)} ms\nTt = 60.000 / ${R} / ${k} = ${nf(t,3)} ms\nTa = ${s} + ${nf(r)} + ${nf(t,3)} = ${nf(v)} ms`,{step:1.3,min:.1})},
+"Hit / miss"(){const B=pick([8,16]),n=ri(6,24),s=ri(0,2*B-1),e=s+n-1,m=Math.floor(e/B)-Math.floor(s/B)+1,h=x=>"$"+x.toString(16).toUpperCase().padStart(5,"0"),f=m=>`${m} miss, ${n-m} hit`;return txt(12,`Blok boyu ${B} sözcük, cep bellek boş. ${h(s)} adresinden başlayan ${n} sözcük sırayla okunuyor. Kaç miss, kaç hit olur?`,f(m),[f(m+1),f(m-1),f(m+2),`${n-m} miss, ${m} hit`,f(n)],`Bitiş adresi: ${h(e)}\nDokunulan blok: ${Math.floor(s/B)}${m>1?" - "+Math.floor(e/B):""} → ${m} blok\nMiss = ${m}, hit = ${n} − ${m} = ${n-m}`,i=>f(m+3+i))},
+"Blok ve çerçeve sayısı"(){const a=ri(16,20),c=ri(10,13),b=ri(4,8),t=pick([0,1]),z=n=>n<20?2**(n-10)+" KB":"1 MB",n=t?c-b:a-b;return num(12,`Ana bellek ${z(a)}, cep bellek ${z(c)}, blok boyu ${2**b} byte. ${t?"Cep bellekte kaç çerçeve":"Ana bellekte kaç blok"} vardır?`,2**n,[2**(n+1),2**(n-1),2**(n+2),2**(t?a-b:c-b),2**(a-c)],`2^${t?c:a} / 2^${b} = 2^${n} = ${2**n}`,{d:0,min:1})},
+"Ortalama erişim süresi"(){const c=pick([2,5,10,20]),m=pick([80,100,120,200]),h=pick([80,85,90,95]),v=h/100*c+(1-h/100)*m;return num(12,`Cep bellek ${c} ns, ana bellek ${m} ns, vuru oranı %${h}. te = H·t_cep + (1−H)·t_ana ile ortalama erişim süresi kaç ns'dir?`,v,[h/100*m+(1-h/100)*c,(c+m)/2,c+m,h/100*c],`${nf(h/100)} × ${c} + ${nf(1-h/100)} × ${m}\n= ${nf(h/100*c)} + ${nf((1-h/100)*m)} = ${nf(v)} ns`,{step:4,min:.1})},
+"FIFO ve LRU"(){const al=pick(["FIFO","LRU"]),sim=(s,al)=>{let f=[],m=0;for(const x of s){const i=f.indexOf(x);if(i<0){m++;if(f.length===3)f.shift();f.push(x)}else if(al==="LRU"){f.splice(i,1);f.push(x)}}return m};let s,m,o;do{s=Array.from({length:10},()=>ri(1,5));m=sim(s,al);o=sim(s,al==="LRU"?"FIFO":"LRU")}while(m===o);const g=m=>`${m} miss, ${10-m} hit`;return txt(12,`3 çerçeveli boş belleğe istek sırası: ${s.join(", ")}\n${al} ile kaç miss, kaç hit olur?`,g(m),[g(o),g(m+1),g(m-1)].filter(x=>!x.startsWith("11")),`${al==="FIFO"?"Dolunca ilk gelen çıkar; hit sırayı değiştirmez.":"Dolunca en uzun süredir kullanılmayan çıkar; hit bloğu en yeni yapar."}\nSonuç: ${g(m)}`,i=>g(3+i%8))},
+"İş hattı çevrim zamanı"(){const k=ri(3,4),a=Array.from({length:k},()=>ri(2,12)*5),d=pick([2,5,10]),M=Math.max(...a),T=a.reduce((x,y)=>x+y);return num(13,`Katman süreleri ${a.join(", ")} ns, register gecikmesi ${d} ns. İş hattının çevrim zamanı kaç ns'dir?`,M+d,[M,Math.min(...a)+d,T+d,T/k+d,M-d],`tp = max + dl = ${M} + ${d} = ${M+d} ns`,{d:0,step:5,min:1})},
+"İş hattı hızlanması"(){const a=pick([[50,50],[25,25,50],[30,30,40],[25,25,25,25],[20,20,30,30]]),d=pick([5,10]),n=pick([5,10,20,100]),k=a.length,p=Math.max(...a)+d,v=n*100/((k+n-1)*p);return num(13,`Toplam 100 ns'lik iş ${a.join(", ")} ns katmanlara bölünüyor, register gecikmesi ${d} ns. ${n} komut için hızlanma kaçtır?`,v,[k,100/p,n*100/((k+n)*p),n*100/((k+n-1)*(p-d))],`tp = ${p} ns\nSeri: ${n} × 100 = ${n*100} ns\nİş hattı: (${k} + ${n} − 1) × ${p} = ${(k+n-1)*p} ns\nS = ${nf(v)}`,{step:.3,min:.1})},
+"İç döngüde öngörü"(){const N=pick([10,20,50,100]),M=pick([2,5,10]),A=N-1+(M-1)*(N-2),Y=1+2*(M-1);return txt(13,`${N} adımlı iç döngü, dış döngüyle ${M} kez çalışıyor. İç döngünün dallanması 1 bitlik dinamik öngörüyle ve p = 1 ile başlıyor. Yalnızca iç döngü için toplam kaç doğru, kaç yanlış olur?`,dy(A,Y),[dy(M*(N-1),M),dy(M*(N-2),2*M),dy(M,M*(N-1)),dy(A-1,Y+1)],`1. tur (p = 1): ${N-1} doğru, 1 yanlış\nSonraki ${M-1} tur (p = 0): ${N-2} doğru, 2 yanlış\nToplam: ${dy(A,Y)}`,i=>dy(A-2-i,Y+2+i))}
+};
+
+/* ---------- ARAYÜZ ---------- */
+if(typeof document!=="undefined"){
+const $=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,b]of Object.entries(p))a in e?e[a]=b:e.setAttribute(a,b);e.append(...k);return e};
+const main=document.getElementById("main"),nav=document.getElementById("nav"),KEY="ibm-final-v1";
+let st={wrong:[],done:{},exams:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const LET="ABCDE";
+const card=(...k)=>$("div",{className:"card"},...k);
+// tek soru kartı; live=true ise tıklanınca cevabı gösterir
+function qcard(q,label,live,cb){
+  const opts=shuf(q[2].map((t,i)=>({t,ok:i===0}))),c=card($("div",{className:"mut",textContent:label}),$("p",{className:"q",textContent:q[1]}));
+  const bs=opts.map((o,i)=>$("button",{className:"opt",textContent:`${LET[i]}) ${o.t}`}));let sel=-1;
+  const reveal=()=>{bs.forEach((b,i)=>{b.disabled=true;if(opts[i].ok){b.classList.add("ok");b.textContent+="  ✓"}else if(i===sel){b.classList.add("no");b.textContent+="  ✗"}});c.append($("div",{className:"exp",textContent:q[3]}))};
+  bs.forEach((b,i)=>b.onclick=()=>{sel=i;if(live){reveal();cb(opts[i].ok,c)}else{bs.forEach((x,j)=>{x.classList.toggle("sel",i===j);x.setAttribute("aria-pressed",i===j)});cb()}});
+  c.append(...bs);c.reveal=reveal;c.result=()=>sel<0?null:opts[sel].ok;return c;
+}
+function mark(q,ok){const id=Q.indexOf(q);if(id<0)return;st.wrong=st.wrong.filter(x=>x!==id);if(!ok)st.wrong.push(id);st.done[id]=ok?1:0;save()}
+const V={
+"Özet"(){
+  const date=$("input",{type:"date",id:"dt"}),out=$("div");
+  date.onchange=()=>{out.textContent="";const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(date.value+"T00:00")-t)/864e5);if(!(n>0)){out.textContent="Bugünden sonraki bir tarih seç.";return}
+    const jobs=[...WEEKS.map((w,i)=>`${i+1}. hafta: ${w[0]}`),"İşlem soruları tekrarı","Deneme ve yanlışların tekrarı"],days=Math.min(n,jobs.length),tb=$("table");
+    for(let d=0;d<days;d++){const dt=new Date(t);dt.setDate(t.getDate()+d);tb.append($("tr",{},$("td",{textContent:dt.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"})}),$("td",{textContent:jobs.slice(Math.floor(d*jobs.length/days),Math.floor((d+1)*jobs.length/days)).join("; ")})))}
+    out.append(tb);if(n>days)out.append($("p",{className:"mut",textContent:`Kalan ${n-days} günde her gün bir deneme çöz ve yanlışlarını tekrar et.`}))};
+  main.append(card($("h2",{textContent:"Çalışma planı"}),$("label",{htmlFor:"dt",textContent:"Sınav tarihi: "}),date,out));
+  WEEKS.forEach((w,i)=>{const d=$("details",{open:i===13},$("summary",{textContent:`${i+1}. hafta: ${w[0]}`}),$("h3",{textContent:"Öne çıkan konular"}),...w[2].map(t=>$("div",{className:"tip",textContent:t})),$("h3",{textContent:"Kısa notlar"}),$("ul",{},...w[3].map(t=>$("li",{textContent:t}))),$("p",{className:"mut",textContent:"Daha düşük öncelikli konular: "+w[4].join("; ")+"."}),$("a",{href:"https://www.youtube.com/watch?v="+w[1],target:"_blank",rel:"noopener",textContent:"Ders videosu"}));main.append(card(d))});
+  main.append(card($("h2",{textContent:"Dikkat edilecek yerler"}),$("ul",{},...[
+    "Yuvarlama: 100/36 = 2,777; 200/110 = 1,818; 1000/660 = 1,515. Şıklarda kesilmiş (2,77) ya da yuvarlanmış (2,78) değer olabilir, en yakını seç.",
+    "7200 RPM için dönüş gecikmesi 4,17 ms'dir. Bazı çözümler bunu 4 ms alır; şıklara göre karar ver.",
+    "4 GB için adres yolu 32 bittir. 64 KB / 256 B = 256 bloktur.",
+    "INTA teknik olarak işlemcinin verdiği onay sinyalidir. Bu sayfada INTR ile birlikte, yazılımla denetlenen donanım kesmeleri grubunda anılır."].map(x=>$("li",{textContent:x})))));
+},
+"Soru bankası"(){
+  const s=$("select",{"aria-label":"Hafta"},$("option",{value:"0",textContent:"Tüm haftalar"}),...WEEKS.map((w,i)=>$("option",{value:i+1,textContent:`${i+1}. ${w[0]}`})),$("option",{value:"w",textContent:"Yanlışlarım"})),info=$("span",{className:"mut"}),box=$("div");
+  let list=[],k=0,ok=0;
+  const show=()=>{box.textContent="";if(!list.length){box.append(card("Bu listede soru yok."));return}if(k>=list.length){box.append(card($("h2",{textContent:`Bitti: ${ok}/${list.length} doğru`}),$("button",{className:"pri",textContent:"Yeniden başlat",onclick:start})));return}
+    const q=list[k];box.append(qcard(q,`Soru ${k+1}/${list.length}, ${q[0]}. hafta`,true,(r,c)=>{mark(q,r);if(r)ok++;stat();const b=$("button",{className:"pri",textContent:"Sonraki soru",onclick:()=>{k++;show()}});c.append($("p",{},b));b.focus()}))};
+  const stat=()=>info.textContent=`Çözülen ${Object.keys(st.done).length}/${Q.length}, tekrar bekleyen yanlış ${st.wrong.length}`;
+  const start=()=>{list=shuf(s.value==="w"?st.wrong.map(i=>Q[i]).filter(Boolean):Q.filter(q=>s.value==="0"||q[0]==s.value));k=ok=0;stat();show()};
+  s.onchange=start;main.append($("div",{className:"row"},s,info),box);start();
+},
+"İşlem soruları"(){
+  const names=Object.keys(G),s=$("select",{"aria-label":"İşlem türü"},$("option",{value:"",textContent:"Karışık"}),...names.map(n=>$("option",{value:n,textContent:n}))),info=$("span",{className:"mut",textContent:"Her seferinde yeni sayılar üretilir."}),box=$("div");let n=0,ok=0;
+  const show=()=>{box.textContent="";const t=s.value||pick(names),q=G[t]();box.append(qcard(q,`${t}, ${q[0]}. hafta`,true,(r,c)=>{n++;if(r)ok++;info.textContent=`Bu oturum: ${ok}/${n} doğru`;const b=$("button",{className:"pri",textContent:"Yeni soru",onclick:show});c.append($("p",{},b));b.focus()}))};
+  s.onchange=show;main.append($("div",{className:"row"},s,info),box);show();
+},
+"Deneme"(){
+  const box=$("div");
+  const intro=()=>{box.textContent="";box.append(card($("h2",{textContent:"20 soruluk deneme"}),$("p",{textContent:"10 kavram ve 10 işlem sorusu. 7-14. haftaların her birinden 1, ilk 6 haftadan 2 kavram sorusu gelir. Dallanma öngörüsü, Amdahl, CPI, MIPS ve bitiş adresi her denemede var. Soru sayısı ve dağılım tahmindir, gerçek sınav farklı olabilir."}),st.exams.length?$("p",{className:"mut",textContent:"Önceki denemeler: "+st.exams.slice(-8).map(x=>x+"/20").join(", ")}):"",$("button",{className:"pri",textContent:"Denemeyi başlat",onclick:run})))};
+  const run=()=>{box.textContent="";const must=["Dallanma öngörüsü","Amdahl yasası","Ortalama CPI","MIPS","Bellek bitiş adresi"],late=["DMA sözcük zamanı","Hit / miss","Disk kapasitesi","Disk erişim süresi","İş hattı çevrim zamanı","İş hattı hızlanması","Blok ve çerçeve sayısı"],gs=[...must,...shuf(late).slice(0,4),pick(Object.keys(G).filter(x=>!must.includes(x)&&!late.includes(x)))].map(n=>G[n]()),wk=[...shuf([1,2,3,4,5,6]).slice(0,2),7,8,9,10,11,12,13,14],qs=shuf([...wk.map(w=>pick(Q.filter(q=>q[0]===w))),...gs]);
+    const p=$("p",{className:"mut",textContent:"İşaretlenen: 0/20"}),cs=qs.map((q,i)=>qcard(q,`Soru ${i+1}`,false,()=>p.textContent=`İşaretlenen: ${cs.filter(c=>c.result()!==null).length}/20`));
+    const b=$("button",{className:"pri",textContent:"Denemeyi bitir"});b.onclick=()=>{const bos=cs.filter(c=>c.result()===null).length;if(bos&&!confirm(`${bos} soru boş. Yine de bitirilsin mi?`))return;const ok=cs.filter(c=>c.result()).length,by={};cs.forEach((c,i)=>{c.reveal();c.firstChild.textContent+=`, ${qs[i][0]}. hafta`+(c.result()===null?", boş":"");mark(qs[i],c.result()===true);if(!c.result())by[qs[i][0]]=1});st.exams.push(ok);save();b.remove();
+      const wk=Object.keys(by).map(Number).sort((a,b)=>a-b);box.prepend(card($("h2",{textContent:`Sonuç: ${ok}/20`}),$("p",{textContent:wk.length?"Tekrar edilecek haftalar: "+wk.join(", "):"Tüm sorular doğru."}),$("button",{textContent:"Yeni deneme",onclick:run})));scrollTo(0,0)};
+    box.append(p,...cs,b);scrollTo(0,0)};
+  main.append(box);intro();
+},
+"Formüller"(){
+  const t=$("table",{},$("tr",{},...["Hafta","Konu","Formül"].map(x=>$("th",{textContent:x}))),...F.map(f=>$("tr",{},$("td",{textContent:f[2]}),$("td",{textContent:f[0]}),$("td",{className:"f",textContent:f[1]}))));
+  main.append(card($("h2",{textContent:"Formül listesi"}),$("p",{className:"mut",textContent:"Final için önemli olanlar üstte. Yazdırmak için Ctrl+P."}),$("div",{className:"scroll"},t)));
+}};
+const go=n=>{main.textContent="";[...nav.children].forEach(b=>{b.classList.toggle("on",b.textContent===n);b.setAttribute("aria-current",b.textContent===n?"page":"false")});V[n]()};
+Object.keys(V).forEach(n=>nav.append($("button",{textContent:n,onclick:()=>go(n)})));go("Özet");
+}
+</script>
+</body>
+</html>
