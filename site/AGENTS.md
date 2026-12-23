@@ -18,7 +18,7 @@
 - `interactive.js` — course panel data (concepts/timeline/tree); the builder does not overwrite it.
 - `downloads/` — generated: browser-extension zips packed by `build.py` from `extensions/`.
 - `assets/<slug>/` — course images (jpg/webp) served to the page and packed for offline use.
-- `goruntu-isleme/index.html` — hand-written, self-contained image-processing exam study page (Turkish, inline CSS/JS, no build step). `build.py` neither writes nor deletes it, and it is outside the course catalog, the PWA shell and the OKF bundle. Its progress key is `localStorage["gi-final-v1"]`. It is public: keep verbatim lecturer quotes and lecture-recording links out of it.
+- `goruntu-isleme/index.html` — hand-written, self-contained image-processing exam study page (Turkish, inline CSS/JS, no build step). `build.py` neither writes nor deletes it, and it is outside the course catalog, the PWA shell and the OKF bundle. Its progress key is `localStorage["gi-final-v1"]`. It is public: keep verbatim lecturer quotes out of it. Lecture videos load on click from `youtube-nocookie.com`; ids in `NO_EMBED` forbid embedding and get only a YouTube link.
 - `audio/<slug>/chapter-N.mp3` — committed chapter audio overviews from `scripts/generate_chapter_audio.py`; the builder only lists them (it never writes or deletes them).
 
 ## Local Contracts

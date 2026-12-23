@@ -27,7 +27,7 @@ button.on,button.pri{background:var(--acc);color:var(--bg);border-color:var(--ac
 .tip{background:var(--tipbg);color:var(--tip);border-radius:8px;padding:8px 12px;margin:6px 0}
 table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
 .f{font-family:Consolas,monospace;font-size:.95rem}.scroll{overflow-x:auto}
-details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;padding:4px 0}
+.vid iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;margin-bottom:8px}details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;padding:4px 0}
 a{color:var(--acc)}
 @media print{nav,.row,button{display:none}body{background:#fff}.card{break-inside:avoid}}
 </style>
@@ -35,7 +35,7 @@ a{color:var(--acc)}
 <body>
 <header>
 <h1>Görüntü İşleme final çalışma sayfası</h1>
-<div class="mut">13 konu özeti, soru bankası, çözümlü işlem soruları ve 20 soruluk denemeler. Resmî ders materyali değildir. <a href="../">Açık Akademi ana sayfa</a></div>
+<div class="mut">13 konu özeti, ders videoları, soru bankası, çözümlü işlem soruları ve 20 soruluk denemeler. Resmî ders materyali değildir. <a href="../">Açık Akademi ana sayfa</a></div>
 <nav id="nav"></nav>
 </header>
 <main id="main"></main>
@@ -43,43 +43,43 @@ a{color:var(--acc)}
 "use strict";
 /* ---------- VERİ ---------- */
 const WEEKS=[
-["Dijital görüntüye giriş","",
+["Dijital görüntüye giriş","JZ4CoNHWoNo",
  ["CCD ve CMOS karşılaştırması.","Bit derinliği ve değer aralığı (4 bit → 0-15).","Retinada görüntü ters oluşur, beyne elektrik sinyali gider."],
  ["CCD: düşük gürültü, yüksek duyarlılık, yavaş, pahalı (astronomi, tıp). CMOS: hızlı, ucuz, az güç, her pikselde transistör (telefon).","Örnekleme uzaysal çözünürlüğü, nicemleme bit derinliğini belirler. Az örnekleme aliasing, az nicemleme posterizasyon yapar.","Koniler renk ve parlak ışık, çubuklar düşük ışık ve çevresel görüş içindir.","Gri seviye siyah-beyaz değildir: binary yalnızca 0 ve 1 içerir.","Görüntü işleme iyileştirir ve ayırır; bilgisayarlı görü anlam çıkarır."]],
-["Histogram, eşitleme ve germe","",
+["Histogram, eşitleme ve germe","ZJ426hfA3WM",
  ["L = 2^k ve aralık [0, L−1].","Histogramda X ekseni yoğunluk, Y ekseni o yoğunluktaki piksel sayısıdır.","Baskın kanal renk kayması demektir: R sıcak, B soğuk."],
  ["Eşitleme: olasılık → CDF → (L−1) ile çarp → yuvarla. Doğrusal değildir.","Germe: min-max aralığını doğrusal olarak yayar.","Histogram piksellerin konumunu vermez.","Sola yığılma karanlık, sağa yığılma parlak, dar aralık düşük kontrast demektir.","Clipping: 0 veya 255 uçlarında yığılma ve detay kaybı."]],
-["Noktasal işlemler ve eşikleme","",
+["Noktasal işlemler ve eşikleme","C_5bRaBB-a8",
  ["Negatif: 8 bitte 255'ten çıkar, 256'dan değil (160 → 95; 96 tuzak şık).","Otsu: otomatik eşik bulur, sınıflar arası varyansı maksimize eder.","Koyu görüntüyü aydınlatmak için logaritmik dönüşüm.","s = a·r + b: a kontrast, b parlaklık."],
  ["Gama: γ < 1 aydınlatır, γ > 1 karartır.","log(1 + r): +1, log(0) tanımsızlığını önler.","Eşikte ≥ varsa T'ye eşit piksel 1 olur.","Eşitleme tekdüze dağılıma, eşleştirme seçilen hedef histograma yaklaştırır.","Klasik eşitleme gürültüyü büyütebilir; CLAHE yerel çalışır."]],
-["Piksel ilişkileri ve uzaklık","",
+["Piksel ilişkileri ve uzaklık","_vSFtqJtQ8E",
  ["Öklid, Manhattan (D4), Chessboard (D8), Hamming uzaklıkları.","N4, N8 ve m-komşuluk terimleri.","Sınır pikseli: kendisi bölgede, en az bir komşusu arka planda."],
  ["D4 = farkların toplamı, D8 = farkların en büyüğü. D8 ≤ De ≤ D4.","Çapraz komşunun Öklid uzaklığı √2 ≈ 1,41.","Komşuluk konuma, bitişiklik konum ve değere, bağlantılılık kesintisiz yola bakar.","8-bağlantılılık, 4-bağlantılılığa eşit veya daha az bileşen üretir.","m-komşuluk çapraz bağlantı belirsizliğini giderir."]],
-["İyileştirme ve konvolüsyon","",
+["İyileştirme ve konvolüsyon","bg7BX1MQ3vE",
  ["3×3 konvolüsyon hesabı.","Medyan ve ortalama filtre hesabı.","Kernel 180° döner: aynı indisli elemanları doğrudan çarpmak için.","Uzamsal konvolüsyon = frekansta çarpım."],
  ["Çift sayıda elemanda medyan, ortadaki iki değerin ortalamasıdır.","Bilateral: uzamsal yakınlık + yoğunluk benzerliği, kenar korur.","USM: I + (I − I_blur). High-boost: A·I − I_blur, A > 1.","Sobel orta katsayıda 2, Prewitt 1 kullanır.","Delta kernel (merkez 1, diğerleri 0) görüntüyü değiştirmez."]],
-["Frekans alanı, PSNR ve SSIM","",
+["Frekans alanı, PSNR ve SSIM","Fen6LcrahwI",
  ["Konvolüsyon teoremi: uzamsal konvolüsyon, frekansta çarpımdır.","fftshift düşük frekansları merkeze toplar.","Faz korunmazsa görüntü geri elde edilemez.","PSNR aynı olsa da SSIM farklı olabilir."],
  ["Genlik enerji, faz yapı ve konum taşır.","Aliasing'i önlemek için önce alçak geçiren filtre, sonra örnekleme.","Homomorfik sıra: ln → DFT → H → IDFT → exp.","Ringing: keskin filtre. Banding: düşük bit. Clipping: sınır aşımı. Halo: aşırı keskinleştirme.","Wavelet konum ve frekansı birlikte tutar."]],
-["Uzamsal filtreleme ve HSV","",
+["Uzamsal filtreleme ve HSV","OIFAga6diOQ",
  ["RGB → HSV hesabı: formülü ve 0, 2, 4 katsayılarını ezberle.","Laplas yönsüzdür ve gürültüye duyarlıdır; önce Gauss uygulanır.","Sınır işleme (border handling) zorunludur."],
  ["H: en büyük R ise +0, G ise +2, B ise +4; sonuç negatifse +360°.","Crop'ta her kenardan (k−1)/2 piksel gider.","Zero padding kenarlarda koyulaşma yapar; mirror en doğal sürekliliği verir.","Medyan doğrusal değildir ve tuz-biberde en iyisidir.","Sobel ve Prewitt 1. türev, Laplas 2. türevdir."]],
-["Frekansta filtreleme ve YUV","",
+["Frekansta filtreleme ve YUV","Ff07u73r6ZU",
  ["RGB → YUV dönüşümü matris çarpımıdır.","Butterworth: 1 / (1 + (D/D0)^(2n)).","n büyüdükçe ideal filtreye yaklaşır."],
  ["İdeal: ringing var. Gauss: ringing yok. Butterworth: n ile ayarlanır.","LPF'de D0 küçüldükçe bulanıklık artar.","LPF yumuşatır, HPF kenarları vurgular.","Y parlaklık; U ve V renk farkıdır.","Sıra: FFT → fftshift → H ile çarp → ifftshift → IFFT."]],
-["Görüntü onarımı","",
+["Görüntü onarımı","snxaWwTKH-U",
  ["Wiener filtresi bozulma ve gürültüyü birlikte ele alır.","Her hızlı değişim gürültü değildir, kenar da olabilir.","Düzenleştirme çözüme disiplin kazandırır.","Kör tersinleşimde hem görüntü hem PSF bilinmez."],
  ["Bozulma modeli: g = h * f + η.","Ters filtre G/H, H küçükken gürültüyü büyütür.","Richardson-Lucy yinelemelidir; fazla iterasyon gürültü ve sahte detay üretir.","Tikhonov pürüzsüzleştirir, TV kenar korur, wavelet seyrek temsil kullanır.","Residual öğrenme: ağ gürültüyü tahmin eder."]],
-["Morfolojik işlemler","",
+["Morfolojik işlemler","WYOW5G08X7s",
  ["Aşındırma: küçük gürültüyü siler, ince bağı koparır.","Genişleme: kopuk parçayı birleştirir, küçük deliği kapatır.","Açma ve kapamanın sırası ve etkisi.","1×3 yapısal eleman gezdirme hesabı."],
  ["Açma = aşındır → genişlet. Kapama = genişlet → aşındır.","Aşındırmada tam örtüşme, genişlemede en az bir örtüşme aranır.","Sınır = A − (A ⊖ B). Gradyan = (A ⊕ B) − (A ⊖ B).","Top-Hat = A − açma (parlak küçük yapı). Bottom-Hat = kapama − A (koyu küçük yapı).","Gri seviyede aşındırma min, genişleme max alır."]],
-["Renkli görüntü işleme","",
+["Renkli görüntü işleme","EkMuUY_Ho68",
  ["Kenar belirleme, segmentasyonun ön adımı.","İyileştirmeyi RGB'de değil, HSV/YCbCr/Lab'ın parlaklık kanalında yap.","Renk tek başına yeterli değildir; şekil, doku ve konumla kullanılır."],
  ["Görünür ışık yaklaşık 380-780 nm.","RGB ekran ve kamera, CMYK baskı, Lab insan algısına en yakın.","Algılanan renk: ışık kaynağı + yüzey yansıtması + algılayıcı.","Ardışık kare farkı: |I2 − I1|.","Tek kanal gri görünür; kendi renginde göstermek için diğer iki kanal sıfırlanır."]],
-["Görüntü bölütleme","",
+["Görüntü bölütleme","DYna_TMOhLU",
  ["IoU ve Dice formülleri.","Yanlış bölütleme sonraki bütün aşamaları bozar.","Koşullar: kapsama, ayrıklık, bölge içi homojenlik, bölgeler arası farklılık."],
  ["Dice, kısmi örtüşmede IoU'dan büyüktür: Dice = 2·IoU / (1 + IoU).","Benzerlik tabanlı: eşikleme, bölge büyütme, K-Means. Süreksizlik tabanlı: kenar, kontur.","Bölge büyütme tohum noktasından başlar.","Semantic sınıfı, instance her örneği ayrı maskeler.","Graf: düğüm piksel ya da bölge, kenar benzerlik ilişkisi."]],
-["Nesne tanıma","",
+["Nesne tanıma","SYc7YLEcyX0",
  ["Metrikler (Accuracy, Precision, Recall, F1, IoU).","Doğruluk düşükse ağı değil ön işlemeyi iyileştir.","Zorluklar: ölçek, açı, aydınlatma, örtüşme.","Transformer (ViT, DETR) en güncel yaklaşım."],
  ["Precision yanlış alarmı (FP), Recall kaçırılanı (FN) cezalandırır.","Dengesiz veride Accuracy yanıltır.","ReLU = max(0, x).","NMS: örtüşen kutulardan en yüksek skorluyu tutar.","CNN yerel, Transformer küresel ilişkide güçlüdür."]]
 ];
@@ -238,6 +238,11 @@ const main=document.getElementById("main"),nav=document.getElementById("nav"),KE
 let st={wrong:[],done:{},exams:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const LET="ABCDE";
+// Oynatıcı yalnızca tıklanınca yüklenir; bu videoların sahibi başka sitede oynatmaya izin vermiyor.
+const NO_EMBED=["snxaWwTKH-U","SYc7YLEcyX0"];
+const video=(id,n)=>{const box=$("div",{className:"vid"}),a=$("a",{href:"https://www.youtube.com/watch?v="+id,target:"_blank",rel:"noopener",textContent:"YouTube'da aç"});
+  if(!NO_EMBED.includes(id)){const b=$("button",{textContent:"▶ Videoyu burada izle"});b.onclick=()=>b.replaceWith($("iframe",{src:"https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1",title:n+". hafta ders videosu",allow:"autoplay; encrypted-media; picture-in-picture; fullscreen",allowfullscreen:"",referrerpolicy:"strict-origin-when-cross-origin"}));box.append(b," ")}
+  box.append(a);return box};
 const card=(...k)=>$("div",{className:"card"},...k);
 // tek soru kartı; live=true ise tıklanınca cevabı gösterir
 function qcard(q,label,live,cb){
@@ -256,7 +261,7 @@ const V={
     for(let d=0;d<days;d++){const dt=new Date(t);dt.setDate(t.getDate()+d);tb.append($("tr",{},$("td",{textContent:dt.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"})}),$("td",{textContent:jobs.slice(Math.floor(d*jobs.length/days),Math.floor((d+1)*jobs.length/days)).join("; ")})))}
     out.append(tb);if(n>days)out.append($("p",{className:"mut",textContent:`Kalan ${n-days} günde her gün bir deneme çöz ve yanlışlarını tekrar et.`}))};
   main.append(card($("h2",{textContent:"Çalışma planı"}),$("label",{htmlFor:"dt",textContent:"Sınav tarihi: "}),date,out));
-  WEEKS.forEach((w,i)=>{const d=$("details",{open:i===0},$("summary",{textContent:`${i+1}. hafta: ${w[0]}`}),$("h3",{textContent:"Öne çıkan konular"}),...w[2].map(t=>$("div",{className:"tip",textContent:t})),$("h3",{textContent:"Kısa notlar"}),$("ul",{},...w[3].map(t=>$("li",{textContent:t}))));main.append(card(d))});
+  WEEKS.forEach((w,i)=>{const d=$("details",{open:i===0},$("summary",{textContent:`${i+1}. hafta: ${w[0]}`}),$("h3",{textContent:"Öne çıkan konular"}),...w[2].map(t=>$("div",{className:"tip",textContent:t})),$("h3",{textContent:"Kısa notlar"}),$("ul",{},...w[3].map(t=>$("li",{textContent:t}))),$("h3",{textContent:"Ders videosu"}),video(w[1],i+1));main.append(card(d))});
 },
 "Soru bankası"(){
   const s=$("select",{"aria-label":"Hafta"},$("option",{value:"0",textContent:"Tüm haftalar"}),...WEEKS.map((w,i)=>$("option",{value:i+1,textContent:`${i+1}. ${w[0]}`})),$("option",{value:"w",textContent:"Yanlışlarım"})),info=$("span",{className:"mut"}),box=$("div");
