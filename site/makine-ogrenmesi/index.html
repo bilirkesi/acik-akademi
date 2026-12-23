@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Makine öğrenmesi için konu özetleri, soru bankası, çözümlü işlem soruları ve deneme sınavları.">
+<title>Makine Öğrenmesi final çalışma sayfası</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--accbg:#e6f0fa;--ok:#13703a;--okbg:#e2f4e9;--no:#a82323;--nobg:#fbe7e7;--tip:#7a5200;--tipbg:#fdf3dc}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--accbg:#1c3148;--ok:#7fd6a0;--okbg:#17352a;--no:#f39a9a;--nobg:#40201f;--tip:#f0c667;--tipbg:#392e17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:920px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.2rem;margin:0 0 .6em}h3{font-size:1rem;margin:1em 0 .3em}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}
+select{max-width:100%}button{cursor:pointer}button:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on,button.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.mut{color:var(--mut);font-size:.92rem}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;margin:7px 0}
+.opt.sel{border-color:var(--acc);background:var(--accbg)}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.exp{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.q{white-space:pre-wrap;font-variant-numeric:tabular-nums;font-weight:600}
+.tip{background:var(--tipbg);color:var(--tip);border-radius:8px;padding:8px 12px;margin:6px 0}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+.f{font-family:Consolas,monospace;font-size:.95rem}.scroll{overflow-x:auto}
+details{margin-bottom:10px}summary{cursor:pointer;font-weight:600;padding:4px 0}
+a{color:var(--acc)}
+@media print{nav,.row,button{display:none}body{background:#fff}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Makine Öğrenmesi final çalışma sayfası</h1>
+<div class="mut">13 konu özeti, ders videoları, soru bankası, çözümlü işlem soruları ve 20 soruluk denemeler. Resmî ders materyali değildir. <a href="sorular/"><b>★ Öncelikli sorular</b></a> · <a href="../">Açık Akademi ana sayfa</a></div>
+<nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<script>
+"use strict";
+/* ---------- VERİ ---------- */
+const WEEKS=[
+["Makine öğrenmesine giriş, Turing testi, T-P-E","Xa4iYjM4Ae8",
+ ["Başlangıç noktası nedir? Alan Turing ve Turing testi (\"Makineler düşünebilir mi?\").","Transfer öğrenme nedir? Büyük veriyle eğitilmiş hazır modeli az veriyle kendi problemine uyarlamak.","Problem tanımının üç bileşeni: görev (T), performans ölçütü (P), tecrübe (E)."],
+ ["Danışmanlı: etiketli veri. Danışmansız: etiket yok, benzerliğe göre gruplama. Takviyeli: ödül ve ceza.","Yarı danışmanlı: az etiketli veri, ara sıra uzman düzeltmesi.","Neden şimdi? Güçlü bilgisayar ve bulut, yeni algoritmalar, büyüyen veri, otonom sistem talebi.","SLM, cep telefonu ve sensör gibi kısıtlı cihazlarda çalışan küçük dil modelidir; veri merkeze taşınmadan işlenir.","Uygulama grupları: veri madenciliği, programlaması zor (otonom) işler, kişiselleştirme."],
+ ["Yarı danışmanlı ve transfer öğrenmenin ayrıntısı"]],
+["Öğrenme türleri, kavram öğrenmeye giriş","qWElDwUEm_o",
+ ["Sınıflandırmanın çıktısı kategorik, regresyonun çıktısı sayısaldır.","Birliktelik kuralları danışmansız öğrenmeye girer.","'?' her değeri kabul eder, '0' (∅) hiçbirini kabul etmez. Hanelerin sırası önemlidir.","Su sporu örneği: 96 örneklem, 5120 sözdizimsel, 973 anlamsal hipotez.","En genel hipotez hep '?', en özel hipotez hep '0'."],
+ ["Ajan (etmen): takviyeli öğrenmede çevreyle etkileşip öğrenen nesne.","Öğrenme sistemi tasarımı: eğitim tecrübesi, hedef fonksiyonu, onun temsili, öğrenme algoritması.","Kavram öğrenme ikili (Boolean) fonksiyon öğrenir: Evet/Hayır.","Az kriterli hipotez daha geneldir.","Gürbüz (robust) algoritma gürültülü veride de başarısını korur."],
+ ["Yazılım üzerinde kodlama"]],
+["Find-S, aday eleme, versiyon uzayı","zmowf-jj3xQ",
+ ["Find-S en özel hipotezle başlar, yalnızca pozitif örnekleri kullanır.","Versiyon uzayı: eğitim örneklerinin hepsiyle uyumlu bütün hipotezler.","Aday eleme: pozitif örnekte S genelleşir, negatif örnekte G özelleşir.","Aday elemede kayıt sırası sonucu değiştirmez, ama veri hatasız olmalıdır.","Aday elemede 'veya' yoktur. Bunu karar ağaçları sağlar."],
+ ["Find-S tek hipotez verir, aday eleme uyumlu hipotezlerin hepsini verir.","Farklı özniteliklere kriter koyan iki hipotez genel-özel diye sıralanamayabilir.","Oylama: oy birliği, çoğunluk ya da eşitlikte ağırlıklandırma (çok kriterliye yüksek ağırlık).","Yanlılık (bias): algoritmanın belli bir hipotez türüne meyilli olması."],
+ ["Tümevarımsal çıkarımın ve bias'ın matematiksel tanımı"]],
+["Karar ağaçları: ID3, entropi, bilgi kazancı","3f0aNGNtMBc",
+ ["ID3, temel karar ağacı algoritmasıdır.","Hesaptan önce mantığı öğren: entropi ne zaman 0, ne zaman 1 olur?","'Parametre' ile 'öznitelik' burada aynı anlamdadır: modelin girdisi.","Entropi 0'a yakınsa tercih edilir, 1'e yakınsa edilmez.","Sınıflar yapraklarda, öznitelikler iç düğümlerde, öznitelik değerleri dallardadır.","Alt dalda yalnızca o dala düşen kayıtlar kullanılır."],
+ ["Entropi 0: hepsi tek sınıf. Entropi 1: iki sınıf yarı yarıya.","Bilgi kazancı en yüksek öznitelik seçilir. Tenis örneğinde kök Gökyüzü (0,246).","Bulutlu dalı saf olduğu için hemen Evet yaprağı olur.","Ağaç VE ile VEYA'yı birlikte kurar: yol içinde VE, yollar arasında VEYA.","C sınıfta en büyük entropi log₂C'dir; [0, 1] aralığı iki sınıf içindir."],
+ ["Logaritma isteyen entropi ve bilgi kazancı hesapları"]],
+["Aşırı öğrenme, budama, C4.5, regresyona giriş","C2seJY6hGwo",
+ ["Karar verme hızı ağaç yüksekliği kadardır, kayıt sayısından bağımsızdır. Yükseklik en fazla öznitelik sayısıdır.","Kazancı en yüksek ile entropisi en düşük aynı seçimi anlatır.","Ockham'ın usturası: kısa ağaç, yani kısa hipotez tercih edilir.","Önemli olan test doğruluğudur. Eğitim doğruluğu artarken test doğruluğu düşüyorsa aşırı öğrenme başlamıştır.","C4.5 (Weka'da J48) sürekli değerleri kendisi kategorilere ayırır; sonuç alan bilgisine uymayabilir."],
+ ["ID3 açgözlüdür, geri dönüş yapmaz, en iyi ağacı garanti etmez.","Ön budama: büyürken durdur (bonsai). Sonradan budama: büyüt, sonra kes (meyve ağacı).","Azaltılmış hata budaması düğüm siler, kural budaması IF-THEN kuralının şartını siler. İkisi de doğrulama kümesine bakar.","Bilgi kazancına alternatif: kazanç oranı (gain ratio).","Doğrusal regresyon: sayısal girdi, sayısal çıktı."],
+ []],
+["Doğrusal ve lojistik regresyon, bayır inişi","4upIha9ZyOU",
+ ["LMS: gerçek değer tahminden büyükse θ artar, küçükse azalır (x pozitifken).","Yığın bayır inişi güncelleme için tüm kayıtların hatasını toplar. Stokastik her kayıtta günceller, büyük veride tercih edilir.","Az öğrenme: model fazla basit. Aşırı öğrenme: eğitim verisini ezberler, testte düşer.","Doğrusal regresyon parametriktir. Yerel ağırlıklı regresyon değildir, çünkü eğitim verisini saklar.","Lojistik regresyon: sayısal girdi, kategorik çıktı. Eşik 0,5."],
+ ["Maliyet: J(θ) = ½ Σ(tahmin − gerçek)². Kusursuz modelde 0.","α öğrenme katsayısıdır, adım büyüklüğünü belirler.","Aşırı öğrenmeye çözüm: erken durdurma.","Yerel ağırlıklı regresyon her kaydın hatasını w ile çarpar. Formülün varlığını bilmek yeterli.","DVM en geniş aralıklı tek hiperdüzlemi kurar."],
+ []],
+["Destek vektör makineleri ve yapay sinir ağları","DOHZLUMIg4o",
+ ["DVM doğrusal olmayan sınıflandırmada çekirdek (kernel) fonksiyonuyla veriyi üst uzaya taşır, orada çözer.","Destek vektörleri hiperdüzlemin dayandığı sınır örnekleridir.","DVM +1/−1, lojistik regresyon 0-1 arası üretir.","DVM'de yerel minima sorunu yoktur. Çok sınıfta 1'e karşı hepsi ve 1'e karşı 1 kullanılır.","YSA kara kutu modelidir.","Çok katmanlı ileri beslemeli ağda geri besleme yoktur."],
+ ["Nöron: Σ(w·x) + b, ardından aktivasyon (sigmoid, tanjant hiperbolik).","Geri yayılım çıkıştaki hatayı geriye yayıp ağırlıkları günceller.","RNN'de çıktı yeniden girdi olur; zaman serilerinde kullanılır.","Biyolojik eşleşme: dendrit girdi, sinaps ağırlık, akson çıktı.","Giriş nöronu sayısı = öznitelik sayısı."],
+ ["DVM'nin ayrıntılı eniyileme formülleri"]],
+["Bayes öğrenme, Naive Bayes","twPgobugbIU",
+ ["Bayes formülünü ve terimlerini bil: P(h|D) = P(D|h)·P(h) / P(D).","MAP: olasılığı en yüksek hipotez. Diğerleri tamamen reddedilmez.","P(D) bütün hipotezlerde aynı olduğu için atılır. P(h) de eşitse o da atılır (ML).","Kritik: Naive Bayes'te bir olasılık 0 olursa sonuç 0 olur. Çözüm (n_c + m·p) / (n + m).","Kanser örneği: 0,0078 < 0,0298, karar 'kanser değil'."],
+ ["Önsel: P(h). Sonsal: P(h|D). Olabilirlik: P(D|h).","Naive Bayes öznitelikleri sınıf verildiğinde bağımsız sayar.","Bayes inanç ağları bağımlılıkları yönlü ağ ve olasılık tablosuyla gösterir.","Skorları toplamlarına bölmek onları olasılığa çevirir.","TP, TN doğru; FP, FN hatalı tahmindir."],
+ []],
+["Model değerlendirme ve sınıf dengesizliği","QZHjwhbDn5c",
+ ["Mükemmel algoritmada FP = 0 ve FN = 0.","Doğruluk sınıf dengesizliğini yakalayamaz. Duyarlılık ve özgüllük ayrı hesaplanır.","Hatırlama ile duyarlılık aynı formüldür: TP / (TP + FN).","Dengesizlikte en çok aşırı ve az örnekleme kullanılır. Az örneklemede algoritmanın az veriyle çalışması gerekir.","Küme kavramı görecelidir: aynı veride 2, 4 veya 6 küme bulunabilir."],
+ ["Özgüllük = TN / N. Kesinlik = TP / (TP + FP).","F1, kesinlik ile hatırlamanın harmonik ortalamasıdır.","K-katlı çapraz doğrulama: her parça tam bir kez test olur.","Leave-one-out: K = N.","Metrik dışı ölçütler: hız, sağlamlık, ölçeklenebilirlik, yorumlanabilirlik."],
+ []],
+["Kümeleme ve K-ortalamalar","b50AszRnwFA",
+ ["Dendrogramda önemli olan nereden kesileceğidir.","K-ortalamaların dezavantajları: K'yı bilmek gerekir, başlangıç merkezleri rastgeledir, dairesel olmayan kümede ve gürültüde zorlanır, boş küme verebilir.","İşlem sayısı n·k·i (d ihmal edilir): 1000 × 10 × 100 = 1 milyon.","Boş küme çıkması K'nın yüksek verildiğini gösterir.","Ön işleme: normalizasyon ve gürültü temizleme."],
+ ["Küme içi mesafe en az, kümeler arası mesafe en çok olmalı.","Son işlem: küçük kümeyi ele, gevşek kümeyi böl, yakın kümeleri birleştir.","K bulma: dendrogram, dirsek yöntemi / boş küme kontrolü.","Az iterasyonda bitmesi sonucun iyi olduğunu göstermez.","Dört tür: bölümlemeli, hiyerarşik, yoğunluk tabanlı, ızgara tabanlı."],
+ []],
+["K-medoids ve hiyerarşik kümeleme","NaBO54_ZHJg",
+ ["Bu sayfada 'hiyerarşik kümeleme' aglomeratif (aşağıdan yukarıya) yaklaşımdır.","İki adı da bil: MIN = tek bağlantı, MAX = tam bağlantı. Diğerleri: grup ortalama, ağırlık merkezi, Ward (yalnızca adı).","Algoritmaların farklı olan adımı: yakınlık matrisini güncelleme.","K-medoids algoritmaları: PAM, CLARA, CLARANS.","K-medoids merkez olarak gerçek bir veriyi alır.","Hiyerarşik kümelemenin en büyük avantajı: küme sayısını baştan vermek gerekmez."],
+ ["MIN dairesel olmayan kümeleri bulur, gürültüye çok duyarlıdır.","MAX gürültüye daha dayanıklıdır, büyük kümeleri bölmeye meyillidir.","CLARA rastgele alt kümelerde PAM çalıştırır; örnekleme kritiktir.","Birleşen kümeler geri ayrılmaz, eniyilenen bir amaç fonksiyonu yoktur.","Alan O(n²), zaman O(n³)."],
+ ["Bölücü (divisive) hiyerarşik kümeleme","Küme kalite metriği formülleri","Ward yönteminin ayrıntısı"]],
+["DBSCAN, küme değerlendirme, berimsel öğrenme","kbGi8rSGUxQ",
+ ["DBSCAN'in en büyük avantajı: gürültüyü/anomaliyi bulur, düzensiz şekilli kümeleri yakalar.","DBSCAN'de sonuç ε ve MinPts değerine göre değişir.","Yoğunluklar farklıysa klasik DBSCAN çalışmaz, VDBSCAN kullanılır.","STING paralel çalışabilir; küme sınırları yatay veya dikeydir, çapraz olmaz.","Yapı içi metotların en ünlüsü silüet katsayısıdır.","Berimsel öğrenme algoritmalardan çok hipotez uzayına ve verinin sunulmasına odaklanır."],
+ ["Merkez: ε içinde en az MinPts nokta. Sınır: merkez değil ama komşusu merkez. Gürültü: ikisi de değil.","K-dist: K = MinPts alınır, plato kesiminden ε bulunur.","Küme sayısı: k ≈ √(n/2), dirsek yöntemi, çapraz doğrulama.","Yapı dışı ölçütler: homojenlik, bütünlük, yamalı çanta, küçük kümelerin korunması.","Gerçek hata: hedef kavram ile hipotezin örtüşmeyen bölgesi."],
+ []],
+["PAC, VC boyutu ve topluluk öğrenme","FV0djZlove0",
+ ["PAC: ε izin verilen hata, δ başarısız olma olasılığı.","Numune karmaşıklığı gereken eğitim verisidir; |H|, ε ve δ'ya bağlıdır.","VC boyutunu isim olarak bil: |H| yerine kullanılır.","Bagging'de kritik nokta rastgele örnekleme. En önemli örneği rastgele ormandır.","Bagging varyansı, boosting yanlılığı (verev, bias) azaltır.","Meta-modelde eğitim verisi değiştirilmez, algoritma ya da parametre değişir."],
+ ["Bagging: yerine koyarak T alt küme, T model, oylama veya ortalama.","Rastgele orman kayıtların yanında öznitelikleri de rastgele seçer.","Boosting: yanlış sınıflananı kopyalar ya da ağırlığını artırır. İlk ağırlık 1/d.","Hata sınırı modeli: hedefi öğrenene kadar kaç hata yapılır?","Aynı öznitelik değerlerine sahip farklı sınıflı örneklerin hatası çözülemez."],
+ ["PAC, numune karmaşıklığı ve VC boyutu formüllerinin türetilmesi"]]
+];
+// [hafta, soru, [doğru, yanlış×4], açıklama]. 4, 7 ve 11. haftaların ilk sorusu her denemede çıkar
+const Q=[
+[1,"Modern makine öğrenmesinin başlangıç noktası olarak hangisi kabul edilir?",["Turing testi","Bayes teoremi","Perceptron","ID3 algoritması","PAC modeli"],"Alan Turing, \"Makineler düşünebilir mi?\" sorusunu ortaya koydu."],
+[1,"Turing testinde makine hangi durumda testi geçmiş sayılır?",["Cevapların makineden geldiği ayırt edilemezse","Bütün soruları doğru cevaplarsa","İnsandan daha hızlı cevap verirse","Kendi kodunu değiştirebilirse","Satrançta insanı yenerse"],"Ölçüt, cevabın insandan mı makineden mi geldiğinin anlaşılamamasıdır."],
+[1,"Büyük veriyle eğitilmiş hazır bir modeli az sayıda kendi verinle uyarlamaya ne denir?",["Transfer öğrenme","Takviyeli öğrenme","Danışmansız öğrenme","Topluluk öğrenme","Kavram öğrenme"],"Benzetme: hazır fidanı kendi toprağına dikmek."],
+[1,"Bir öğrenme problemi hangi üç bileşenle tanımlanır?",["Görev, performans ölçütü, tecrübe","Girdi, ağırlık, çıktı","Model, veri tabanı, arayüz","Hipotez, entropi, kazanç","Ajan, ödül, ceza"],"T, P ve E: task, performance, experience."],
+[1,"\"Yüz tanımada %90 doğruluk\" hedefindeki \"%90 doğruluk\" hangi bileşendir?",["Performans ölçütü (P)","Görev (T)","Tecrübe (E)","Hipotez (h)","Hedef kavram (c)"],"Yüz tanıma görev, geçmiş kayıtlar tecrübedir."],
+[1,"Etiketli geçmiş veri olmadan, veriyi benzerliğine göre gruplayan öğrenme türü hangisidir?",["Danışmansız","Danışmanlı","Takviyeli","Transfer","Yarı danışmanlı"],"Kümeleme bunun temel örneğidir."],
+[1,"Küçük dil modellerinin (SLM) geliştirilme amacı nedir?",["Kısıtlı cihazlarda yerinde çalışabilmek","LLM'lerden daha çok parametre içermek","Veriyi mutlaka merkeze taşımak","Etiketli veri ihtiyacını artırmak","Yalnızca görüntü işlemek"],"Telefon ve sensör gibi uç cihazlarda akan veri yerinde işlenir."],
+[1,"Baraj yeri seçerken nüfus, bitki örtüsü, yağış ve yol ağı gibi çok farklı kaynakları birlikte işlemek hangi zorluğa örnektir?",["Heterojen veri","Aşırı öğrenme","Sınıf dengesizliği","Boş küme","Yerel minima"],"Farklı kaynak ve biçimlerden 20-30 katman veri birlikte işlenir."],
+
+[2,"Yarınki sıcaklığı \"yüksek\" ya da \"düşük\" diye tahmin etmek hangi problemdir?",["Sınıflandırma","Regresyon","Kümeleme","Boyut indirgeme","Birliktelik analizi"],"Çıktı kategoriktir. \"5 °C\" denseydi regresyon olurdu."],
+[2,"\"Ekmek alan süt alır\" türü birliktelik kuralları hangi öğrenme türüne girer?",["Danışmansız","Danışmanlı","Takviyeli","Transfer","Yarı danışmanlı"],"Etiketli geçmiş veri yoktur, yapı keşfedilir."],
+[2,"Takviyeli öğrenmede çevresiyle etkileşerek öğrenen nesneye ne denir?",["Ajan (etmen)","Medoid","Hipotez","Danışman","Destek vektörü"],"Doğru harekette ödül, yanlışta ceza alır."],
+[2,"Hipotez gösteriminde '?' sembolü ne anlama gelir?",["Her değer kabul edilir","Hiçbir değer kabul edilmez","Değer eksik ölçülmüştür","Öznitelik silinmiştir","Yalnızca sayısal değer kabul edilir"],"Hiçbir değeri kabul etmeyen sembol 0 (∅)'dır."],
+[2,"Bir hipotezin tek bir hanesinde '0' (∅) varsa sonuç ne olur?",["Her örneğe Hayır der","Her örneğe Evet der","O hane yok sayılır","Yalnızca o haneye bakılır","Yarı yarıya Evet der"],"O hane hiçbir değeri kabul etmez, bütün örnekler reddedilir."],
+[2,"Değer sayıları 3, 2, 2, 2, 2, 2 olan su sporu probleminde anlamsal olarak farklı kaç hipotez vardır?",["973","96","972","5120","1024"],"1 + 4·3⁵ = 973. 96 örneklem, 5120 sözdizimsel hipotez sayısıdır."],
+[2,"Altı öznitelikli bir problemde en genel hipotez hangisidir?",["<?, ?, ?, ?, ?, ?>","<0, 0, 0, 0, 0, 0>","<?, 0, ?, 0, ?, 0>","<1, 1, 1, 1, 1, 1>","<?, ?, ?, 0, 0, 0>"],"Hiç kısıt koymaz, her örneğe Evet der."],
+[2,"H1 = <Güneşli, ?, ?, Güçlü, ?, ?> ve H2 = <Güneşli, ?, ?, ?, ?, ?> için hangisi doğrudur?",["H2 daha geneldir","H1 daha geneldir","İkisi eşdeğerdir","Karşılaştırılamazlar","İkisi de en özel hipotezdir"],"H1'in Evet dediği her örneğe H2 de Evet der."],
+
+[3,"Find-S algoritması hangi hipotezle başlar?",["En özel hipotezle","En genel hipotezle","Rastgele bir hipotezle","Çoğunluk sınıfıyla","İlk negatif örnekle"],"<0, 0, …, 0> ile başlar ve pozitif örneklerle genelleşir."],
+[3,"Find-S negatif örneklere ne yapar?",["Yok sayar","Hipotezi özelleştirir","Hipotezi genelleştirir","G sınırını günceller","Hipotezi sıfırlar"],"Yalnızca pozitif örnekleri kullanır."],
+[3,"Versiyon uzayı nedir?",["Eğitim örnekleriyle uyumlu bütün hipotezler","Eğitim verisindeki bütün kayıtlar","Yalnızca en genel hipotezler","Reddedilen hipotezlerin kümesi","Test verisindeki doğru tahminler"],"Aday eleme bu kümeyi S ve G sınırlarıyla bulur."],
+[3,"Aday elemede negatif örnek geldiğinde ne yapılır?",["G özelleştirilir","S genelleştirilir","G genelleştirilir","S sıfırlanır","Örnek atlanır"],"Pozitif örnekte ise S genelleştirilir. Uyumsuz hipotezler elenir."],
+[3,"Aday elemede eğitim kayıtlarının sırası değişirse ne olur?",["Versiyon uzayı değişmez","Versiyon uzayı boşalır","S ile G yer değiştirir","Hipotez sayısı iki katına çıkar","Yalnızca negatifler kullanılır"],"Buna karşılık verinin hatasız olması beklenir."],
+[3,"\"Gökyüzü güneşli VEYA bulutlu\" koşulunu doğal olarak ifade edebilen yöntem hangisidir?",["Karar ağacı","Find-S","Aday eleme","En özel hipotez","En genel hipotez"],"Kavram öğrenmenin gösterimi yalnızca VE kurar."],
+[3,"Bir algoritmanın belirli bir hipotez türüne meyilli olmasına ne denir?",["Yanlılık (bias)","Varyans","Entropi","Gürbüzlük","Yakınsama"],"Her algoritmanın bir yanlılığı vardır."],
+[3,"Find-S ile aday eleme arasındaki fark hangisidir?",["Find-S tek hipotez, aday eleme hepsini verir","Find-S negatifleri, aday eleme pozitifleri kullanır","Find-S VEYA kurar, aday eleme kuramaz","Find-S genelden özele doğru ilerler","İkisi de yalnızca negatifleri kullanır"],"Aday eleme hem pozitif hem negatif örnekleri kullanır."],
+
+[4,"Aşağıdakilerden hangisi karar ağacı algoritmasıdır?",["ID3","Find-S","DBSCAN","PAM","Naive Bayes"],"Find-S kavram öğrenme, DBSCAN ve PAM kümeleme, Naive Bayes ise olasılıksal sınıflandırma algoritmasıdır."],
+[4,"İki sınıflı bir kümede entropinin 0 olması ne demektir?",["Bütün kayıtlar tek sınıftadır","Kayıtlar yarı yarıya dağılmıştır","Kümede hiç kayıt yoktur","Bilgi kazancı 0'dır","Sınıflar ayrılamaz"],"En saf durumdur, dal yaprak olur."],
+[4,"İki sınıflı bir kümede entropi hangi durumda 1 olur?",["7 pozitif, 7 negatif","14 pozitif, 0 negatif","0 pozitif, 14 negatif","9 pozitif, 5 negatif","13 pozitif, 1 negatif"],"Yarı yarıya dağılım en karışık durumdur. 9'a 5'te 0,940'tır."],
+[4,"ID3 düğüme hangi özniteliği yerleştirir?",["Bilgi kazancı en yüksek olanı","Entropisi en yüksek olanı","Değer sayısı en çok olanı","Tabloda ilk sırada olanı","Rastgele seçileni"],"Bölünmeden sonraki ağırlıklı entropisi en düşük olan da aynı özniteliktir."],
+[4,"Karar ağacında yapraklar neyi gösterir?",["Sınıf etiketini","Test edilen özniteliği","Öznitelik değerini","Bilgi kazancını","Kayıt sayısını"],"İç düğüm öznitelik, dal öznitelik değeridir."],
+[4,"Kök \"Gökyüzü\" seçildikten sonra \"Güneşli\" dalının altındaki düğüm için hangi kayıtlar kullanılır?",["Yalnızca güneşli kayıtlar","Tüm 14 kayıt","Yalnızca pozitif kayıtlar","Güneşli olmayan kayıtlar","Yalnızca test kayıtları"],"Alt küme yeni bir veri tabanı gibi ele alınır."],
+[4,"Tenis örneğinde \"Bulutlu\" dalı neden hemen biter?",["Bütün kayıtları Evet olduğu için","En az kayıt onda olduğu için","Entropisi 1 olduğu için","Son sırada olduğu için","Değeri eksik olduğu için"],"4 Evet, 0 Hayır: entropi 0."],
+[4,"ID3'ün açgözlü (greedy) olması ne demektir?",["O anki en iyi özniteliği seçip ilerler","Bütün olası ağaçları dener","Her özniteliği mutlaka kullanır","Önce yaprakları, sonra kökü kurar","Hatalı kayıtları siler"],"Geri dönmediği için en iyi ağacı garanti etmez."],
+
+[5,"Eğitilmiş bir karar ağacında yeni kaydın sınıfını bulma süresi neye bağlıdır?",["Ağacın yüksekliğine","Eğitim kayıtlarının sayısına","Sınıf etiketinin adına","Doğrulama kümesinin boyuna","Yaprakların toplam sayısına"],"14 kayıt da 1 milyon kayıt da olsa fark etmez."],
+[5,"Karar ağacının yüksekliği en fazla ne kadar olabilir? (kategorik öznitelikler)",["Öznitelik sayısı kadar","Kayıt sayısı kadar","Sınıf sayısı kadar","Dal sayısı kadar","Kayıt sayısının karekökü kadar"],"Bir yolda her öznitelik en çok bir kez sınanır."],
+[5,"Ockham'ın usturası karar ağaçlarında neyi savunur?",["Kısa ağacı tercih etmeyi","Uzun ağacı tercih etmeyi","Bütün öznitelikleri kullanmayı","Eğitim hatasını sıfırlamayı","Kökü rastgele seçmeyi"],"\"En basit açıklama genellikle en iyisidir.\""],
+[5,"Aşırı öğrenmenin başladığı grafikte nasıl anlaşılır?",["Eğitim doğruluğu artarken test doğruluğu düşer","İkisi birlikte artar","İkisi birlikte düşer","Test doğruluğu artarken eğitim doğruluğu düşer","İkisi de sabit kalır"],"Asıl önemli olan test doğruluğudur."],
+[5,"C4.5 algoritması Weka yazılımında hangi adla geçer?",["J48","ID3","PAM","CART","K2"],"Sürekli değer, eksik değer ve budama sorunlarını ele alır."],
+[5,"Ağaç tam büyütüldükten sonra dallarının kesilmesine ne denir?",["Sonradan budama","Ön budama","Erken durdurma","Ayrıklaştırma","Normalizasyon"],"Meyve ağacı benzetmesi. Bonsai ise ön budamadır."],
+[5,"Bir düğümü budama kararı hangi kümeye bakılarak verilir?",["Doğrulama kümesi","Eğitim kümesi","Yalnızca pozitif örnekler","Eksik değerli kayıtlar","Versiyon uzayı"],"Doğrulama başarısı artıyorsa düğüm silinir."],
+[5,"Bilgi kazancının yanlılığına karşı kullanılabilecek ölçüt hangisidir?",["Kazanç oranı","Öklid mesafesi","Silüet katsayısı","Hatırlama","Öğrenme katsayısı"],"Bilgi kazancı çok değerli öznitelikleri kayırır."],
+
+[6,"θ'yı bir kez güncellemek için bütün kayıtların hatasını toplayan yöntem hangisidir?",["Yığın bayır inişi","Stokastik bayır inişi","Geri yayılım","Erken durdurma","Yerel ağırlıklandırma"],"Büyük veride yavaştır; stokastik her kayıtta günceller."],
+[6,"Çok büyük eğitim verisinde neden stokastik bayır inişi tercih edilir?",["Her kayıttan sonra güncellediği için","Bütün hataları topladığı için","Öğrenme katsayısı kullanmadığı için","Hatayı her zaman sıfırladığı için","Türev gerektirmediği için"],"Güncellemede toplam sembolü yoktur."],
+[6,"LMS kuralında gerçek değer tahminden büyükse θ ne yapılır? (x pozitif)",["Artırılır","Azaltılır","Değiştirilmez","Sıfırlanır","İşareti çevrilir"],"Hata pozitiftir, tahmin düşük kalmıştır."],
+[6,"Eğitimde %100, testte %60 doğruluk veren model için ne söylenir?",["Aşırı öğrenmiştir","Az öğrenmiştir","İdeal uyum sağlamıştır","Dengesiz sınıf içermez","Parametrik değildir"],"Eğitim verisini ezberlemiştir. Erken durdurma yardımcı olur."],
+[6,"Yerel ağırlıklı regresyon neden parametrik değildir?",["Tahmin için eğitim verisini sakladığı için","Hiç katsayı kullanmadığı için","Çıktısı kategorik olduğu için","Yalnızca iki sınıfla çalıştığı için","Hata hesaplamadığı için"],"Ağırlıklar her sorguda yeniden hesaplanır."],
+[6,"Sayısal girdiden Al/Sat gibi ikili kategorik çıktı üreten model hangisidir?",["Lojistik regresyon","Doğrusal regresyon","Yerel ağırlıklı doğrusal regresyon","K-ortalamalar","Find-S"],"Sigmoid çıktısı 0,5 eşiğiyle sınıfa çevrilir."],
+[6,"Sigmoid fonksiyonu z = 0 için hangi değeri verir?",["0,5","0","1","−1","2"],"1 / (1 + e⁰) = 1/2."],
+[6,"Eğrisel bir veriye düz doğru uydurmak genellikle neye yol açar?",["Az öğrenmeye","Aşırı öğrenmeye","Ezberlemeye","Boş kümeye","Sınıf dengesizliğine"],"Model veriyi temsil edemeyecek kadar basittir."],
+
+[7,"Destek vektör makinesi doğrusal olmayan sınıflandırmada nasıl kullanılır?",["Çekirdek fonksiyonuyla veri üst uzaya taşınır","Doğrusal olmayan kayıtlar silinir","Karar ağacına dönüştürülür","Hiperdüzlem rastgele seçilir","Çıktı 0-1 arasına sıkıştırılır"],"Üst uzayda veri bir hiperdüzlemle ayrılabilir hâle gelir."],
+[7,"Hiperdüzlemin dayandığı sınır örneklerine ne denir?",["Destek vektörleri","Medoidler","Merkez noktalar","Dendritler","Aykırı değerler"],"Hiperdüzlemin yerini bunlar belirler."],
+[7,"DVM iki sınıf arasına nasıl bir hiperdüzlem koyar?",["Aralığı en geniş olanı","Aralığı en dar olanı","Orijinden geçeni","Çoğunluk sınıfına en yakın olanı","Rastgele seçileni"],"Maksimum aralık (margin) tek ve sabit bir çözüm verir."],
+[7,"DVM ile lojistik regresyonun çıktıları nasıl ayrılır?",["DVM +1/−1, lojistik 0-1 arası","DVM 0-1 arası, lojistik +1/−1","İkisi de sürekli sayı","İkisi de küme numarası","DVM olasılık, lojistik mesafe"],"Lojistik regresyon sigmoid kullanır."],
+[7,"Üç sınıfta (A, B, C) \"1'e karşı hepsi\" yaklaşımının modelleri hangileridir?",["A-BC, B-AC, C-AB","A-B, B-C, A-C","AB-C, BC-A","A-B-C","A-A, B-B, C-C"],"A-B, B-C, A-C ise 1'e karşı 1 yaklaşımıdır."],
+[7,"Yapay sinir ağlarına neden kara kutu denir?",["Kararın nasıl verildiği izlenemediği için","Girdileri gizli tutulduğu için","Yalnızca görüntü işlediği için","Eğitim verisi kullanmadığı için","Tek katmanlı olduğu için"],"Karar ağacında ise yol açıkça görünür."],
+[7,"Çok katmanlı ileri beslemeli ağ için hangisi doğrudur?",["Geri besleme bağlantısı yoktur","Çıktısı yeniden girdi olur","Gizli katmanı olamaz","Ağırlık kullanmaz","Yalnızca zaman serisi işler"],"Geri beslemeli yapı RNN'dir. Geri yayılım ise bir öğrenme algoritmasıdır, bağlantı değildir."],
+[7,"Çıkıştaki hatayı geriye yayarak ağırlıkları güncelleyen algoritma hangisidir?",["Geri yayılım","Çapraz doğrulama","Tek bağlantı","Aday eleme","Boosting"],"Backpropagation."],
+
+[8,"Bayes teoreminde P(h|D) neyi gösterir?",["Sonsal olasılığı","Önsel olasılığı","Olabilirliği","Verinin önsel olasılığını","Hata oranını"],"Veri görüldükten sonra hipotezin doğru olma olasılığıdır."],
+[8,"Eğitim verisinden bağımsız, önceden bilinen hipotez olasılığı hangisidir?",["P(h)","P(D)","P(D|h)","P(h|D)","P(D,h|D)"],"Önsel (prior) olasılıktır."],
+[8,"MAP hipotezi aranırken P(D) neden atılır?",["Bütün hipotezlerde aynı olduğu için","Değeri her zaman 0 olduğu için","Hesaplanması yasak olduğu için","P(h) ile aynı olduğu için","Yalnızca testte kullanıldığı için"],"Sabit bölen en büyük olanı değiştirmez."],
+[8,"Bütün hipotezlerin önsel olasılığı eşitse MAP neye indirgenir?",["En çok olabilirlik (ML)","En küçük kareler","Çoğunluk oyu","Bilgi kazancı","Versiyon uzayı"],"Yalnızca P(D|h) en büyüklenir."],
+[8,"Naive Bayes'in \"saf\" varsayımı nedir?",["Öznitelikler sınıf verildiğinde bağımsızdır","Bütün sınıflar eşit olasılıklıdır","Veride hiç gürültü yoktur","Öznitelikler sayısaldır","Yalnızca iki sınıf vardır"],"Yaş ile kolesterol gibi ilişkili öznitelikler bile bağımsız sayılır."],
+[8,"Naive Bayes'te bir koşullu olasılık 0 çıkarsa ne olur?",["Çarpımın tamamı 0 olur","O öznitelik atlanır","Sonuç 1 olur","Önsel olasılık değişir","Diğer olasılıklar artar"],"Çözüm: (n_c + m·p) / (n + m)."],
+[8,"Kanser testi örneğinde test pozitif çıktığı hâlde kararın \"kanser değil\" olmasının nedeni nedir?",["Hastalığın toplumda çok nadir olması","Testin hiç hata yapmaması","P(D)'nin sıfır olması","Hastanın yaşının bilinmemesi","Bağımsızlık varsayımı"],"0,98 × 0,008 = 0,0078; 0,03 × 0,992 = 0,0298."],
+[8,"Olaylar arasındaki koşullu bağımlılıkları yönlü ağla gösteren yapı hangisidir?",["Bayes inanç ağı","Naive Bayes","Dendrogram","Karar ağacı","Çok katmanlı algılayıcı"],"Fırtına, kamp ateşi, orman yangını örneği."],
+
+[9,"Mükemmel bir sınıflandırıcının karışıklık matrisinde hangisi görülür?",["FP = 0 ve FN = 0","TP = 0 ve TN = 0","TP = FP","TN = FN","TP = 0 ve FN = 0"],"Bütün kayıtlar TP ve TN hücrelerindedir."],
+[9,"97'ye 3 dağılan veride tek başına yanıltıcı olan metrik hangisidir?",["Doğruluk","Duyarlılık","Özgüllük","Sınıf başına başarı","Karışıklık matrisi"],"%94 doğruluk, küçük sınıfın hiç bulunamadığını gizleyebilir."],
+[9,"Hatırlama (recall) hangi metrikle aynı formüle sahiptir?",["Duyarlılık","Özgüllük","Kesinlik","Doğruluk","Hata oranı"],"İkisi de TP / (TP + FN)."],
+[9,"\"Pozitif dediklerimin kaçı gerçekten pozitif?\" sorusunu hangi metrik cevaplar?",["Kesinlik","Hatırlama","Özgüllük","Duyarlılık","Hata oranı"],"TP / (TP + FP)."],
+[9,"Çoğunluk sınıfından kayıt eksiltmeye ne denir?",["Az örnekleme","Aşırı örnekleme","Eşik değeri taşıma","Topluluk öğrenme","Çapraz doğrulama"],"Toplam veri küçülür; algoritmanın az veriyle çalışabilmesi gerekir."],
+[9,"Veriyi K eşit parçaya bölüp her parçayı tam bir kez test yapan yöntem hangisidir?",["K-katlı çapraz doğrulama","Tutma (holdout)","Rastgele alt örnekleme","K-ortalamalar","Az örnekleme"],"K = N olursa birini dışarıda bırakma (leave-one-out) olur."],
+[9,"Veri büyüdükçe çalışma süresinin öngörülebilir biçimde artması hangi özelliktir?",["Ölçeklenebilirlik","Yorumlanabilirlik","Sağlamlık","Kesinlik","Özgüllük"],"Sağlamlık gürültülü ve eksik veriye dirençtir."],
+[9,"Kümeleme sınıflandırmadan hangi yönüyle ayrılır?",["Gruplar önceden belli değildir","Etiketli eğitim verisi ister","Yalnızca iki grup üretir","Benzerlik ölçütü kullanmaz","Her zaman tek doğru sonucu vardır"],"Aynı veride seçilen ölçüte göre 2, 4 veya 6 küme bulunabilir."],
+
+[10,"İyi bir kümelemede mesafeler nasıl olmalıdır?",["Küme içi en az, kümeler arası en çok","Küme içi en çok, kümeler arası en az","İkisi de en az","İkisi de en çok","İkisi birbirine eşit"],"Benzerler bir arada, farklılar uzakta olmalıdır."],
+[10,"Aşağıdakilerden hangisi K-ortalamaların dezavantajı DEĞİLDİR?",["Ağır türev ve integral hesabı istemesi","Küme sayısının önceden verilmesi","Başlangıç merkezlerinin rastgele olması","Gürültüden etkilenmesi","Boş küme üretebilmesi"],"Basit olması yaygın kullanılmasının nedenidir."],
+[10,"K-ortalamalarda boş küme çıkması neyi düşündürür?",["K değeri yüksek verilmiştir","K değeri düşük verilmiştir","Veri etiketlidir","Algoritma en iyi sonucu bulmuştur","Normalizasyon gereksizdir"],"Bir merkeze en yakın hiç veri kalmamıştır."],
+[10,"K-ortalamalardan önce normalizasyon neden yapılır?",["Büyük ölçekli öznitelik mesafeyi baskılamasın diye","Küme sayısı kendiliğinden bulunsun diye","Etiketler gizlensin diye","İterasyon tek adımda bitsin diye","Kayıt sayısı azalsın diye"],"Her öznitelik mesafe hesabında eşit hak alır."],
+[10,"K-ortalamalar algoritması ne zaman durur?",["Merkezler artık değişmeyince","Her kümede tek veri kalınca","K tane iterasyon bitince","Bütün veriler tek kümede toplanınca","İlk boş küme oluşunca"],"Buna yakınsama ya da doygunluk denir."],
+[10,"Dendrogramdan küme sayısı nasıl bulunur?",["Kesim çizgisinin kestiği dallar sayılarak","Yapraklar sayılarak","En alttaki birleşmeye bakılarak","Kayıt sayısı ikiye bölünerek","Rastgele merkez atanarak"],"Önemli olan ağacın nereden kesileceğidir."],
+[10,"İçinde büyük boşluk bulunan gevşek kümeye son işlemde ne yapılır?",["Bölünür","Birleştirilir","Olduğu gibi bırakılır","Normalize edilir","Etiketlenir"],"Aralarında mesafe olmayan yakın kümeler ise birleştirilir."],
+[10,"K-ortalamaların daha az iterasyonda bitmesi neyi gösterir?",["Sonucun iyi olduğunu göstermez","Küresel en iyinin bulunduğunu","K'nın doğru seçildiğini","Verinin gürültüsüz olduğunu","Kümelerin dairesel olduğunu"],"Kötü başlangıç merkezleriyle erken ama hatalı durabilir."],
+
+[11,"Hiyerarşik kümelemede aglomeratif yaklaşım nasıl çalışır?",["Her veri bir kümedir, en yakınlar birleştirilir","Tüm veri tek kümedir, adım adım bölünür","Rastgele K merkez atanır","Uzay ızgaralara ayrılır","Yoğun bölgeler küme sayılır"],"Aşağıdan yukarıya (bottom-up) çalışır, dendrogram üretir."],
+[11,"MIN algoritmasının diğer adı nedir?",["Tek bağlantı","Tam bağlantı","Grup ortalama","Ward yöntemi","Ağırlık merkezi"],"MAX ise tam bağlantıdır."],
+[11,"Hiyerarşik kümeleme algoritmalarını birbirinden ayıran adım hangisidir?",["Yakınlık matrisini güncelleme","Her veriyi küme sayma","En yakın iki kümeyi birleştirme","İlk uzaklıkları hesaplama","Tek küme kalınca durma"],"Diğer adımlar ortaktır."],
+[11,"Aşağıdakilerden hangisi K-medoids algoritmasıdır?",["CLARA","STING","DBSCAN","CLIQUE","Ward"],"PAM, CLARA ve CLARANS bu ailedendir."],
+[11,"K-medoids'i K-ortalamalardan ayıran en büyük fark nedir?",["Merkez olarak gerçek bir veriyi alması","Küme sayısını istememesi","Etiketli veriyle çalışması","Dendrogram üretmesi","Mesafe hesaplamaması"],"Bu yüzden uç değerlere daha dayanıklıdır."],
+[11,"Hiyerarşik kümelemenin bölümlemeli yöntemlere göre en büyük avantajı nedir?",["Küme sayısını baştan istememesi","Çok büyük veride daha hızlı olması","Birleşen kümeleri geri ayırabilmesi","Bir maliyet fonksiyonunu en aza indirmesi","Hiç mesafe hesaplamaması"],"Ağaç sonradan uygun yerden kesilir."],
+[11,"MIN (tek bağlantı) algoritması için hangisi doğrudur?",["Dairesel olmayan kümeleri bulur, gürültüye duyarlıdır","Yalnızca dairesel küme bulur, gürültüye dayanıklıdır","En uzak nokta çiftini kullanır","Bütün çiftlerin ortalamasını alır","Büyük kümeleri bölmeye meyillidir"],"Büyük kümeleri bölme eğilimi MAX'ındır."],
+[11,"CLARA'nın başarısı en çok neye bağlıdır?",["Rastgele örneklemenin veriyi temsil etmesine","Dendrogramın kesim yerine","Çekirdek fonksiyonunun türüne","ε ile MinPts değerlerine","Sınıf etiketlerinin doğruluğuna"],"Alt küme verinin tek bölgesinden gelirse sonuç kötüleşir."],
+
+[12,"Aşağıdakilerden hangisi DBSCAN'in avantajıdır?",["Gürültüyü ve anomaliyi bulabilmesi","Hiç parametre istememesi","Küme sayısını girdi olarak alması","Yalnızca dairesel küme bulması","Her kümede tek merkez bulunması"],"Ayrıca iç içe geçmiş, düzensiz şekilli kümeleri de yakalar."],
+[12,"DBSCAN kullanıcıdan hangi iki girdiyi alır?",["ε ve MinPts","K ve iterasyon sayısı","ε ve δ","C ve λ","K ve medoid"],"Yarıçap ve en az nokta sayısı."],
+[12,"ε komşuluğunda MinPts kadar nokta yok ama komşularından biri merkez nokta. Bu nokta nedir?",["Sınır noktası","Merkez noktası","Gürültü noktası","Medoid","Destek vektörü"],"Merkez komşusu da olmasaydı gürültü olurdu."],
+[12,"Yoğunlukları farklı kümelerde klasik DBSCAN yerine ne kullanılır?",["VDBSCAN","PAM","CLIQUE","CLARANS","Find-S"],"Birden çok ε değeri kullanır."],
+[12,"STING algoritmasında küme sınırları nasıldır?",["Yalnızca yatay veya dikey","Yalnızca çapraz","Her zaman dairesel","Medoid çevresinde eğrisel","Sınır oluşmaz"],"Izgara yapısı paralel işlemeye uygundur."],
+[12,"Yapı içi (internal) küme değerlendirme yöntemlerinin en ünlüsü hangisidir?",["Silüet katsayısı","Küme homojenliği","Küme bütünlüğü","Yamalı çanta","Küçük kümelerin korunması"],"Diğer dördü yapı dışı ölçütlerdir."],
+[12,"DBSCAN'de ε gereğinden büyük seçilirse ne olur?",["Ayrı kümeler birleşebilir","Bütün noktalar gürültü olur","Küme sayısı mutlaka artar","MinPts kendiliğinden küçülür","Sonuç değişmez"],"Küçük seçilirse seyrek kümeler gürültü sayılır."],
+[12,"Hedef kavram C ile hipotez H'nin örtüşmeyen bölgesine ne denir?",["Gerçek hata","Eğitim hatası","Test hatası","Entropi","Aralık (margin)"],"Mükemmel dünyada C ile H çakışır, gerçek hata 0 olur."],
+
+[13,"PAC modelinde ε neyi gösterir?",["İzin verilen hata sınırını","Başarısız olma olasılığını","Hipotez sayısını","Eğitim kaydı sayısını","Komşuluk yarıçapını"],"δ başarısız olma olasılığıdır. Yarıçap, DBSCAN'deki ε'dur."],
+[13,"Numune karmaşıklığı neyi ifade eder?",["Gereken eğitim verisi büyüklüğünü","Algoritmanın kod uzunluğunu","Test kümesindeki hata sayısını","Kullanılan öznitelik türünü","Topluluktaki model sayısını"],"|H|, ε ve δ'ya bağlıdır."],
+[13,"Hipotez sayısı |H| yerine kullanılan ölçüt hangisidir?",["VC boyutu","Silüet katsayısı","Gini indeksi","F1 ölçütü","MinPts"],"|H| çok büyük ya da sonsuz olduğunda kullanılır."],
+[13,"Rastgele orman standart bagging'e ne ekler?",["Özniteliklerin de rastgele seçilmesini","Yanlış kayıtların kopyalanmasını","Verinin hiç değişmemesini","Tek ağaç kullanılmasını","Çekirdek fonksiyonunu"],"Temel sınıflandırıcı olarak karar ağacı kullanır."],
+[13,"Bagging ile boosting'in etkisi nasıl ayrılır?",["Bagging varyansı, boosting yanlılığı azaltır","Bagging yanlılığı, boosting varyansı azaltır","İkisi de yalnızca yanlılığı azaltır","İkisi de varyansı artırır","İkisinin de etkisi yoktur"],"Yanlılığa verev (bias) de denir."],
+[13,"Yanlış sınıflandırılan kayıtların ağırlığını artırarak ilerleyen yöntem hangisidir?",["Boosting","Bagging","Rastgele orman","Meta-model","Holdout"],"Diğer yolu bu kayıtların kopyasını veriye eklemektir."],
+[13,"Meta-model yaklaşımının ayırt edici özelliği nedir?",["Eğitim verisinin değiştirilmemesi","Verinin rastgele alt kümelere bölünmesi","Azınlık sınıfının kopyalanması","Yalnızca karar ağacı kullanılması","Kayıtların ağırlıklandırılması"],"Farklı algoritmalar ya da farklı parametreler aynı veride çalışır."],
+[13,"Hangi yanlış sınıflandırma nedeninin çözümü yoktur?",["Farklı sınıfların aynı öznitelik değerlerini alması","Modelin ifade gücünün yetersiz olması","Varyansın yüksek olması","Çekirdek fonksiyonunun yanlış seçilmesi","Doğrusal model seçilmesi"],"Ayırt edici öznitelik olmadığı için hata kaçınılmazdır."]
+];
+const F=[
+["Bagging","T alt küme → T model → oylama (sınıf) veya ortalama (sayı)","13"],["Boosting ilk ağırlık","1 / d   (d: kayıt sayısı)","13"],["Numune karmaşıklığı","m, şunlara bağlı: |H|, ε, δ   (|H| yerine VC boyutu)","13"],
+["DBSCAN","merkez: ε içinde ≥ MinPts nokta; sınır: komşusu merkez; gürültü: diğerleri","12"],["Küme sayısı, basit kural","k ≈ √(n / 2)","12"],["Gerçek hata","C ile H'nin örtüşmeyen bölgesi","12"],
+["MIN / MAX","iki küme arasındaki en yakın / en uzak nokta çifti","11"],["Grup ortalama","tüm çiftlerin toplamı / (|Ci| × |Cj|)","11"],["Yakınlık matrisi","başta n × n; i. birleştirmeden sonra (n−i) × (n−i)","11"],["Hiyerarşik maliyet","alan O(n²), zaman O(n³)","11"],
+["K-ortalamalar işlem sayısı","n × k × i   (× d)","10"],["Yeni merkez","kümedeki koordinatların ortalaması","10"],["Öklid mesafesi","√Σ(p − q)²","10"],["[0, 1] normalizasyonu","(x − min) / (maks − min)","10"],
+["Doğruluk","(TP + TN) / toplam","9"],["Hata oranı","(FP + FN) / toplam = 1 − doğruluk","9"],["Duyarlılık = hatırlama","TP / (TP + FN)","9"],["Özgüllük","TN / (TN + FP)","9"],["Kesinlik","TP / (TP + FP)","9"],["F1","2 × kesinlik × hatırlama / (kesinlik + hatırlama)","9"],["Fβ","(1 + β²) × kes. × hat. / (β² × kes. + hat.); β > 1 hatırlamaya ağırlık verir","9"],
+["Bayes teoremi","P(h|D) = P(D|h) × P(h) / P(D)","8"],["MAP / ML","en büyük P(D|h) × P(h)  /  en büyük P(D|h)","8"],["Naive Bayes","en büyük P(sınıf) × Π P(öznitelik | sınıf)","8"],["m-tahmini","(n_c + m × p) / (n + m)","8"],
+["Yapay nöron","f(Σ w × x + b)","7"],["Çok sınıflı DVM, K sınıf","1'e karşı hepsi: K model; 1'e karşı 1: K(K − 1) / 2 model","7"],["DVM kararı","wᵀx + b > 0 ise +1, < 0 ise −1","7"],
+["Doğrusal regresyon","h(x) = θ₀ + θ₁x₁ + … + θₙxₙ   (x₀ = 1)","6"],["Maliyet","J(θ) = ½ Σ (h(x) − y)²","6"],["LMS","θ yeni = θ + α × (y − h(x)) × x","6"],["Sigmoid","1 / (1 + e^(−z)); ≥ 0,5 ise 1, değilse 0","6"],
+["Ağaçta karar hızı","ağaç yüksekliği h; en fazla öznitelik sayısı","5"],["Entropi (iki sınıf)","−p₊ log₂p₊ − p₋ log₂p₋; saf: 0, yarı yarıya: 1","4"],["Bilgi kazancı","Entropi(S) − Σ (|Sv| / |S|) × Entropi(Sv)","4"],
+["Örneklem sayısı","değer sayılarının çarpımı; 3·2⁵ = 96","2"],["Sözdizimsel hipotez","(değer + 2) çarpımı; 5·4⁵ = 5120","2"],["Anlamsal hipotez","1 + (değer + 1) çarpımı; 1 + 4·3⁵ = 973","2"]
+];
+/* ---------- İŞLEM SORUSU ÜRETİCİLERİ ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[ri(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const nf=(x,d=2)=>{const s=(Math.round((x+Number.EPSILON)*10**d)/10**d).toString().replace("-","−").replace(".",",");return s==="−0"?"0":s};
+function num(w,q,ans,wrong,steps,o={}){
+  const d=o.d??2,u=o.u||"",step=o.step||1,min=o.min??-Infinity,max=o.max??Infinity,set=[nf(ans,d)+u];
+  for(const x of shuf(wrong)){const s=nf(x,d)+u;if(Number.isFinite(x)&&x>=min&&x<=max&&!set.includes(s)&&set.length<5)set.push(s)}
+  for(let k=1;set.length<5&&k<60;k++)for(const x of [ans+k*step,ans-k*step]){const s=nf(x,d)+u;if(x>=min&&x<=max&&!set.includes(s)&&set.length<5)set.push(s)}
+  return [w,q,set,steps];
+}
+// metin şıklar: doğru + adaylar, eksikse üreteç
+const txt=(w,q,ans,cand,steps,gen)=>{const set=[ans];for(const c of shuf(cand))if(!set.includes(c)&&set.length<5)set.push(c);for(let i=0;set.length<5&&i<500;i++){const c=gen(i);if(!set.includes(c))set.push(c)}return [w,q,set,steps]};
+const sum=a=>a.reduce((x,y)=>x+y,0), prod=a=>a.reduce((x,y)=>x*y,1), tr=n=>n.toLocaleString("tr-TR"), sg=x=>x<0?"− "+nf(-x):"+ "+nf(x);
+const AT=[["Güneşli","Bulutlu","Yağmurlu"],["Sıcak","Ilık","Soğuk"],["Normal","Yüksek"],["Zayıf","Güçlü"]], rec=()=>AT.map(pick), hp=h=>`<${h.join(", ")}>`, fits=(h,r)=>h.every((x,i)=>x==="?"||x===r[i]);
+const ent=(a,b)=>a&&b?-(a/(a+b))*Math.log2(a/(a+b))-(b/(a+b))*Math.log2(b/(a+b)):0;
+const G={
+"Hipotez ve örneklem sayısı"(){const d=Array.from({length:ri(3,5)},()=>ri(2,4)),t=ri(0,2),v=[prod(d),prod(d.map(x=>x+2)),1+prod(d.map(x=>x+1))],n=["kaç farklı örneklem","'?' ve '0' eklenince sözdizimsel olarak kaç farklı hipotez","anlamsal olarak kaç farklı hipotez"][t];
+ return num(2,`Özniteliklerin değer sayıları ${d.join(", ")} ise ${n} vardır?`,v[t],[...v,v[2]-1,sum(d),prod(d.map(x=>x+1))+2],[`${d.join(" × ")} = ${v[0]}`,`Her değere 2 ekle: ${d.map(x=>x+2).join(" × ")} = ${v[1]}`,`1 + ${d.map(x=>x+1).join(" × ")} = ${v[2]}\n'0' içeren bütün hipotezler tek hipotez sayılır.`][t],{d:0,min:1,step:7})},
+"Hipotez hangi kaydı kabul eder"(){const r=rec(),k=shuf([0,1,2,3]).slice(0,ri(2,3)),h=r.map((x,i)=>k.includes(i)?x:"?"),s=r=>r.join(", ");return txt(2,`H = ${hp(h)} hipotezi hangi kayda Evet der?\n(Sıra: gökyüzü, sıcaklık, nem, rüzgar)`,s(r),[],`Kriterler: ${k.sort().map(i=>h[i]).join(" ve ")}. '?' her değeri kabul eder.\nYalnızca ${s(r)} bütün kriterleri sağlar.`,()=>{let q;do q=rec();while(fits(h,q));return s(q)})},
+"Find-S"(){let R,P,h;do{const n=ri(2,3);P=Array.from({length:n},rec);h=P[0].map((x,i)=>P.every(p=>p[i]===x)?x:"?");R=[...P.map(p=>[p,1]),[rec(),0]]}while(fits(h,R[R.length-1][0])||h.every(x=>x==="?")||!h.includes("?"));R=[R[0],...shuf(R.slice(1))];
+ const all=R[0][0].map((x,i)=>R.every(r=>r[0][i]===x)?x:"?");return txt(3,`Find-S sırayla şu kayıtları işliyor. Son hipotez nedir?\n${R.map(r=>r[0].join(", ")+" → "+(r[1]?"Evet":"Hayır")).join("\n")}`,hp(h),[hp(all),hp(R[0][0]),hp(["?","?","?","?"]),hp(P[P.length-1])],`Hayır kaydı atlanır.\nEvet kayıtlarında değişmeyen değer kalır, değişen '?' olur.\nSonuç: ${hp(h)}`,()=>hp(rec().map(x=>Math.random()<.5?"?":x)))},
+"Ağırlıklı oylama"(){let c,p,n;do{c=[ri(0,1),ri(0,3),ri(0,2)];p=c[0]*.5+c[1]*.3+c[2]*.2;n=1.8-p}while(Math.abs(p-n)<.05||sum(c)===0||sum(c)===6);const o=(a,b)=>`pozitif ${nf(a,1)}, negatif ${nf(b,1)}: karar ${a>b?"pozitif":"negatif"}`,q=sum(c);return txt(3,`Versiyon uzayında 3 kriterli 1, 2 kriterli 3, 1 kriterli 2 hipotez var. Ağırlıkları sırasıyla 0,5; 0,3; 0,2.\nYeni kayda 3 kriterlilerden ${c[0]}, 2 kriterlilerden ${c[1]}, 1 kriterlilerden ${c[2]} hipotez pozitif, kalanlar negatif diyor. Ağırlıklı oylama sonucu nedir?`,o(p,n),[o(n,p),o(q,6-q),o(6-q,q)].filter((x,i)=>i===0||q!==3),`Pozitif: ${c[0]}×0,5 + ${c[1]}×0,3 + ${c[2]}×0,2 = ${nf(p,1)}\nNegatif: ${1-c[0]}×0,5 + ${3-c[1]}×0,3 + ${2-c[2]}×0,2 = ${nf(n,1)}`,i=>{const a=(i%17+1)/10;return Math.abs(a-.9)<.01?o(.4,1.4):o(a,1.8-a)})},
+"Entropi yorumu"(){const n=pick([10,12,14,16]),lo=pick([true,false]),m=shuf(Array.from({length:n/2+1},(_,i)=>i)).slice(0,5).sort((a,b)=>lo?a-b:b-a),f=k=>pick([true,false])?`${k} pozitif, ${n-k} negatif`:`${n-k} pozitif, ${k} negatif`,o=m.map(f);return [4,`${n} kayıtlık beş dalın dağılımı şıklarda. Entropisi en ${lo?"düşük":"yüksek"} olan hangisidir?`,o,`Dağılım tek sınıfa yaklaştıkça entropi 0'a, yarı yarıya yaklaştıkça 1'e gider.\nEn ${lo?"saf":"karışık"} dal: ${o[0]}`]},
+"Bilgi kazancı"(){let a,b,e,g;do{a=[ri(0,6),ri(0,6)];b=[ri(0,6),ri(0,6)];if(sum(a)<2||sum(b)<2||![8,10,12].includes(sum(a)+sum(b))){g=0;continue}const r=x=>Math.round(x*100)/100;e=[r(ent(a[0]+b[0],a[1]+b[1])),r(ent(...a)),r(ent(...b))];g=e[0]-(sum(a)*e[1]+sum(b)*e[2])/(sum(a)+sum(b))}while(!(g>.03));const A=sum(a),B=sum(b),n=A+B;
+ return num(4,`${n} kayıtlık kümenin entropisi ${nf(e[0])}. Bir öznitelik onu entropisi ${nf(e[1])} olan ${A} kayıtlık ve entropisi ${nf(e[2])} olan ${B} kayıtlık iki dala ayırıyor. Bilgi kazancı kaçtır?`,g,[e[0]-e[1]-e[2],(A*e[1]+B*e[2])/n,e[0]-(e[1]+e[2])/2,e[0]],`Ağırlıklı entropi: ${A}/${n} × ${nf(e[1])} + ${B}/${n} × ${nf(e[2])} = ${nf(e[0]-g,3)}\nKazanç = ${nf(e[0])} − ${nf(e[0]-g,3)} = ${nf(g)}`,{step:.07,min:0,max:1})},
+"Karar ağacı yüksekliği"(){const d=ri(4,20),n=pick([1000,5000,100000,1000000]);return num(5,`${tr(n)} kayıtlı, ${d} kategorik öznitelikli veriyle karar ağacı kuruldu. Yeni bir kaydı sınıflandırmak en kötü durumda kaç karşılaştırma ister?`,d,[2*d,d*d,d-1,d+1,2**Math.min(d,8)],`Hız ağaç yüksekliğine bağlıdır, kayıt sayısına değil.\nYükseklik en fazla öznitelik sayısıdır: ${d}`,{d:0,min:1})},
+"Regresyon tahmini"(){const t=[ri(1,10),pick([-3,-2,2,3,4,5]),pick([-2,-1,1,2,3])],x=[ri(2,9),ri(1,9)],v=t[0]+t[1]*x[0]+t[2]*x[1];return num(5,`Eğitilmiş model: y = ${t[0]} ${sg(t[1])}x₁ ${sg(t[2])}x₂\nx₁ = ${x[0]}, x₂ = ${x[1]} için tahmin nedir?`,v,[v-t[0],t[0]+t[1]*x[1]+t[2]*x[0],t[0]+t[1]*x[0]-t[2]*x[1],(t[0]+t[1])*x[0]+t[2]*x[1]],`${t[0]} ${sg(t[1]*x[0])} ${sg(t[2]*x[1])} = ${nf(v)}`,{d:0,step:2})},
+"Maliyet fonksiyonu"(){const n=3,y=Array.from({length:n},()=>ri(2,12)),e=y.map(()=>pick([-3,-2,-1,1,2,3])),h=y.map((v,i)=>v+e[i]+(v+e[i]<0?6:0)),s=sum(h.map((v,i)=>(v-y[i])**2));return num(6,`Gerçek değerler: ${y.join(", ")}\nTahminler: ${h.join(", ")}\nJ = ½ Σ (tahmin − gerçek)² kaçtır?`,s/2,[s,s/n,Math.abs(sum(h)-sum(y)),s*2,sum(h.map((v,i)=>Math.abs(v-y[i])))/2],`Kareler: ${h.map((v,i)=>(v-y[i])**2).join(" + ")} = ${s}\nJ = ${s} / 2 = ${nf(s/2)}`,{d:1,step:1,min:0})},
+"LMS güncellemesi"(){const t=ri(1,5),a=pick([.1,.2,.5]),x=ri(1,5),h=ri(3,12),e=pick([-4,-3,-2,2,3,4]),y=h+e,v=t+a*e*x;return num(6,`θ = ${t}, α = ${nf(a)}, x = ${x}, gerçek değer y = ${y}, tahmin h = ${h}. LMS kuralıyla yeni θ kaçtır?`,v,[t-a*e*x,t+a*e,t+e*x,t],`Hata = y − h = ${y} − ${h} = ${nf(e)}\nθ = ${t} ${sg(a*e*x)} = ${nf(v)}\nHata ${e>0?"pozitif, θ artar":"negatif, θ azalır"}.`,{step:.3})},
+"Sigmoid kararı"(){let a,b,x,z;do{a=ri(-9,9);b=pick([-3,-2,-1,1,2,3]);x=ri(1,6);z=a+b*x}while(z===0||a===0||a-b*x===0);const o=(z,c=z>0?1:0)=>`z = ${nf(z)}, sınıf ${c}`;return txt(6,`Lojistik regresyonda z = ${nf(a)} ${sg(b)}x ve eşik 0,5. x = ${x} için z ve sınıf nedir?`,o(z),[o(z,z>0?0:1),o(a-b*x),o(-z)],`z = ${nf(a)} ${sg(b*x)} = ${nf(z)}\nz ${z>0?"> 0 → sigmoid > 0,5 → sınıf 1":"< 0 → sigmoid < 0,5 → sınıf 0"}`,i=>o(z+(i+1)*(i%2?1:-1)||z+20))},
+"Çok sınıflı DVM"(){const K=ri(4,10),t=pick([0,1]),v=[K,K*(K-1)/2];return num(7,`${K} sınıflı problemde DVM "${t?"1'e karşı 1":"1'e karşı hepsi"}" stratejisiyle kaç model kurar?`,v[t],[v[1-t],K*K,K*(K-1),K-1,2*K],t?`${K} × ${K-1} / 2 = ${v[1]} çift`:`Her sınıf için bir model: ${K}`,{d:0,min:1})},
+"Yapay nöron toplamı"(){const x=[ri(1,5),ri(1,5),ri(1,5)],w=x.map(()=>ri(1,9)/10),b=pick([-1,-.5,.5,1]),s=sum(x.map((v,i)=>v*w[i]))+b;return num(7,`Girdiler ${x.join(", ")}; ağırlıklar ${w.map(v=>nf(v)).join("; ")}; bias ${nf(b)}. Aktivasyon fonksiyonuna giren toplam kaçtır?`,s,[s-b,s-2*b,sum(x)*sum(w)+b,sum(x)+b],`${x.map((v,i)=>`${v}×${nf(w[i])}`).join(" + ")} ${sg(b)} = ${nf(s)}`,{step:.4})},
+"Bayes: test pozitif çıktı"(){const p=pick([1,2,5,10]),s=pick([80,90,95]),f=pick([2,5,10,20]),a=p*s,b=(100-p)*f,v=a/(a+b)*100;return num(8,`Hastalığın toplumda görülme oranı %${p}. Test, hastalarda %${s}, sağlıklılarda %${f} oranında pozitif veriyor. Testi pozitif çıkan kişinin hasta olma olasılığı yüzde kaçtır?`,v,[s,p,100-v,s-f],`Hasta: ${nf(s/100)} × ${nf(p/100)} = ${nf(a/1e4,4)}\nSağlıklı: ${nf(f/100)} × ${nf(1-p/100)} = ${nf(b/1e4,4)}\n${nf(a/1e4,4)} / ${nf((a+b)/1e4,4)} = %${nf(v,1)}\nMAP kararı: ${a>b?"hasta":a<b?"hasta değil":"eşit"}`,{d:1,step:6,min:0,max:100})},
+"m-tahmini"(){const n=ri(4,12),c=pick([0,0,1,2]),k=pick([2,3,4,5]),m=k*pick([1,2]),v=(c+m/k)/(n+m);return num(8,`Bir sınıfta ${n} kayıt var, öznitelik değeri bu sınıfta ${c} kez görülmüş. m = ${m}, p = 1/${k} ile m-tahmini kaçtır?`,v,[c/n,(c+m)/(n+m),(c+m/k)/n,1/k],`(n_c + m × p) / (n + m)\n= (${c} + ${m} × 1/${k}) / (${n} + ${m}) = ${nf(c+m/k)} / ${n+m} = ${nf(v,3)}`,{d:3,step:.04,min:0,max:1})},
+"Skorları olasılığa çevirme"(){const a=ri(1,9)*4,b=ri(1,9)*4+2,v=b/(a+b)*100;return num(8,`Naive Bayes skorları: Evet ${nf(a/1000,3)}; Hayır ${nf(b/1000,3)}. Normalize edilince Hayır'ın olasılığı yüzde kaçtır?`,v,[100-v,b/a*100,b/10,a/10],`Toplam: ${nf((a+b)/1000,3)}\n${nf(b/1000,3)} / ${nf((a+b)/1000,3)} = %${nf(v,1)}`,{d:1,step:7,min:0,max:100})},
+"Sınıflandırma metrikleri"(){const tp=ri(3,18)*5,fn=ri(1,8)*5,fp=ri(1,8)*5,tn=ri(3,18)*5,T=tp+fn+fp+tn,M={"doğruluk":[tp+tn,T],"hata oranı":[fp+fn,T],"duyarlılık (hatırlama)":[tp,tp+fn],"özgüllük":[tn,tn+fp],"kesinlik":[tp,tp+fp]},k=pick(Object.keys(M)),r=x=>x[0]/x[1]*100;return num(9,`TP = ${tp}, FN = ${fn}, FP = ${fp}, TN = ${tn}. Modelin ${k} değeri yüzde kaçtır?`,r(M[k]),Object.values(M).map(r),`${k} = ${M[k][0]} / ${M[k][1]} = %${nf(r(M[k]),1)}`,{d:1,step:5,min:0,max:100})},
+"F1 ölçütü"(){let p,r;do{p=ri(4,10)*10;r=ri(2,10)*10}while(p===r);const v=2*p*r/(p+r)/100;return num(9,`Kesinlik ${nf(p/100)}; hatırlama ${nf(r/100)}. F1 kaçtır?`,v,[(p+r)/200,p*r/1e4,p*r/(p+r)/100,Math.min(p,r)/100],`2 × ${nf(p/100)} × ${nf(r/100)} / (${nf(p/100)} + ${nf(r/100)}) = ${nf(v)}`,{step:.06,min:0,max:1})},
+"K-katlı çapraz doğrulama"(){const K=pick([4,5,10,20]),n=K*pick([10,20,30,50]),t=pick([0,1]),v=[n/K,n-n/K];return num(9,`${n} kayıtta ${K}-katlı çapraz doğrulama yapılıyor. Her turda ${t?"eğitim":"test"} için kaç kayıt kullanılır?`,v[t],[v[1-t],n,K,n/2,n-K],`Parça boyu: ${n} / ${K} = ${n/K} (test)\nEğitim: ${n} − ${n/K} = ${n-n/K}`,{d:0,min:1,step:5})},
+"K-ortalamalar işlem sayısı"(){const n=pick([500,1000,2000,10000]),k=pick([4,5,10,20]),i=pick([10,20,50,100]),v=n*k*i;return txt(10,`${tr(n)} veri, ${k} küme, ${i} iterasyon. Öznitelik sayısı ihmal edilirse K-ortalamalar kaç işlem yapar?`,tr(v),[tr(n*k),tr(n*i),tr(v*10),tr(n+k+i),tr(v/10)],`n × k × i = ${tr(n)} × ${k} × ${i} = ${tr(v)}`,j=>tr(v*(j+2)))},
+"K-ortalamalar adımı"(){let x,c,A,B;do{x=[...new Set(Array.from({length:6},()=>ri(1,20)))].sort((a,b)=>a-b);c=[ri(1,9),ri(11,20)];A=x.filter(v=>Math.abs(v-c[0])<Math.abs(v-c[1]));B=x.filter(v=>Math.abs(v-c[0])>Math.abs(v-c[1]))}while(x.length<5||A.length+B.length<x.length||!A.length||!B.length);const m=a=>sum(a)/a.length,o=(a,b)=>`${nf(a)} ve ${nf(b)}`,h=x.length>>1;return txt(10,`Veriler: ${x.join(", ")}\nMerkezler: ${c.join(" ve ")}\nK-ortalamaların bir adımından sonra yeni merkezler nedir?`,o(m(A),m(B)),[o(...c),o(m(x.slice(0,h)),m(x.slice(h))),o(m([...A,c[0]]),m([...B,c[1]])),o(A[0],B[B.length-1])],`Merkez ${c[0]}: ${A.join(", ")} → ortalama ${nf(m(A))}\nMerkez ${c[1]}: ${B.join(", ")} → ortalama ${nf(m(B))}`,i=>o(m(A)+(i+1)/2,m(B)-(i%3)/2))},
+"Normalizasyon"(){const a=ri(0,10)*5,r=pick([20,40,50,80,100]),k=pick([.1,.2,.25,.3,.4,.6,.7,.75,.8,.9]),x=a+r*k,v=k;return num(10,`Bir özniteliğin en küçük değeri ${a}, en büyük değeri ${a+r}. ${nf(x)} değeri [0, 1] aralığına normalize edilince kaç olur?`,v,[x/(a+r),1-v,(x-a)/(a+r),v/2],`(${nf(x)} − ${a}) / (${a+r} − ${a}) = ${nf(x-a)} / ${r} = ${nf(v)}`,{step:.15,min:0,max:1})},
+"Kümeler arası uzaklık"(){const d=shuf([1,2,3,4,5,6,7,8,9,10,11,12]).slice(0,4),t=ri(0,2),v=[Math.min(...d),Math.max(...d),sum(d)/4];return num(11,`C1 = {3, 6}, C2 = {2, 5}. Uzaklıklar: d(3,2) = ${d[0]}, d(3,5) = ${d[1]}, d(6,2) = ${d[2]}, d(6,5) = ${d[3]}.\n${["MIN (tek bağlantı)","MAX (tam bağlantı)","Grup ortalama"][t]} algoritması matrise hangi değeri yazar?`,v[t],[...v,sum(d)/2,sum(d)],["En yakın çift: ","En uzak çift: ",`${d.join(" + ")} = ${sum(d)}; ${sum(d)} / 4 = `][t]+nf(v[t]),{min:.5})},
+"Yakınlık matrisi boyutu"(){const n=ri(8,30),i=ri(2,n-3),o=k=>`${k} × ${k}`;return txt(11,`${n} veriyle başlayan aglomeratif kümelemede ${i}. birleştirmeden sonra yakınlık matrisinin boyutu nedir?`,o(n-i),[o(n),o(n-i+1),o(n-i-1),o(i),o(n-2*i>0?n-2*i:n+i)],`Her birleştirme küme sayısını 1 azaltır: ${n} − ${i} = ${n-i}`,k=>o(n+k+1))},
+"DBSCAN nokta türleri"(){let x,e,M,t;const T=()=>{const nb=x.map(a=>x.filter(b=>Math.abs(a-b)<=e)),c=x.map((_,i)=>nb[i].length>=M);return x.map((a,i)=>c[i]?0:nb[i].some(b=>c[x.indexOf(b)])?1:2)};do{x=[...new Set(Array.from({length:7},()=>ri(1,18)))].sort((a,b)=>a-b);e=pick([1,2]);M=3;t=T()}while(x.length<6||!t.includes(0)||!t.includes(1));const o=(a,b,c)=>`${a} merkez, ${b} sınır, ${c} gürültü`,n=[0,1,2].map(k=>t.filter(y=>y===k).length);return txt(12,`Doğru üzerindeki noktalar: ${x.join(", ")}\nε = ${e}, MinPts = ${M} (nokta kendisi de sayılır). DBSCAN kaç merkez, sınır ve gürültü noktası bulur?`,o(...n),[o(n[1],n[0],n[2]),o(n[0]+n[1],0,n[2]),o(n[0],0,n[1]+n[2]),o(n[0],n[2],n[1])],["Merkez","Sınır","Gürültü"].map((k,i)=>`${k}: ${x.filter((_,j)=>t[j]===i).join(", ")||"yok"}`).join("\n"),()=>{const a=ri(0,x.length),b=ri(0,x.length-a);return o(a,b,x.length-a-b)})},
+"Basit küme sayısı kuralı"(){const k=ri(3,15),n=2*k*k;return num(12,`${n} veri için k ≈ √(n/2) kuralına göre küme sayısı kaçtır?`,k,[n/2,2*k,k*k/2,k+2,k-1],`${n} / 2 = ${n/2}, √${n/2} = ${k}`,{d:0,min:1})},
+"Boosting başlangıç ağırlığı"(){const d=pick([4,5,8,10,20,25,40,50,100,200]);return num(13,`${d} kayıtlı veride boosting başlarken her kaydın ağırlığı kaçtır?`,1/d,[1,1/(2*d),2/d,d/100,.5],`1 / d = 1 / ${d} = ${nf(1/d,4)}`,{d:4,step:.05,min:0,max:1})},
+"Topluluk çıktısını birleştirme"(){const T=pick([5,7]);if(pick([true,false])){const a=Array.from({length:T},()=>pick(["A","B","C"])),c=["A","B","C"].map(k=>a.filter(x=>x===k).length),m=Math.max(...c);if(c.filter(x=>x===m).length===1&&m>1)return [13,`Bagging'deki ${T} modelin sınıf tahminleri: ${a.join(", ")}. Topluluğun kararı nedir?`,(k=>[k,...["A","B","C"].filter(x=>x!==k),"Karar verilemez","İlk modelin kararı geçerlidir"])("ABC"[c.indexOf(m)]),`Oylar: A ${c[0]}, B ${c[1]}, C ${c[2]}. Çoğunluk kazanır.`]}
+ const a=Array.from({length:T},()=>ri(10,30)),v=sum(a)/T;return num(13,`Bagging'deki ${T} modelin sayısal tahminleri: ${a.join(", ")}. Topluluğun çıktısı kaçtır?`,v,[Math.max(...a),Math.min(...a),a[T-1],sum(a)],`Sayısal çıktıda ortalama alınır: ${sum(a)} / ${T} = ${nf(v,1)}`,{d:1,step:1.5,min:0})}
+};
+
+/* ---------- ARAYÜZ ---------- */
+if(typeof document!=="undefined"){
+const $=(t,p={},...k)=>{const e=document.createElement(t);for(const[a,b]of Object.entries(p))a in e?e[a]=b:e.setAttribute(a,b);e.append(...k);return e};
+const main=document.getElementById("main"),nav=document.getElementById("nav"),KEY="mo-final-v1";
+let st={wrong:[],done:{},exams:[]};try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const LET="ABCDE";
+const card=(...k)=>$("div",{className:"card"},...k);
+// tek soru kartı; live=true ise tıklanınca cevabı gösterir
+function qcard(q,label,live,cb){
+  const opts=shuf(q[2].map((t,i)=>({t,ok:i===0}))),c=card($("div",{className:"mut",textContent:label}),$("p",{className:"q",textContent:q[1]}));
+  const bs=opts.map((o,i)=>$("button",{className:"opt",textContent:`${LET[i]}) ${o.t}`}));let sel=-1;
+  const reveal=()=>{bs.forEach((b,i)=>{b.disabled=true;if(opts[i].ok){b.classList.add("ok");b.textContent+="  ✓"}else if(i===sel){b.classList.add("no");b.textContent+="  ✗"}});c.append($("div",{className:"exp",textContent:q[3]}))};
+  bs.forEach((b,i)=>b.onclick=()=>{sel=i;if(live){reveal();cb(opts[i].ok,c)}else{bs.forEach((x,j)=>{x.classList.toggle("sel",i===j);x.setAttribute("aria-pressed",i===j)});cb()}});
+  c.append(...bs);c.reveal=reveal;c.result=()=>sel<0?null:opts[sel].ok;return c;
+}
+function mark(q,ok){const id=Q.indexOf(q);if(id<0)return;st.wrong=st.wrong.filter(x=>x!==id);if(!ok)st.wrong.push(id);st.done[id]=ok?1:0;save()}
+const V={
+"Özet"(){
+  const date=$("input",{type:"date",id:"dt"}),out=$("div");
+  date.onchange=()=>{out.textContent="";const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(date.value+"T00:00")-t)/864e5);if(!(n>0)){out.textContent="Bugünden sonraki bir tarih seç.";return}
+    const jobs=[...WEEKS.map((w,i)=>`${i+1}. hafta: ${w[0]}`),"14. hafta (ders notu eklenince)","İşlem soruları tekrarı","Deneme ve yanlışların tekrarı"],days=Math.min(n,jobs.length),tb=$("table");
+    for(let d=0;d<days;d++){const dt=new Date(t);dt.setDate(t.getDate()+d);tb.append($("tr",{},$("td",{textContent:dt.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"short"})}),$("td",{textContent:jobs.slice(Math.floor(d*jobs.length/days),Math.floor((d+1)*jobs.length/days)).join("; ")})))}
+    out.append(tb);if(n>days)out.append($("p",{className:"mut",textContent:`Kalan ${n-days} günde her gün bir deneme çöz ve yanlışlarını tekrar et.`}))};
+  main.append(card($("h2",{textContent:"Çalışma planı"}),$("label",{htmlFor:"dt",textContent:"Sınav tarihi: "}),date,out));
+  WEEKS.forEach((w,i)=>{const d=$("details",{open:i===3},$("summary",{textContent:`${i+1}. hafta: ${w[0]}`}),$("h3",{textContent:"Öne çıkan konular"}),...w[2].map(t=>$("div",{className:"tip",textContent:t})),$("h3",{textContent:"Kısa notlar"}),$("ul",{},...w[3].map(t=>$("li",{textContent:t}))),w[4].length?$("p",{className:"mut",textContent:"Daha düşük öncelikli: "+w[4].join("; ")+"."}):"",$("a",{href:"https://www.youtube.com/watch?v="+w[1],target:"_blank",rel:"noopener",textContent:"Ders videosu"}));main.append(card(d))});
+  main.append(card($("h2",{textContent:"Dikkat edilecek yerler"}),$("ul",{},...[
+    "Kanser örneğinde olasılıklar %20,9 ve %79,1 çıkar. Test pozitif olsa da karar \"kanser değil\" olur.",
+    "ε iki konuda geçer: DBSCAN'de komşuluk yarıçapı, PAC modelinde izin verilen hata.",
+    "Geri yayılım ile geri besleme farklıdır. İleri beslemeli ağ geri yayılımla eğitilir ama geri besleme bağlantısı yoktur.",
+    "Aglomeratif kümeleme aşağıdan yukarıya birleştirir, bölücü kümeleme yukarıdan aşağıya ayırır.",
+    "Boosting sonucu tek bir birleşik modeldir: ardışık modellerin ağırlıklı toplamı.",
+    "Duyarlılık = hatırlama = TP / (TP + FN). Kesinliğin paydası farklıdır: TP + FP."].map(x=>$("li",{textContent:x})))));
+},
+"Soru bankası"(){
+  const s=$("select",{"aria-label":"Hafta"},$("option",{value:"0",textContent:"Tüm haftalar"}),...WEEKS.map((w,i)=>$("option",{value:i+1,textContent:`${i+1}. ${w[0]}`})),$("option",{value:"w",textContent:"Yanlışlarım"})),info=$("span",{className:"mut"}),box=$("div");
+  let list=[],k=0,ok=0;
+  const show=()=>{box.textContent="";if(!list.length){box.append(card("Bu listede soru yok."));return}if(k>=list.length){box.append(card($("h2",{textContent:`Bitti: ${ok}/${list.length} doğru`}),$("button",{className:"pri",textContent:"Yeniden başlat",onclick:start})));return}
+    const q=list[k];box.append(qcard(q,`Soru ${k+1}/${list.length}, ${q[0]}. hafta`,true,(r,c)=>{mark(q,r);if(r)ok++;stat();const b=$("button",{className:"pri",textContent:"Sonraki soru",onclick:()=>{k++;show()}});c.append($("p",{},b));b.focus()}))};
+  const stat=()=>info.textContent=`Çözülen ${Object.keys(st.done).length}/${Q.length}, tekrar bekleyen yanlış ${st.wrong.length}`;
+  const start=()=>{list=shuf(s.value==="w"?st.wrong.map(i=>Q[i]).filter(Boolean):Q.filter(q=>s.value==="0"||q[0]==s.value));k=ok=0;stat();show()};
+  s.onchange=start;main.append($("div",{className:"row"},s,info),box);start();
+},
+"İşlem soruları"(){
+  const names=Object.keys(G),s=$("select",{"aria-label":"İşlem türü"},$("option",{value:"",textContent:"Karışık"}),...names.map(n=>$("option",{value:n,textContent:n}))),info=$("span",{className:"mut",textContent:"Her seferinde yeni sayılar üretilir."}),box=$("div");let n=0,ok=0;
+  const show=()=>{box.textContent="";const t=s.value||pick(names),q=G[t]();box.append(qcard(q,`${t}, ${q[0]}. hafta`,true,(r,c)=>{n++;if(r)ok++;info.textContent=`Bu oturum: ${ok}/${n} doğru`;const b=$("button",{className:"pri",textContent:"Yeni soru",onclick:show});c.append($("p",{},b));b.focus()}))};
+  s.onchange=show;main.append($("div",{className:"row"},s,info),box);show();
+},
+"Deneme"(){
+  const box=$("div");
+  const intro=()=>{box.textContent="";box.append(card($("h2",{textContent:"20 soruluk deneme"}),$("p",{textContent:"16 kavram ve 4 basit işlem sorusu. Her haftadan 1, 10-13. haftalardan 3 kavram sorusu daha gelir. ID3, DVM'de çekirdek ve aglomeratif kümeleme her denemede var. Soru sayısı ve dağılım tahmindir, gerçek sınav farklı olabilir."}),st.exams.length?$("p",{className:"mut",textContent:"Önceki denemeler: "+st.exams.slice(-8).map(x=>x+"/20").join(", ")}):"",$("button",{className:"pri",textContent:"Denemeyi başlat",onclick:run})))};
+  const run=()=>{box.textContent="";const by=w=>Q.filter(q=>q[0]===w),wk=WEEKS.map((_,i)=>[4,7,11].includes(i+1)?by(i+1)[0]:pick(by(i+1))),ex=shuf([10,11,12,13]).slice(0,3).map(w=>pick(by(w).filter(q=>!wk.includes(q)))),gs=shuf(Object.keys(G)).slice(0,4).map(n=>G[n]()),qs=shuf([...wk,...ex,...gs]);
+    const p=$("p",{className:"mut",textContent:"İşaretlenen: 0/20"}),cs=qs.map((q,i)=>qcard(q,`Soru ${i+1}`,false,()=>p.textContent=`İşaretlenen: ${cs.filter(c=>c.result()!==null).length}/20`));
+    const b=$("button",{className:"pri",textContent:"Denemeyi bitir"});b.onclick=()=>{const bos=cs.filter(c=>c.result()===null).length;if(bos&&!confirm(`${bos} soru boş. Yine de bitirilsin mi?`))return;const ok=cs.filter(c=>c.result()).length,by={};cs.forEach((c,i)=>{c.reveal();c.firstChild.textContent+=`, ${qs[i][0]}. hafta`+(c.result()===null?", boş":"");mark(qs[i],c.result()===true);if(!c.result())by[qs[i][0]]=1});st.exams.push(ok);save();b.remove();
+      const wk=Object.keys(by).map(Number).sort((a,b)=>a-b);box.prepend(card($("h2",{textContent:`Sonuç: ${ok}/20`}),$("p",{textContent:wk.length?"Tekrar edilecek haftalar: "+wk.join(", "):"Tüm sorular doğru."}),$("button",{textContent:"Yeni deneme",onclick:run})));scrollTo(0,0)};
+    box.append(p,...cs,b);scrollTo(0,0)};
+  main.append(box);intro();
+},
+"Formüller"(){
+  const t=$("table",{},$("tr",{},...["Hafta","Konu","Formül"].map(x=>$("th",{textContent:x}))),...F.map(f=>$("tr",{},$("td",{textContent:f[2]}),$("td",{textContent:f[0]}),$("td",{className:"f",textContent:f[1]}))));
+  main.append(card($("h2",{textContent:"Formül listesi"}),$("p",{className:"mut",textContent:"Son haftalar üstte. Önce formüllerin anlamını öğren. Yazdırmak için Ctrl+P."}),$("div",{className:"scroll"},t)));
+}};
+const go=n=>{main.textContent="";[...nav.children].forEach(b=>{b.classList.toggle("on",b.textContent===n);b.setAttribute("aria-current",b.textContent===n?"page":"false")});V[n]()};
+Object.keys(V).forEach(n=>nav.append($("button",{textContent:n,onclick:()=>go(n)})));go("Özet");
+}
+</script>
+</body>
+</html>
