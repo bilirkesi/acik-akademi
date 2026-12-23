@@ -181,6 +181,9 @@ def course_data(proj, slug):
     pair = c.get("pair")
     if pair and pair in proj.courses:
         course["pair"] = pair
+    # Pasif ders katalogda gösterilmez; sayfaları, arama ve öğrencinin ilerlemesi çalışmaya devam eder.
+    if c.get("status") == "passive":
+        course["passive"] = True
     book_units = book_unit_images(proj, slug, out_dir)
     if book_units:
         course["bookUnits"] = book_units
@@ -236,7 +239,7 @@ def book_unit_images(proj, slug, out_dir):
 
 def public_config(u):
     keys = ["name", "shortName", "tagline", "headline", "issuer", "issuerUrl", "passMark", "codePrefix", "colors",
-            "showNotebookLinks", "plannedCourses", "storageKey", "exams", "grading"]
+            "showNotebookLinks", "plannedCourses", "storageKey", "exams", "grading", "studyPages"]
     return {k: u[k] for k in keys if k in u}
 
 
@@ -353,7 +356,7 @@ OG_FONTS = {
 }
 
 
-def og_image(site, uni, data):
+def og_image(site, uni, titles, foot):
     """1200x630 paylaşım görseli: site adı, slogan ve dersler. Pillow veya yazı tipi yoksa eskisi korunur."""
     try:
         from PIL import Image, ImageDraw, ImageFont
@@ -412,10 +415,9 @@ def og_image(site, uni, data):
     d.line([(x, y + 8), (x + 120, y + 8)], fill=gold, width=3)
     y += 34
     small = font("sans", 25)
-    for c in data[:5]:
-        d.text((x, y), "•  " + c["subject"], font=small, fill=paper)
+    for title in titles[:5]:
+        d.text((x, y), "•  " + title, font=small, fill=paper)
         y += 38
-    foot = "Çalışma notları · Çıkmış sorular · Deneme sınavları · İnternetsiz çalışır"
     d.text((x, H - 92), foot, font=fit(foot, "sans", 22, maxw), fill=gold)
     im.save(site / "og-image.png", optimize=True)
 
@@ -490,10 +492,17 @@ if __name__ == "__main__":
     if uni.get("issuerUrl"):
         issuer = f'<a href="{html.escape(uni["issuerUrl"])}" target="_blank" rel="noopener">{issuer}</a>'
     n = len(data)
+    active = [c["subject"] for c in data if not c.get("passive")]
+    pages = [p["title"] for p in uni.get("studyPages") or []]
     has_past = (site / "past_exams.js").exists() and (site / "past_exams.js").stat().st_size > 200
-    desc = (f"{n} ücretsiz ders: çalışma notları, infografikler, ders videoları"
-            + (", çıkmış sorular" if has_past else "") + " ve deneme sınavları. Telefona kurulur, internetsiz de çalışır.")
-    og_image(site, uni, data)
+    if active:
+        desc = (f"{len(active) + len(pages)} ücretsiz ders: çalışma notları, infografikler, ders videoları"
+                + (", çıkmış sorular" if has_past else "") + " ve deneme sınavları. Telefona kurulur, internetsiz de çalışır.")
+        foot = "Çalışma notları · Çıkmış sorular · Deneme sınavları · İnternetsiz çalışır"
+    else:  # yalnız çalışma sayfaları: çevrimdışı kabukta değiller, o yüzden internetsiz sözü verilmez
+        desc = f"{len(pages)} ücretsiz ders: konu özetleri, öncelikli sorular, çözümlü işlem soruları ve deneme sınavları."
+        foot = "Konu özetleri · Öncelikli sorular · Deneme sınavları"
+    og_image(site, uni, pages + active, foot)
     site_url = (proj.uni.get("siteUrl") or "").strip()
     if site_url and not site_url.endswith("/"):
         site_url += "/"

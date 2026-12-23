@@ -39,6 +39,12 @@
   },
   "showNotebookLinks": true,
   "plannedCourses": 0,
+  "studyPages": [
+    {"path": "goruntu-isleme/", "title": "Görüntü İşleme", "weeks": 13, "questions": 52, "must": 15},
+    {"path": "ileri-bilgisayar-mimarisi/", "title": "İleri Bilgisayar Mimarisi", "weeks": 14, "questions": 72, "must": 23},
+    {"path": "makine-ogrenmesi/", "title": "Makine Öğrenmesi", "weeks": 13, "questions": 89, "must": 18},
+    {"path": "veri-madenciligi/", "title": "Veri Madenciliği", "weeks": 13, "questions": 57, "must": 23}
+  ],
   "storageKey": "a-k-i-lahiyat-niversitesi",
   "exams": [
     {

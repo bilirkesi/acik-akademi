@@ -14,7 +14,7 @@
     "level": 1,
     "course_code": "TEK-ORA",
     "course_name": "IFS Enterprise Oracle Architecture & DBA Training Program",
-    "status": "active",
+    "status": "passive",
     "config": {
       "language": "English",
       "audience": "enterprise Oracle database administrators and IFS Cloud operations engineers",
@@ -101,7 +101,7 @@
     "level": 1,
     "course_code": "TEK-ORA-TR",
     "course_name": "IFS Cloud ve Oracle DBA Eğitim Programı",
-    "status": "active",
+    "status": "passive",
     "config": {
       "language": "Turkish",
       "audience": "kurumsal Oracle veritabanı yöneticileri ve IFS Cloud operasyon mühendisleri",

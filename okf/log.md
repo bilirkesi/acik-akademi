@@ -1,5 +1,8 @@
 # Bundle Log
 
+## 2026-12-23
+* **Update**: Yeniden export; dersler: teknik-gelistirim, teknik-gelistirim-tr.
+
 ## 2026-11-12
 * **Update**: Yeniden export; dersler: teknik-gelistirim, teknik-gelistirim-tr.
 

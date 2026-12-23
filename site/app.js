@@ -62,6 +62,10 @@
   })();
 
   const bySlug = Object.fromEntries(COURSES.map((c) => [c.slug, c]));
+  // Pasif ders (courses.json "status": "passive") yalnız katalogdan düşer; sayfaları ve ilerleme durur.
+  const ACTIVE = COURSES.filter((c) => !c.passive);
+  // Katalog dışı, tek dosyalık çalışma sayfaları (university.json "studyPages").
+  const STUDY_PAGES = U.studyPages || [];
   const app = document.getElementById("app");
 
   // ---- CourseGraph yerel arama (coursegraph.js) -----------------------------
@@ -402,11 +406,19 @@
 
   // ---- görünümler ------------------------------------------------------------
   function viewCatalog() {
-    const sources = COURSES.reduce((n, c) => n + c.sourceCount, 0);
-    const allLectures = COURSES.every((c) => c.kind !== "sources");
-    const chapters = COURSES.reduce((n, c) => n + c.chapters.length, 0);
-    const total = CONFIG.totalCourses;
-    const cards = COURSES.map((c, i) => {
+    const sources = ACTIVE.reduce((n, c) => n + c.sourceCount, 0);
+    const allLectures = ACTIVE.every((c) => c.kind !== "sources");
+    const chapters = ACTIVE.reduce((n, c) => n + c.chapters.length, 0);
+    const open = ACTIVE.length + STUDY_PAGES.length;
+    const total = Math.max(open, U.plannedCourses || 0);
+    const pages = STUDY_PAGES.map((p) => `<div class="card">
+        <span class="code">Final hazırlığı · ${p.weeks} hafta</span>
+        <h3><a href="${esc(p.path)}">${esc(p.title)}</a></h3>
+        <span class="by">${p.questions} öncelikli soru, ${p.must} tanesi mutlaka çalışılacak</span>
+        <div class="btn-row"><a class="btn" href="${esc(p.path)}">Çalışma sayfası</a><a class="btn ghost" href="${esc(p.path)}sorular/">★ Öncelikli sorular</a></div>
+      </div>`).join("");
+    const cards = ACTIVE.map((c) => {
+      const i = COURSES.indexOf(c);
       const s = courseStatus(c.slug);
       return `<a class="card" href="#/course/${c.slug}">
         <span class="code">${esc(code(i))} · ${esc(c.subject)}</span>
@@ -415,26 +427,30 @@
         <span class="meta"><span>${c.sourceCount} ${noun(c, c.sourceCount)} · ${c.chapters.length} bölüm</span><span class="badge ${s.cls}">${s.label}</span></span>
       </a>`;
     }).join("");
-    const pending = Math.max(0, total - COURSES.length);
+    const pending = total - open;
     const ghost = Array.from({ length: pending }, () => `<div class="card pending"><span class="code">Hazırlanıyor</span><h3>Ders yakında</h3><span class="by">Defter hazırlanıyor</span></div>`).join("");
     const headline = CONFIG.headline ? esc(CONFIG.headline) : `${total} ders.<br>Tek bir çalışma masası.`;
-    const finish = total === 1 ? "Onu geç" : `Hepsini (${total} dersi) tamamla`;
+    const finish = ACTIVE.length === 1 ? "Onu geç" : `Hepsini (${ACTIVE.length} dersi) tamamla`;
+    const lead = ACTIVE.length
+      ? `${HAS_NOTEBOOK ? "Buradaki her ders kendi NotebookLM defterinde yaşar. " : "Her ders kendi kaynaklarından derlenmiş notlarla gelir. "}Ders planını oku. Her bölümü çalış.${HAS_QUIZ ? " Sınavı geç." : ""} ${finish} ve Tamamlama Belgesi'ni kazan.`
+      : "Her derste haftalık konu özetleri, soru bankası, çözümlü işlem soruları ve 20 soruluk denemeler var. Önce öncelikli soruları çalış, sonra kendini dene.";
+    const stat = (n, label) => `<div class="stat"><b>${n}</b><span>${label}</span></div>`;
+    const sum = (k) => STUDY_PAGES.reduce((n, p) => n + p[k], 0);
     return `<section class="hero">
         <div>
           <p class="eyebrow">Ders kataloğu</p>
           <h1>${headline}</h1>
-          <p class="lead">${HAS_NOTEBOOK ? "Buradaki her ders kendi NotebookLM defterinde yaşar. " : "Her ders kendi kaynaklarından derlenmiş notlarla gelir. "}Ders planını oku. Her bölümü çalış.${HAS_QUIZ ? " Sınavı geç." : ""} ${finish} ve Tamamlama Belgesi'ni kazan.</p>
+          <p class="lead">${lead}</p>
           <div class="stats">
-            <div class="stat"><b>${COURSES.length}</b><span>Açık ders</span></div>
-            <div class="stat"><b>${sources}</b><span>${allLectures ? "Ders" : "Kaynak"}</span></div>
-            <div class="stat"><b>${chapters}</b><span>Bölüm</span></div>
-            <div class="stat"><b>${passedCount()}</b><span>Geçilen</span></div>
+            ${stat(open, "Açık ders")}
+            ${ACTIVE.length ? stat(sources, allLectures ? "Ders" : "Kaynak") + stat(chapters, "Bölüm") + stat(passedCount(), "Geçilen") : ""}
+            ${STUDY_PAGES.length ? stat(sum("weeks"), "Hafta") + stat(sum("questions"), "Öncelikli soru") : ""}
           </div>
         </div>
         <div class="crest-lg">${crest()}</div>
       </section>
-      ${chatCtaHtml()}
-      <div class="catalog">${cards}${ghost}</div>`;
+      ${ACTIVE.length ? chatCtaHtml() : ""}
+      <div class="catalog">${pages}${cards}${ghost}</div>`;
   }
 
   // Katalogdaki "soru sor" cagrisi: korpus varsa gosterilir. Sayi build aninda data.js'e yazilir,
@@ -8225,7 +8241,7 @@ document.getElementById("zin").focus();
       else { html = viewCourse(c); }
     } else html = viewNotFound();
     if (missing.length) html = `<div class="notice warn" role="alert"><b>Bu sayfanın bir kısmı yüklenemedi.</b> ${navigator.onLine === false ? "İnternet bağlantınız yok ve bu içerik henüz cihaza kaydedilmemiş." : "Bağlantı sorunu olabilir."} İnternete bağlanınca sayfayı yenileyin. Bir kez çevrimiçi açtıktan sonra site çevrimdışı da çalışır.</div>` + html;
-    if (!parts.length) html = installBannerHtml() + todayStripHtml() + html;
+    if (!parts.length) html = installBannerHtml() + (ACTIVE.length ? todayStripHtml() : "") + html;
     app.innerHTML = pageToolsHtml() + html;
     bind();
     paintPacks();

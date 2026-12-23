@@ -156,6 +156,24 @@ class TestBothContentPaths(unittest.TestCase):
         self.assertEqual(by["teknik-gelistirim"]["language"], "en")
         self.assertEqual(by["teknik-gelistirim-tr"]["language"], "tr")
 
+    def test_the_catalog_lists_study_pages_and_hides_passive_courses(self) -> None:
+        """Pasif ders katalogdan düşer ama data.js'te kalır; her çalışma kartının sayfası ve sayıları gerçektir."""
+        src = template_source()
+        self.assertIn("const ACTIVE = COURSES.filter((c) => !c.passive);", src)
+        self.assertIn("const cards = ACTIVE.map((c) => {", src)
+        data = (ROOT / "site" / "data.js").read_text(encoding="utf-8")
+        decode = lambda name: json.JSONDecoder().raw_decode(data[data.index(name) + len(name):])[0]
+        config = json.loads((ROOT / "courses.json").read_text(encoding="utf-8-sig"))
+        for c in decode("window.COURSES = "):
+            self.assertEqual(c.get("passive", False), config[c["slug"]]["status"] == "passive", c["slug"])
+        pages = json.loads((ROOT / "university.json").read_text(encoding="utf-8-sig"))["studyPages"]
+        self.assertEqual(decode("window.UNIVERSITY = ")["studyPages"], pages)
+        for p in pages:
+            self.assertTrue((ROOT / "site" / p["path"] / "index.html").is_file(), p["path"])
+            questions = (ROOT / "site" / p["path"] / "sorular" / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(questions.count("<article"), p["questions"], p["path"])
+            self.assertEqual(questions.count('class="card must"'), p["must"], p["path"])
+
     def test_the_glossary_deck_is_wired_to_the_course(self) -> None:
         """Kelime destesi dersten açılır ve seçim çubuğundan kelime alır."""
         src = template_source()

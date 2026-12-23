@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Açık Akademi",
   "short_name": "Açık Akademi",
-  "description": "2 ücretsiz ders: çalışma notları, infografikler, ders videoları, çıkmış sorular ve deneme sınavları. Telefona kurulur, internetsiz de çalışır.",
+  "description": "4 ücretsiz ders: konu özetleri, öncelikli sorular, çözümlü işlem soruları ve deneme sınavları.",
   "lang": "tr",
   "dir": "ltr",
   "start_url": "./",
