@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Görüntü işleme için 43 çözümlü, 5 şıklı uygulama sorusu.">
+<title>Görüntü İşleme: çözümlü uygulama soruları</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--tip:#7a5200;--tipbg:#fdf3dc;--ok:#1b7a43;--okbg:#e2f3e8;--no:#a32020;--nobg:#fbe5e5}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--tip:#f0c667;--tipbg:#392e17;--ok:#7fd6a0;--okbg:#17352a;--no:#ff9d9d;--nobg:#3f1f22}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.15rem;margin:0 0 .4em}h3{font-size:1.05rem;margin:.3em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:anywhere}.done{opacity:.6}
+.mut{color:var(--mut);font-size:.92rem}.q{font-weight:600;white-space:pre-line}.a{white-space:pre-line;margin:8px 0}.tip{margin:10px 0;padding:8px 12px;background:var(--tipbg);color:var(--tip);border-radius:8px}
+summary,label{cursor:pointer}summary{color:var(--acc);font-weight:600;padding:4px 0}a{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.no{background:var(--nobg);color:var(--no);border-color:var(--no)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+li{margin:8px 0}li label{display:flex;gap:10px;align-items:flex-start}li input{margin-top:6px;flex:none;width:18px;height:18px}ul{list-style:none;padding:0;margin:0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;overflow-wrap:normal}.scroll{overflow-x:auto}
+@media print{.row,summary{display:none}body{background:#fff;color:#000;font-size:12px}.card{break-inside:avoid;margin:6px 0;padding:8px 10px}.done{opacity:1}}
+</style></head><body><main>
+<h1>Görüntü İşleme: çözümlü uygulama soruları</h1>
+<p class="mut">43 çözümlü soru, 5 şıklı. Bir şıkka dokununca cevap ve çözüm açılır. Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a> · <a href="../kontrol/">Sınav kontrol listesi</a></p>
+<div class="row"><select id="w" aria-label="Hafta"><option value="">Tüm haftalar</option><option value="1">1. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option><option value="5">5. hafta</option><option value="6">6. hafta</option><option value="7">7. hafta</option><option value="8">8. hafta</option><option value="9">9. hafta</option><option value="10">10. hafta</option><option value="11">11. hafta</option><option value="12">12. hafta</option><option value="13">13. hafta</option><option value="x">Yanlışlarım</option></select>
+<button id="reset">Baştan çöz</button><span id="n" class="mut" aria-live="polite"></span></div>
+<article class="card" data-w="1">
+<div class="mut">1. soru, 1. hafta</div><h3>Ham görüntü boyutu</h3>
+<p class="q">1024 × 768 piksel, 3 kanallı ve kanal başına 8 bitlik bir görüntü sıkıştırılmadan kaç MB yer kaplar? (1 MB = 1024 × 1024 bayt)</p>
+<button class="opt">A) 6,75 MB</button><button class="opt">B) 18 MB</button><button class="opt">C) 2,36 MB</button><button class="opt" data-ok>D) 2,25 MB</button><button class="opt">E) 0,75 MB</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 2,25 MB</b>
+Piksel sayısı = 1024 × 768 = 786.432
+Piksel başına 3 × 8 = 24 bit = 3 bayt
+Toplam = 786.432 × 3 = 2.359.296 bayt
+2.359.296 / (1024 × 1024) = 2,25 MB</div><div class="tip">Tuzak: 18 bulan, biti bayta çevirmeyi (8&#x27;e bölmeyi) unutmuştur. 0,75 tek kanalın boyutudur.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">2. soru, 3. hafta</div><h3>Logaritmik dönüşüm</h3>
+<p class="q">8 bitlik görüntüde s = c · log(1 + r) uygulanıyor. c, en büyük giriş (255) yine 255 olacak biçimde seçiliyor. r = 15 değeri kaç olur? (en yakın tam sayı)</p>
+<button class="opt">A) 15</button><button class="opt">B) 31</button><button class="opt">C) 240</button><button class="opt" data-ok>D) 128</button><button class="opt">E) 64</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 128</b>
+c = 255 / log(256)
+s = 255 · log(16) / log(256)
+Logaritmanın tabanı sonucu değiştirmez; 2 tabanında log(16) = 4, log(256) = 8.
+s = 255 × 4/8 = 127,5 → 128</div><div class="tip">Tuzak: Koyu bir değer (15) orta tona (128) çıktı: logaritmik dönüşüm karanlık bölgeyi aydınlatır.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">3. soru, 3. hafta</div><h3>Gama dönüşümü</h3>
+<p class="q">8 bitlik görüntüde s = 255 · (r / 255)^γ kullanılıyor. γ = 0,5 için r = 51 değeri yaklaşık kaç olur?</p>
+<button class="opt">A) 10</button><button class="opt">B) 26</button><button class="opt" data-ok>C) 114</button><button class="opt">D) 51</button><button class="opt">E) 204</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 114</b>
+r / 255 = 51 / 255 = 0,2
+0,2^0,5 = √0,2 = 0,447
+s = 255 × 0,447 = 114</div><div class="tip">Tuzak: γ &lt; 1 aydınlatır (51 → 114). γ = 2 olsaydı 255 × 0,04 = 10 çıkar, görüntü kararırdı.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">4. soru, 3. hafta</div><h3>Parçalı doğrusal dönüşüm</h3>
+<p class="q">Parçalı doğrusal kontrast germe (r1, s1) = (80, 40) ve (r2, s2) = (160, 200) noktalarıyla tanımlı. r = 100 değeri kaç olur?</p>
+<button class="opt">A) 125</button><button class="opt">B) 60</button><button class="opt">C) 100</button><button class="opt">D) 50</button><button class="opt" data-ok>E) 80</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 80</b>
+r = 100, 80 ile 160 arasındadır; orta parça kullanılır.
+Eğim = (200 − 40) / (160 − 80) = 160 / 80 = 2
+s = 40 + 2 × (100 − 80) = 80</div><div class="tip">Tuzak: 50 bulan ilk parçanın eğimini (40/80 = 0,5) kullanmıştır. Eğim 1&#x27;den büyük olduğu için bu aralıkta kontrast artar.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">5. soru, 3. hafta</div><h3>Adaptif (yerel) eşikleme</h3>
+<p class="q">Yerel eşik T = pencere ortalaması − C ile bulunuyor, C = 5. Kural: f ≥ T ise 1. Aşağıdaki pencerenin merkez pikseli için T ve çıkış nedir?
+[  90   92   94 ]
+[  91   93   95 ]
+[  96   97   98 ]</p>
+<button class="opt">A) T = 94, çıkış 1</button><button class="opt">B) T = 99, çıkış 0</button><button class="opt">C) T = 88, çıkış 0</button><button class="opt" data-ok>D) T = 89, çıkış 1</button><button class="opt">E) T = 94, çıkış 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) T = 89, çıkış 1</b>
+Toplam = 846, ortalama = 846 / 9 = 94
+T = 94 − 5 = 89
+Merkez 93 ≥ 89 olduğu için çıkış 1</div><div class="tip">Tuzak: C çıkarılmasaydı 93 &lt; 94 olur, sonuç 0&#x27;a dönerdi. C, düz bölgelerdeki küçük dalgalanmaların 0 olmasını önler.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">6. soru, 4. hafta</div><h3>Bağlı bileşen sayısı: N4 ve N8</h3>
+<p class="q">Aşağıdaki ikili görüntüde 4-komşuluk ve 8-komşuluk ile kaçar bağlı bileşen (nesne) bulunur?
+[   1    1    0    0    0 ]
+[   0    0    1    0    0 ]
+[   0    0    0    0    1 ]
+[   1    0    0    0    1 ]
+[   1    0    1    0    0 ]</p>
+<button class="opt" data-ok>A) N4: 5, N8: 4</button><button class="opt">B) N4: 5, N8: 5</button><button class="opt">C) N4: 8, N8: 4</button><button class="opt">D) N4: 4, N8: 4</button><button class="opt">E) N4: 4, N8: 5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) N4: 5, N8: 4</b>
+4-komşuluk (yalnızca üst, alt, sol, sağ):
+1) sol üstteki iki 1
+2) 2. satırdaki tek 1
+3) sağdaki dikey iki 1
+4) sol alttaki dikey iki 1
+5) son satırın ortasındaki 1
+Toplam 5
+8-komşulukta 2. satırdaki 1, üstteki çifte çaprazdan bağlanır: 5 − 1 = 4</div><div class="tip">Tuzak: 8-komşuluk bağlantı ekler, bu yüzden bileşen sayısı hiçbir zaman N4&#x27;tekinden fazla olamaz.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">7. soru, 5. hafta</div><h3>Unsharp masking</h3>
+<p class="q">Bulanık görüntü 3×3 ortalama filtreyle elde ediliyor. I + (I − I_blur) uygulanırsa merkez piksel kaç olur?
+[  90   95  100 ]
+[  95  120  100 ]
+[  95  100  105 ]</p>
+<button class="opt">A) 100</button><button class="opt">B) 160</button><button class="opt">C) 120</button><button class="opt" data-ok>D) 140</button><button class="opt">E) 20</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 140</b>
+Toplam = 900, I_blur = 900 / 9 = 100
+Maske = I − I_blur = 120 − 100 = 20
+Sonuç = 120 + 20 = 140</div><div class="tip">Tuzak: 20 yalnızca maskedir, sonuç değildir. Merkez komşularından parlaktı, daha da parladı: kenar belirginleşti.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">8. soru, 5. hafta</div><h3>High-boost filtreleme</h3>
+<p class="q">Bir pikselin değeri 120, aynı konumdaki bulanık değer 100. High-boost A · I − I_blur ile A = 1,5 için sonuç kaçtır?</p>
+<button class="opt" data-ok>A) 80</button><button class="opt">B) 180</button><button class="opt">C) 130</button><button class="opt">D) 140</button><button class="opt">E) 30</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 80</b>
+A · I = 1,5 × 120 = 180
+Sonuç = 180 − 100 = 80</div><div class="tip">Tuzak: Başka kaynaklarda I + k · (I − I_blur) biçimi de geçer; k = 1,5 ile 150 verir. İki yazım aynı şey değildir, soruda hangi formül verildiyse onu kullan.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">9. soru, 5. hafta</div><h3>Gauss kernelini σ&#x27;dan türetme</h3>
+<p class="q">σ = 1 için 3×3 Gauss kerneli G(x, y) = exp(−(x² + y²) / (2σ²)) ile kuruluyor ve toplamı 1 olacak biçimde normalize ediliyor. Merkez ağırlığı yaklaşık kaçtır? (e^−0,5 = 0,607; e^−1 = 0,368)</p>
+<button class="opt">A) 0,159</button><button class="opt">B) 0,111</button><button class="opt">C) 0,25</button><button class="opt" data-ok>D) 0,204</button><button class="opt">E) 1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 0,204</b>
+Merkez: e^0 = 1
+4 kenar komşu: e^−0,5 = 0,607
+4 köşe: e^−1 = 0,368
+Toplam = 1 + 4 × 0,607 + 4 × 0,368 = 4,9
+Merkez ağırlığı = 1 / 4,9 = 0,204</div><div class="tip">Tuzak: 0,159 = 1/(2π) sürekli formülün katsayısıdır; 3×3 kernelde toplam 1 olmaz. 0,25 ise 1/16&#x27;lık [1 2 1; 2 4 2; 1 2 1] kernelinin merkezidir.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">10. soru, 6. hafta</div><h3>2×2 görüntünün DFT&#x27;si</h3>
+<p class="q">Aşağıdaki görüntü için F(u, v) = ΣΣ f(x, y) · e^(−j2π(ux/2 + vy/2)). x satır, y sütun numarasıdır. F(0, 0) ve F(1, 0) kaçtır?
+[   1    2 ]
+[   3    4 ]</p>
+<button class="opt">A) F(0,0) = 10, F(1,0) = −2</button><button class="opt" data-ok>B) F(0,0) = 10, F(1,0) = −4</button><button class="opt">C) F(0,0) = 10, F(1,0) = 0</button><button class="opt">D) F(0,0) = 1, F(1,0) = 3</button><button class="opt">E) F(0,0) = 2,5, F(1,0) = −4</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) F(0,0) = 10, F(1,0) = −4</b>
+2 noktada üstel terim yalnızca +1 veya −1 olur.
+F(0,0) = 1 + 2 + 3 + 4 = 10 (bütün piksellerin toplamı)
+F(1,0) = (1 + 2) − (3 + 4) = −4 (üst satır − alt satır)
+Diğerleri: F(0,1) = (1 + 3) − (2 + 4) = −2, F(1,1) = 1 − 2 − 3 + 4 = 0</div><div class="tip">Tuzak: F(0,0) DC bileşenidir. Ortalama parlaklık F(0,0) / (M·N) = 10 / 4 = 2,5&#x27;tir; ikisini karıştırma.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">11. soru, 6. hafta</div><h3>Genlik ve faz</h3>
+<p class="q">f = [1, 2, 3, 4] dizisinin 4 noktalı DFT&#x27;sinde F(1) = −2 + 2j bulunuyor. Genlik ve faz kaçtır?</p>
+<button class="opt">A) 0 ve 135°</button><button class="opt">B) 2,83 ve −45°</button><button class="opt" data-ok>C) 2,83 ve 135°</button><button class="opt">D) 4 ve 45°</button><button class="opt">E) 8 ve 135°</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 2,83 ve 135°</b>
+F(1) = 1 + 2(−j) + 3(−1) + 4(j) = −2 + 2j
+Genlik = √((−2)² + 2²) = √8 = 2,83
+arctan(2 / −2) = −45° verir, ama nokta 2. bölgededir (gerçel −, sanal +).
+Faz = 180° − 45° = 135°</div><div class="tip">Tuzak: Hesap makinesi arctan için −45° verir. Gerçel kısım negatifse 180° ekle.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">12. soru, 6. hafta</div><h3>Piksellerden MSE ve PSNR</h3>
+<p class="q">8 bitlik iki 2×2 görüntü için MSE ve PSNR kaçtır? (log10(65025 / 6) = 4,035)
+I = [ 100  110 ; 120  130 ]
+K = [ 102  108 ; 124  130 ]</p>
+<button class="opt">A) MSE = 6, PSNR = 4,03 dB</button><button class="opt">B) MSE = 24, PSNR = 34,33 dB</button><button class="opt">C) MSE = 2, PSNR = 45,12 dB</button><button class="opt">D) MSE = 6, PSNR = 80,7 dB</button><button class="opt" data-ok>E) MSE = 6, PSNR = 40,35 dB</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) MSE = 6, PSNR = 40,35 dB</b>
+Farklar: −2, 2, −4, 0
+Kareler: 4, 4, 16, 0 → toplam 24
+MSE = 24 / 4 = 6
+PSNR = 10 · log10(255² / 6) = 10 × 4,035 = 40,35 dB</div><div class="tip">Tuzak: 24 bulan, piksel sayısına bölmeyi unutmuştur. 40 dB üstü yüksek benzerlik demektir.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">13. soru, 6. hafta</div><h3>SSIM hesabı</h3>
+<p class="q">SSIM = [(2μxμy + C1)(2σxy + C2)] / [(μx² + μy² + C1)(σx² + σy² + C2)] veriliyor. μx = μy = 100, σx² = σy² = 100, σxy = 80, C1 = 6,5 ve C2 = 58,5 için SSIM kaçtır?</p>
+<button class="opt" data-ok>A) 0,85</button><button class="opt">B) 0,92</button><button class="opt">C) 0,8</button><button class="opt">D) 1</button><button class="opt">E) 0,72</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 0,85</b>
+Ortalamalar eşit olduğu için ilk çarpan 1&#x27;dir.
+İkinci çarpan = (2 × 80 + 58,5) / (100 + 100 + 58,5) = 218,5 / 258,5 = 0,845
+SSIM = 1 × 0,845 ≈ 0,85</div><div class="tip">Tuzak: 0,8 bulan C2&#x27;yi unutmuştur. Parlaklık aynı olsa da yapı farkı (σxy) SSIM&#x27;i 1&#x27;in altına indirir.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">14. soru, 6. hafta</div><h3>Homomorfik filtrelemenin mantığı</h3>
+<p class="q">f = i · r modelinde bir noktada aydınlatma i = 100, yansıma r = 0,5. Logaritma alındıktan sonra aydınlatma (düşük frekans) 0,5 ile, yansıma (yüksek frekans) 2 ile çarpılıyor. İkisinin tam ayrıldığı varsayılırsa çıkış kaçtır?</p>
+<button class="opt">A) 25</button><button class="opt">B) 100</button><button class="opt">C) 5</button><button class="opt">D) 50</button><button class="opt" data-ok>E) 2,5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 2,5</b>
+ln f = ln i + ln r
+Filtreden sonra: 0,5 · ln i + 2 · ln r
+Üs alınınca: i^0,5 · r² = 10 × 0,25 = 2,5</div><div class="tip">Tuzak: Logaritma çarpımı toplama çevirir; bu yüzden katsayılar sonuçta üs olur. 50, filtresiz görüntü değeridir.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">15. soru, 7. hafta</div><h3>Sobel ile gradyan büyüklüğü ve yönü</h3>
+<p class="q">Sobel maskeleri Gx = [−1 0 1; −2 0 2; −1 0 1], Gy = [−1 −2 −1; 0 0 0; 1 2 1] pencereyle aynı konumda çarpılıyor. Gradyan büyüklüğü √(Gx² + Gy²) ve yönü kaçtır?
+[  10   10   10 ]
+[  10   12   15 ]
+[  10   20   30 ]</p>
+<button class="opt">A) 50 ve 37°</button><button class="opt" data-ok>B) 50 ve 53°</button><button class="opt">C) 35 ve 53°</button><button class="opt">D) 10 ve 45°</button><button class="opt">E) 70 ve 53°</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 50 ve 53°</b>
+Gx = (10 + 2×15 + 30) − (10 + 2×10 + 10) = 70 − 40 = 30
+Gy = (10 + 2×20 + 30) − (10 + 2×10 + 10) = 80 − 40 = 40
+Büyüklük = √(900 + 1600) = 50
+Yön = arctan(40 / 30) = 53°</div><div class="tip">Tuzak: 70, |Gx| + |Gy| yaklaşık formülünün sonucudur; soruda hangisi istendiğine bak. 37° ise oranı ters (Gx / Gy) alınca çıkar.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">16. soru, 7. hafta</div><h3>Prewitt ile kenar kuvveti</h3>
+<p class="q">Aynı pencerede Prewitt maskeleri Gx = [−1 0 1; −1 0 1; −1 0 1] ve Gy = [−1 −1 −1; 0 0 0; 1 1 1] kullanılırsa |Gx| + |Gy| kaç olur?
+[  10   10   10 ]
+[  10   12   15 ]
+[  10   20   30 ]</p>
+<button class="opt">A) 25</button><button class="opt">B) 70</button><button class="opt">C) 5</button><button class="opt" data-ok>D) 55</button><button class="opt">E) 39</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 55</b>
+Gx = (10 + 15 + 30) − (10 + 10 + 10) = 25
+Gy = (10 + 20 + 30) − (10 + 10 + 10) = 30
+|Gx| + |Gy| = 55</div><div class="tip">Tuzak: Prewitt&#x27;te orta satır ve sütunun ağırlığı 1, Sobel&#x27;de 2&#x27;dir. 70 bulan Sobel uygulamıştır.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">17. soru, 7. hafta</div><h3>Laplas ile keskinleştirme ve işaret kuralı</h3>
+<p class="q">Merkez piksel 120, dört komşusu 100. Laplas maskesinin merkezi +4, komşuları −1. Keskinleştirilmiş piksel kaçtır?</p>
+<button class="opt">A) 120</button><button class="opt">B) 140</button><button class="opt">C) 40</button><button class="opt">D) 80</button><button class="opt" data-ok>E) 200</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 200</b>
+Laplas = 4 × 120 − (100 + 100 + 100 + 100) = 80
+Merkez pozitif olduğu için sonuç EKLENİR: 120 + 80 = 200</div><div class="tip">Tuzak: Merkezi −4 olan maske −80 verir; o zaman ÇIKARILIR: 120 − (−80) = 200. İki yol da aynı sonucu vermelidir. 40 bulan işareti karıştırmıştır.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">18. soru, 8. hafta</div><h3>Merkeze uzaklık ve ideal filtre</h3>
+<p class="q">256 × 256 boyutlu, merkeze alınmış spektrumda (u, v) = (158, 168) noktası için D kaçtır? Kesim D0 = 45 olan ideal alçak geçiren filtrede H kaç olur?</p>
+<button class="opt">A) D = 45, H = 1</button><button class="opt" data-ok>B) D = 50, H = 0</button><button class="opt">C) D = 50, H = 1</button><button class="opt">D) D = 230,6, H = 0</button><button class="opt">E) D = 70, H = 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) D = 50, H = 0</b>
+Merkez (128, 128)
+D = √((158 − 128)² + (168 − 128)²) = √(900 + 1600) = 50
+İdeal LPF: D ≤ D0 ise 1, değilse 0. 50 &gt; 45 → H = 0</div><div class="tip">Tuzak: Uzaklık köşeye değil merkeze göre ölçülür. Aynı noktada ideal yüksek geçiren filtre 1 verir.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">19. soru, 8. hafta</div><h3>Butterworth yüksek geçiren</h3>
+<p class="q">D0 = 40 ve n = 2 olan Butterworth yüksek geçiren filtrede D = 20 için H kaçtır?</p>
+<button class="opt">A) 0,941</button><button class="opt">B) 0,2</button><button class="opt">C) 0,5</button><button class="opt">D) 0,8</button><button class="opt" data-ok>E) 0,059</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 0,059</b>
+H = 1 / (1 + (D0 / D)^(2n))
+= 1 / (1 + (40 / 20)^4) = 1 / (1 + 16) = 1 / 17 = 0,059</div><div class="tip">Tuzak: 0,941 alçak geçirenin değeridir (1 − 0,059). 0,2 bulan üs olarak 2n yerine n kullanmıştır.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">20. soru, 8. hafta</div><h3>Gauss filtre çifti</h3>
+<p class="q">Gauss alçak geçiren filtre H = exp(−D² / (2 · D0²)). D = D0 noktasında alçak ve yüksek geçiren değerleri nedir? (e^−0,5 = 0,607)</p>
+<button class="opt">A) LPF 0,393; HPF 0,607</button><button class="opt">B) LPF 0,5; HPF 0,5</button><button class="opt">C) LPF 0,368; HPF 0,632</button><button class="opt" data-ok>D) LPF 0,607; HPF 0,393</button><button class="opt">E) LPF 1; HPF 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) LPF 0,607; HPF 0,393</b>
+D = D0 → H = e^(−1/2) = 0,607
+HPF = 1 − LPF = 0,393</div><div class="tip">Tuzak: D = D0 noktasında 0,5 veren filtre Butterworth&#x27;tur, Gauss değil.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">21. soru, 8. hafta</div><h3>RGB → YUV: U ve V</h3>
+<p class="q">U = −0,147R − 0,289G + 0,436B ve V = 0,615R − 0,515G − 0,100B veriliyor. RGB = (100, 150, 200) için U ve V kaçtır?</p>
+<button class="opt">A) U = 72,5; V = −20</button><button class="opt" data-ok>B) U = 29,15; V = −35,75</button><button class="opt">C) U = 140,75; V = 29,15</button><button class="opt">D) U = −29,15; V = 35,75</button><button class="opt">E) U = 29,15; V = 35,75</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) U = 29,15; V = −35,75</b>
+U = −14,7 − 43,35 + 87,2 = 29,15
+V = 61,5 − 77,25 − 20 = −35,75
+(Y = 29,9 + 88,05 + 22,8 = 140,75)</div><div class="tip">Tuzak: Eksi işaretli katsayıları atlama. V negatif olabilir: renk kırmızıdan uzak, maviye yakındır.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">22. soru, 8. hafta</div><h3>YUV → RGB geri dönüşüm</h3>
+<p class="q">B = Y + 2,032U ve R = Y + 1,140V veriliyor. Y = 140,75, U = 29,15, V = −35,75 için R ve B yaklaşık kaçtır?</p>
+<button class="opt" data-ok>A) R = 100, B = 200</button><button class="opt">B) R = 200, B = 100</button><button class="opt">C) R = 181,5, B = 200</button><button class="opt">D) R = 105, B = 170</button><button class="opt">E) R = 100, B = 81,5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) R = 100, B = 200</b>
+R = 140,75 + 1,140 × (−35,75) = 140,75 − 40,76 = 99,99 ≈ 100
+B = 140,75 + 2,032 × 29,15 = 140,75 + 59,23 = 199,98 ≈ 200</div><div class="tip">Tuzak: 181,5 bulan V&#x27;nin eksi işaretini atlamıştır. Tam 100 ve 200 çıkmaması katsayıların yuvarlanmasındandır.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">23. soru, 9. hafta</div><h3>Hareket bulanıklığı (bozulma modeli)</h3>
+<p class="q">f = [0, 0, 90, 0, 0] satırı h = [1/3, 1/3, 1/3] ile bulanıklaşıyor ve merkez piksele +6 gürültü ekleniyor. g = h * f + η satırı nedir?</p>
+<button class="opt" data-ok>A) [0, 30, 36, 30, 0]</button><button class="opt">B) [30, 30, 36, 30, 30]</button><button class="opt">C) [0, 32, 32, 32, 0]</button><button class="opt">D) [0, 30, 30, 30, 0]</button><button class="opt">E) [0, 0, 96, 0, 0]</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) [0, 30, 36, 30, 0]</b>
+h * f: 90 değeri kendisine ve iki komşusuna eşit dağılır: [0, 30, 30, 30, 0]
+Gürültü eklenir: [0, 30, 36, 30, 0]</div><div class="tip">Tuzak: Gürültü bulanıklıktan SONRA eklenir (g = h * f + η). Önce eklenseydi [0, 32, 32, 32, 0] çıkardı.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">24. soru, 9. hafta</div><h3>Ters filtrede gürültü büyümesi</h3>
+<p class="q">Bir frekansta F = 100, H = 0,1 ve gürültü N = 2. G = H · F + N gözleniyor. Ters filtre F̂ = G / H kaç verir?</p>
+<button class="opt">A) 20</button><button class="opt">B) 1,2</button><button class="opt" data-ok>C) 120</button><button class="opt">D) 102</button><button class="opt">E) 100</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 120</b>
+G = 0,1 × 100 + 2 = 12
+F̂ = 12 / 0,1 = 120
+Hata = N / H = 2 / 0,1 = 20</div><div class="tip">Tuzak: Gürültü yalnızca 2 iken hata 20 oldu. H küçüldükçe gürültü büyür; ters filtrenin temel sorunu budur.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">25. soru, 9. hafta</div><h3>Wiener filtresi</h3>
+<p class="q">F̂ = [H* / (|H|² + K)] · G. Bir frekansta H = 0,5 (gerçel), K = 0,05, G = 60. F̂ kaçtır? K = 0 olsaydı kaç olurdu?</p>
+<button class="opt">A) 100; K = 0 için 60</button><button class="opt">B) 54,5; K = 0 için 120</button><button class="opt">C) 120; K = 0 için 100</button><button class="opt" data-ok>D) 100; K = 0 için 120</button><button class="opt">E) 30; K = 0 için 120</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 100; K = 0 için 120</b>
+|H|² + K = 0,25 + 0,05 = 0,30
+F̂ = 0,5 / 0,30 × 60 = 100
+K = 0 → 0,5 / 0,25 × 60 = 120 = G / H (ters filtre)</div><div class="tip">Tuzak: K = 0 iken Wiener, ters filtreye dönüşür. 54,5 bulan paydada |H|² yerine H kullanmıştır.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">26. soru, 9. hafta</div><h3>H = 0 olan frekans</h3>
+<p class="q">Bozulma fonksiyonu bir frekansta H = 0, gözlem G = 5. K = 0,01 için ters filtre ve Wiener filtresi ne verir?</p>
+<button class="opt">A) Ters filtre 0, Wiener 500</button><button class="opt" data-ok>B) Ters filtre tanımsız, Wiener 0</button><button class="opt">C) İkisi de tanımsız</button><button class="opt">D) Ters filtre 5, Wiener 0</button><button class="opt">E) İkisi de 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) Ters filtre tanımsız, Wiener 0</b>
+Ters filtre: G / H = 5 / 0 → tanımsız (sonsuz)
+Wiener: 0 / (0 + 0,01) × 5 = 0</div><div class="tip">Tuzak: H = 0 ise o frekanstaki bilgi kaybolmuştur, iki filtre de geri getiremez. Wiener yalnızca kararlı kalır.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">27. soru, 9. hafta</div><h3>Tikhonov (kısıtlı en küçük kareler)</h3>
+<p class="q">F̂ = [H* / (|H|² + γ|P|²)] · G. Bir frekansta H = 0,6 (gerçel), P = −4 (Laplas), γ = 0,0025 ve G = 40. F̂ kaçtır?</p>
+<button class="opt">A) 171,43</button><button class="opt">B) 66,67</button><button class="opt">C) 24</button><button class="opt">D) 100</button><button class="opt" data-ok>E) 60</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 60</b>
+|H|² = 0,36
+γ|P|² = 0,0025 × 16 = 0,04
+Payda = 0,36 + 0,04 = 0,40
+F̂ = 0,6 / 0,40 × 40 = 60</div><div class="tip">Tuzak: 66,67 ters filtrenin sonucudur (40 / 0,6; γ = 0). Wiener&#x27;deki sabit K&#x27;nin yerini burada γ|P|² alır: P yüksek frekansta büyüdüğü için ceza orada artar.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">28. soru, 9. hafta</div><h3>Richardson-Lucy: bir iterasyon</h3>
+<p class="q">h = [0,25  0,5  0,25] ve başlangıç tahmini her yerde 20. Bir pikselin sol komşusunda, kendisinde ve sağ komşusunda gözlem g = 10, 20, 40. f_yeni = f · [h ⋆ (g / (h * f))] ile bu pikselin yeni değeri kaçtır?</p>
+<button class="opt" data-ok>A) 22,5</button><button class="opt">B) 20</button><button class="opt">C) 17,5</button><button class="opt">D) 40</button><button class="opt">E) 23,33</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 22,5</b>
+Tahmin sabit olduğu için h * f = 20
+Oranlar g / 20: 0,5; 1; 2
+Düzeltme = 0,25 × 0,5 + 0,5 × 1 + 0,25 × 2 = 1,125
+f_yeni = 20 × 1,125 = 22,5</div><div class="tip">Tuzak: Düzeltme çarpımsaldır, toplanmaz. 20 bulan yalnızca pikselin kendi oranına (1) bakmıştır. h simetrik olduğu için çevrilmiş hâli de aynıdır.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">29. soru, 10. hafta</div><h3>Açma adım adım</h3>
+<p class="q">A = 0 1 1 1 0 1 0 1 1 satırına merkezli [1 1 1] yapısal elemanıyla açma uygulanıyor (dışarısı 0). Sonuç nedir?</p>
+<button class="opt">A) 0 1 1 1 0 1 0 1 1</button><button class="opt" data-ok>B) 0 1 1 1 0 0 0 0 0</button><button class="opt">C) 0 1 1 1 1 1 1 1 1</button><button class="opt">D) 1 1 1 1 1 1 1 1 1</button><button class="opt">E) 0 0 1 0 0 0 0 0 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 0 1 1 1 0 0 0 0 0</b>
+Açma = önce aşındırma, sonra genişleme.
+Aşındırma: 0 0 1 0 0 0 0 0 0 (yalnızca üçlü bloğun ortası kalır)
+Genişleme: 0 1 1 1 0 0 0 0 0</div><div class="tip">Tuzak: 3 piksellik blok aynen döndü; yapısal elemandan küçük olan 1 ve 2 piksellik parçalar silindi. İkinci şık yalnızca aşındırmadır.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">30. soru, 10. hafta</div><h3>Kapama adım adım</h3>
+<p class="q">A = 0 1 1 0 1 1 0 0 0 satırına merkezli [1 1 1] ile kapama uygulanıyor (dışarısı 0). Sonuç nedir?</p>
+<button class="opt">A) 0 0 0 0 0 0 0 0 0</button><button class="opt">B) 0 0 1 1 1 0 0 0 0</button><button class="opt">C) 1 1 1 1 1 1 1 0 0</button><button class="opt">D) 0 1 1 0 1 1 0 0 0</button><button class="opt" data-ok>E) 0 1 1 1 1 1 0 0 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 0 1 1 1 1 1 0 0 0</b>
+Kapama = önce genişleme, sonra aşındırma.
+Genişleme: 1 1 1 1 1 1 1 0 0
+Aşındırma: 0 1 1 1 1 1 0 0 0</div><div class="tip">Tuzak: Aradaki 1 piksellik boşluk doldu, dış sınır değişmedi. Aynı satıra açma uygulansaydı her şey silinirdi.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">31. soru, 10. hafta</div><h3>Sınır çıkarma ve gradyan</h3>
+<p class="q">Büyük bir siyah görüntünün ortasında 3 × 4 piksellik dolu bir dikdörtgen var. 3×3 dolu yapısal elemanla iç sınır A − (A ⊖ B) ve gradyan (A ⊕ B) − (A ⊖ B) kaçar piksel içerir?</p>
+<button class="opt">A) İç sınır 2, gradyan 28</button><button class="opt">B) İç sınır 10, gradyan 30</button><button class="opt" data-ok>C) İç sınır 10, gradyan 28</button><button class="opt">D) İç sınır 12, gradyan 30</button><button class="opt">E) İç sınır 10, gradyan 18</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) İç sınır 10, gradyan 28</b>
+A = 3 × 4 = 12 piksel
+Aşındırma her kenardan 1 piksel alır: 1 × 2 = 2
+Genişleme her kenara 1 piksel ekler: 5 × 6 = 30
+İç sınır = 12 − 2 = 10
+Gradyan = 30 − 2 = 28</div><div class="tip">Tuzak: 18, dış sınırdır: (A ⊕ B) − A = 30 − 12. Gradyan iç ve dış sınırın toplamıdır: 10 + 18 = 28.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">32. soru, 10. hafta</div><h3>Gri seviyede Top-Hat</h3>
+<p class="q">f = 10, 12, 14, 50, 18, 20, 22 satırına 3 piksellik düz yapısal elemanla Top-Hat (f − açma) uygulanıyor. 50 değerindeki pikselin sonucu kaçtır?</p>
+<button class="opt">A) 36</button><button class="opt" data-ok>B) 32</button><button class="opt">C) 18</button><button class="opt">D) 40</button><button class="opt">E) 50</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 32</b>
+Gri seviyede aşındırma = penceredeki en küçük, genişleme = en büyük değer.
+Aşındırma: 10, 10, 12, 14, 18, 18, 20
+Genişleme (açma sonucu): 10, 12, 14, 18, 18, 20, 20
+Top-Hat = 50 − 18 = 32</div><div class="tip">Tuzak: Açma, yavaş artan arka planı tahmin eder; Top-Hat onu çıkarıp parlak küçük ayrıntıyı bırakır. 18, açmanın kendisidir.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">33. soru, 10. hafta</div><h3>Aşındırma ve genişleme dualitesi</h3>
+<p class="q">A = 0 1 1 1 1 0 (dışarısı 0), B merkezli [1 1 1]. Dualiteye göre (A ⊖ B)ᶜ = Aᶜ ⊕ B̂. Bu ifadenin sonucu nedir?</p>
+<button class="opt" data-ok>A) 1 1 0 0 1 1</button><button class="opt">B) 1 1 1 1 1 1</button><button class="opt">C) 1 0 0 0 0 1</button><button class="opt">D) 0 1 1 1 1 0</button><button class="opt">E) 0 0 1 1 0 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 1 1 0 0 1 1</b>
+Sol taraf: A ⊖ B = 0 0 1 1 0 0, tümleyeni 1 1 0 0 1 1
+Sağ taraf: Aᶜ = 1 0 0 0 0 1 (dışarısı 1); genişletince 1 1 0 0 1 1
+İki taraf eşit.</div><div class="tip">Tuzak: Nesneyi aşındırmak, arka planı genişletmektir. B̂, B&#x27;nin yansımasıdır; B simetrikse B̂ = B. 0 0 1 1 0 0 bulan tümleyen almayı unutmuştur.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">34. soru, 11. hafta</div><h3>Ardışık kare farkı</h3>
+<p class="q">İki ardışık karenin aynı 6 pikseli:
+I1 = 100, 50, 200, 80, 120, 60
+I2 = 130, 55, 150, 80, 95, 62
+|I2 − I1| ≥ 25 ise piksel hareketli sayılıyor. Kaç piksel hareketlidir?</p>
+<button class="opt">A) 4</button><button class="opt">B) 5</button><button class="opt" data-ok>C) 3</button><button class="opt">D) 2</button><button class="opt">E) 1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 3</b>
+Mutlak farklar: 30, 5, 50, 0, 25, 2
+25 ve üstü: 30, 50, 25 → 3 piksel</div><div class="tip">Tuzak: Mutlak değer alınmazsa −50 ve −25 kaçar ve 1 bulunur; 8 bitlik (uint8) çıkarmada negatif sonuç 0&#x27;a kırpıldığı için bu hata kodda da sık görülür. 2 bulan ≥ yerine &gt; kullanmıştır.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">35. soru, 11. hafta</div><h3>RGB → CMYK</h3>
+<p class="q">K = 1 − max(R&#x27;, G&#x27;, B&#x27;) ve C = (1 − R&#x27; − K) / (1 − K) veriliyor (R&#x27; = R/255). RGB = (51, 102, 204) için K ve C kaçtır?</p>
+<button class="opt" data-ok>A) K = 0,2; C = 0,75</button><button class="opt">B) K = 0,8; C = 0,2</button><button class="opt">C) K = 0,8; C = 0,75</button><button class="opt">D) K = 0,2; C = 0,5</button><button class="opt">E) K = 0,2; C = 0,8</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) K = 0,2; C = 0,75</b>
+R&#x27; = 0,2; G&#x27; = 0,4; B&#x27; = 0,8
+K = 1 − 0,8 = 0,2
+C = (1 − 0,2 − 0,2) / (1 − 0,2) = 0,6 / 0,8 = 0,75</div><div class="tip">Tuzak: 0,8 yalnızca CMY modelindeki C = 1 − R&#x27; değeridir. 0,5 ise M bileşenidir.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">36. soru, 12. hafta</div><h3>Maskelerden IoU ve Dice</h3>
+<p class="q">Tahmin (A) ve referans (B) maskeleri için IoU ve Dice kaçtır?
+A:
+[   1    1    1    0 ]
+[   1    1    1    0 ]
+[   0    0    0    0 ]
+[   0    0    0    0 ]
+B:
+[   0    1    1    1 ]
+[   0    1    1    1 ]
+[   0    0    1    1 ]
+[   0    0    0    0 ]</p>
+<button class="opt">A) IoU = 0,4; Dice = 0,29</button><button class="opt">B) IoU = 0,67; Dice = 0,8</button><button class="opt" data-ok>C) IoU = 0,4; Dice = 0,57</button><button class="opt">D) IoU = 0,57; Dice = 0,4</button><button class="opt">E) IoU = 0,29; Dice = 0,57</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) IoU = 0,4; Dice = 0,57</b>
+|A| = 6, |B| = 8, |A ∩ B| = 4
+|A ∪ B| = 6 + 8 − 4 = 10
+IoU = 4 / 10 = 0,4
+Dice = 2 × 4 / (6 + 8) = 8 / 14 = 0,57</div><div class="tip">Tuzak: 0,29 bulan birleşim yerine |A| + |B| = 14 kullanmıştır. Dice her zaman IoU&#x27;dan büyük veya ona eşittir.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">37. soru, 12. hafta</div><h3>IoU&#x27;dan Dice&#x27;a geçiş</h3>
+<p class="q">Bir bölütlemenin IoU değeri 0,6. Dice katsayısı kaçtır?</p>
+<button class="opt">A) 0,8</button><button class="opt">B) 0,3</button><button class="opt" data-ok>C) 0,75</button><button class="opt">D) 0,6</button><button class="opt">E) 0,43</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 0,75</b>
+Dice = 2 · IoU / (1 + IoU) = 1,2 / 1,6 = 0,75
+Kontrol: kesişim 6, birleşim 10 → |A| + |B| = 16 → Dice = 12 / 16 = 0,75</div><div class="tip">Tuzak: 0,43 ters yönün formülüdür: IoU = Dice / (2 − Dice).</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">38. soru, 13. hafta</div><h3>Karışıklık matrisinden metrikler</h3>
+<p class="q">TP = 40, FP = 10, FN = 20, TN = 30. Precision, Recall ve F1 kaçtır?</p>
+<button class="opt">A) P = 0,67; R = 0,8; F1 = 0,73</button><button class="opt" data-ok>B) P = 0,8; R = 0,67; F1 = 0,73</button><button class="opt">C) P = 0,8; R = 0,67; F1 = 0,7</button><button class="opt">D) P = 0,57; R = 0,67; F1 = 0,62</button><button class="opt">E) P = 0,8; R = 0,75; F1 = 0,77</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) P = 0,8; R = 0,67; F1 = 0,73</b>
+Precision = 40 / (40 + 10) = 0,8
+Recall = 40 / (40 + 20) = 0,67
+F1 = 2 × 0,8 × 0,667 / (0,8 + 0,667) = 0,73
+Ek: Accuracy = 70 / 100 = 0,7; Specificity = 30 / (30 + 10) = 0,75</div><div class="tip">Tuzak: 0,7 Accuracy&#x27;dir, F1 değil. Precision&#x27;da payda &#x27;tahmin edilen pozitifler&#x27;, Recall&#x27;da &#x27;gerçek pozitifler&#x27;dir.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">39. soru, 13. hafta</div><h3>Dengesiz veride Accuracy tuzağı</h3>
+<p class="q">1000 görüntünün 10&#x27;unda nesne var. Model hepsine &#x27;nesne yok&#x27; diyor. Accuracy ve Recall kaçtır?</p>
+<button class="opt">A) Accuracy %90, Recall %10</button><button class="opt" data-ok>B) Accuracy %99, Recall %0</button><button class="opt">C) Accuracy %99, Recall %99</button><button class="opt">D) Accuracy %1, Recall %0</button><button class="opt">E) Accuracy %0, Recall %99</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) Accuracy %99, Recall %0</b>
+TP = 0, FN = 10, TN = 990, FP = 0
+Accuracy = 990 / 1000 = %99
+Recall = 0 / 10 = %0</div><div class="tip">Tuzak: Yüksek Accuracy, dengesiz veride modelin işe yaradığını göstermez; Recall ve F1&#x27;e bak.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">40. soru, 13. hafta</div><h3>Sınırlayıcı kutularda IoU</h3>
+<p class="q">Sol üst ve sağ alt köşeleriyle verilen iki kutu: A = (0, 0)-(10, 10), B = (5, 5)-(15, 15). IoU kaçtır?</p>
+<button class="opt">A) 0,5</button><button class="opt">B) 0,25</button><button class="opt">C) 0,33</button><button class="opt">D) 0,125</button><button class="opt" data-ok>E) 0,14</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 0,14</b>
+Kesişim (5, 5)-(10, 10): 5 × 5 = 25
+Alanlar 100 ve 100
+Birleşim = 100 + 100 − 25 = 175
+IoU = 25 / 175 = 0,14</div><div class="tip">Tuzak: 0,125 bulan birleşimden kesişimi çıkarmamıştır (25 / 200). IoU 0,5 eşiğinin altında olduğu için bu tespit genellikle yanlış sayılır.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">41. soru, 13. hafta</div><h3>Non-Maximum Suppression</h3>
+<p class="q">Aynı sınıftan üç kutu: A (güven 0,9), B (0,8), C (0,7). IoU(A, B) = 0,6; IoU(A, C) = 0,2; IoU(B, C) = 0,55. IoU eşiği 0,5 ile NMS sonunda hangi kutular kalır?</p>
+<button class="opt">A) A ve B</button><button class="opt">B) Yalnızca A</button><button class="opt" data-ok>C) A ve C</button><button class="opt">D) B ve C</button><button class="opt">E) A, B ve C</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) A ve C</b>
+1) En yüksek güvenli A seçilir.
+2) IoU(A, B) = 0,6 &gt; 0,5 → B silinir. IoU(A, C) = 0,2 → C kalır.
+3) Kalanlardan C seçilir. B silindiği için IoU(B, C)&#x27;ye artık bakılmaz.
+Sonuç: A ve C</div><div class="tip">Tuzak: Silinen kutu başka kutuyu silemez. &#x27;Yalnızca A&#x27; diyen, B&#x27;nin C&#x27;yi de sildiğini varsaymıştır.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">42. soru, 13. hafta</div><h3>ReLU ve max pooling</h3>
+<p class="q">Özellik haritasına önce ReLU, sonra 2×2 (adım 2) max pooling uygulanıyor. Çıktı nedir?
+[  -3    5    2   -1 ]
+[   4   -2    0    7 ]
+[   1   -6    3    2 ]
+[  -4    8   -5    6 ]</p>
+<button class="opt" data-ok>A) [5 7; 8 6]</button><button class="opt">B) [1 2; 0 2]</button><button class="opt">C) [5 7; 8 3]</button><button class="opt">D) [4 7; 1 6]</button><button class="opt">E) [5 2; 8 6]</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) [5 7; 8 6]</b>
+ReLU negatifleri 0 yapar:
+[   0    5    2    0 ]
+[   4    0    0    7 ]
+[   1    0    3    2 ]
+[   0    8    0    6 ]
+Her 2×2 bloğun en büyüğü:
+sol üst 5, sağ üst 7, sol alt 8, sağ alt 6</div><div class="tip">Tuzak: Boyut 4×4&#x27;ten 2×2&#x27;ye iner. Pooling&#x27;in öğrenilen parametresi yoktur.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">43. soru, 13. hafta</div><h3>Evrişim katmanının çıktı boyutu</h3>
+<p class="q">32 × 32 girişe 4 × 4 filtre, dolgu (P) 1 ve adım (S) 2 ile uygulanıyor. Çıktının bir kenarı kaç olur? Formül: (W − F + 2P) / S + 1</p>
+<button class="opt">A) 30</button><button class="opt">B) 17</button><button class="opt" data-ok>C) 16</button><button class="opt">D) 15</button><button class="opt">E) 31</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 16</b>
+(32 − 4 + 2 × 1) / 2 + 1 = 30 / 2 + 1 = 16</div><div class="tip">Tuzak: 15 bulan sondaki +1&#x27;i unutmuştur. Dolgu ve adım 1 olmasaydı (P = 0, S = 1) crop kuralı geçerli olurdu: W − F + 1.</div></details>
+</article>
+</main><script>
+const K="gi-uygulama-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),n=document.getElementById("n");
+let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const stat=()=>{const v=Object.values(s);n.textContent=`Çözülen ${v.length}/${C.length}, doğru ${v.filter(x=>x[1]).length}`};
+const paint=(c,i)=>{const b=[...c.querySelectorAll(".opt")],r=s[i];b.forEach((x,k)=>{x.disabled=!!r;x.classList.toggle("ok",!!r&&"ok" in x.dataset);x.classList.toggle("no",!!r&&k===r[0]&&!r[1])});c.querySelector("details").open=!!r};
+C.forEach((c,i)=>{c.querySelectorAll(".opt").forEach((b,k)=>b.onclick=()=>{s[i]=[k,"ok" in b.dataset?1:0];save();paint(c,i);stat()});paint(c,i)});
+const filt=()=>C.forEach((c,i)=>c.hidden=w.value==="x"?!(s[i]&&!s[i][1]):!!w.value&&c.dataset.w!==w.value);
+w.onchange=filt;document.getElementById("reset").onclick=()=>{C.forEach((c,i)=>{if(!c.hidden){delete s[i];paint(c,i)}});save();stat()};
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));stat();
+</script></body></html>
