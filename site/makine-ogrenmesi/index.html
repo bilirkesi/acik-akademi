@@ -316,17 +316,20 @@ const V={
 },
 "Soru bankası"(){
   const s=$("select",{"aria-label":"Hafta"},$("option",{value:"0",textContent:"Tüm haftalar"}),...WEEKS.map((w,i)=>$("option",{value:i+1,textContent:`${i+1}. ${w[0]}`})),$("option",{value:"w",textContent:"Yanlışlarım"})),info=$("span",{className:"mut"}),box=$("div");
-  let list=[],k=0,ok=0;
-  const show=()=>{box.textContent="";if(!list.length){box.append(card("Bu listede soru yok."));return}if(k>=list.length){box.append(card($("h2",{textContent:SOLVED?`Bitti: ${list.length} soru`:`Bitti: ${ok}/${list.length} doğru`}),$("button",{className:"pri",textContent:"Yeniden başlat",onclick:start})));return}
-    const q=list[k];box.append(qcard(q,`Soru ${k+1}/${list.length}, ${q[0]}. hafta`,true,(r,c)=>{if(r!==null)mark(q,r);if(r)ok++;stat();const b=$("button",{className:"pri",textContent:"Sonraki soru",onclick:()=>{k++;show()}});c.append($("p",{},b));b.focus()}))};
+  let list=[],cs=[],k=0,ok=0;const btn=(t,d,p)=>$("button",{className:p?"pri":"",textContent:t,onclick:()=>{k+=d;show()}});
+  const show=()=>{box.textContent="";if(!list.length){box.append(card("Bu listede soru yok."));return}if(k>=list.length){box.append(card($("h2",{textContent:SOLVED?`Bitti: ${list.length} soru`:`Bitti: ${ok}/${list.length} doğru`}),$("button",{className:"pri",textContent:"Yeniden başlat",onclick:start})),$("div",{className:"row"},btn("← Önceki soru",-1)));return}
+    /* kartlar saklanır: geri dönünce işaretlenen şık ve çözüm durur, puan yeniden sayılmaz */
+    if(!cs[k]){const q=list[k],row=$("div",{className:"row"},k?btn("← Önceki soru",-1):"");cs[k]=$("div",{},qcard(q,`Soru ${k+1}/${list.length}, ${q[0]}. hafta`,true,r=>{if(r!==null)mark(q,r);if(r)ok++;stat();const b=btn("Sonraki soru",1,true);row.append(b);b.focus({preventScroll:true})}),row)}
+    box.append(cs[k]);cs[k].querySelector(".pri")?.focus({preventScroll:true})};
   const stat=()=>info.textContent=`Çözülen ${Object.keys(st.done).length}/${Q.length}, tekrar bekleyen yanlış ${st.wrong.length}`;
-  const start=()=>{list=shuf(s.value==="w"?st.wrong.map(i=>Q[i]).filter(Boolean):Q.filter(q=>s.value==="0"||q[0]==s.value));k=ok=0;stat();show()};
+  const start=()=>{list=shuf(s.value==="w"?st.wrong.map(i=>Q[i]).filter(Boolean):Q.filter(q=>s.value==="0"||q[0]==s.value));cs=[];k=ok=0;stat();show()};
   s.onchange=start;main.append($("div",{className:"row"},s,info),box);start();
 },
 "İşlem soruları"(){
-  const names=Object.keys(G),s=$("select",{"aria-label":"İşlem türü"},$("option",{value:"",textContent:"Karışık"}),...names.map(n=>$("option",{value:n,textContent:n}))),info=$("span",{className:"mut",textContent:"Her seferinde yeni sayılar üretilir."}),box=$("div");let n=0,ok=0;
-  const show=()=>{box.textContent="";const t=s.value||pick(names),q=G[t]();box.append(qcard(q,`${t}, ${q[0]}. hafta`,true,(r,c)=>{if(r!==null){n++;if(r)ok++;info.textContent=`Bu oturum: ${ok}/${n} doğru`}const b=$("button",{className:"pri",textContent:"Yeni soru",onclick:show});c.append($("p",{},b));b.focus()}))};
-  s.onchange=show;main.append($("div",{className:"row"},s,info),box);show();
+  const names=Object.keys(G),s=$("select",{"aria-label":"İşlem türü"},$("option",{value:"",textContent:"Karışık"}),...names.map(n=>$("option",{value:n,textContent:n}))),info=$("span",{className:"mut",textContent:"Her seferinde yeni sayılar üretilir."}),box=$("div");let n=0,ok=0,cs=[],k=0;const btn=(t,d,p)=>$("button",{className:p?"pri":"",textContent:t,onclick:()=>{k+=d;show()}});
+  const show=()=>{box.textContent="";if(!cs[k]){const t=s.value||pick(names),q=G[t](),row=$("div",{className:"row"},k?btn("← Önceki soru",-1):"");cs[k]=$("div",{},qcard(q,`${t}, ${q[0]}. hafta`,true,r=>{if(r!==null){n++;if(r)ok++;info.textContent=`Bu oturum: ${ok}/${n} doğru`}const b=btn("Yeni soru",1,true);row.append(b);b.focus({preventScroll:true})}),row)}
+    box.append(cs[k]);const b=cs[k].querySelector(".pri");if(b){b.textContent=k<cs.length-1?"Sonraki soru":"Yeni soru";b.focus({preventScroll:true})}};
+  s.onchange=()=>{cs=[];k=0;show()};main.append($("div",{className:"row"},s,info),box);show();
 },
 "Deneme"(){
   const box=$("div");
