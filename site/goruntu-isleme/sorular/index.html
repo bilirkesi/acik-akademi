@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Görüntü işleme için öncelikli sorular, cevapları ve ilgili ders videosu anları.">
+<title>Görüntü İşleme: öncelikli sorular</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--tip:#7a5200;--tipbg:#fdf3dc;--must:#fff0d6;--mustln:#d97706;--badge:#9a3412}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--tip:#f0c667;--tipbg:#392e17;--must:#33260f;--mustln:#f59e0b;--badge:#9a3412}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.25rem;margin:1.6em 0 .3em}h3{font-size:1.05rem;margin:.3em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:anywhere}
+.must{background:var(--must);border:2px solid var(--mustln);border-left-width:8px}.must h3{font-size:1.2rem}.must .q{font-size:1.08rem;font-weight:700}.must .mut{color:var(--ink)}.badge{display:inline-block;background:var(--badge);color:#fff;font-weight:700;font-size:.85rem;border-radius:999px;padding:3px 12px;margin-bottom:8px}.card.done{opacity:.6}.mut{color:var(--mut);font-size:.92rem}.q{font-weight:600}.a{white-space:pre-line;margin:8px 0}
+summary,label{cursor:pointer}summary{color:var(--acc);font-weight:600;padding:4px 0}label{display:inline-block;margin-top:8px}a{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+@media print{.must,.badge{print-color-adjust:exact;-webkit-print-color-adjust:exact}.row,label,summary{display:none}body{background:#fff;color:#000}.card{break-inside:avoid}.card.done{opacity:1}}
+</style></head><body><main>
+<h1>Görüntü İşleme: öncelikli sorular</h1>
+<p class="mut">13 haftadan 52 soru ve cevabı. Renkli kartlar önce çalışılacak sorulardır. Öncelik sırası tahmindir. Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a></p>
+<div class="row"><select id="w" aria-label="Hafta"><option value="">Tüm haftalar</option><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option><option value="5">5. hafta</option><option value="6">6. hafta</option><option value="7">7. hafta</option><option value="8">8. hafta</option><option value="9">9. hafta</option><option value="10">10. hafta</option><option value="11">11. hafta</option><option value="12">12. hafta</option><option value="13">13. hafta</option></select>
+<button id="hide" aria-pressed="false">Öğrendiklerimi gizle</button><button id="all">Tüm cevapları aç</button><span id="n" class="mut"></span></div>
+<section><h2>1. Mutlaka çalışılacak sorular (15)</h2>
+<p class="mut">Çıkma olasılığı yüksek görülen konular, önem sırasına göre.</p>
+<article class="card must" data-w="5" data-k="5-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">1. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=1340s" target="_blank" rel="noopener">00:22:20</a> – <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=1352s" target="_blank" rel="noopener">00:22:32</a></div>
+<h3>3×3 Konvolüsyon Sayısal Hesaplaması</h3>
+<p class="q">3×3 kernel K = [[-1, -1, -1], [-2, 10, -2], [-1, -1, -1]] ile 3×3 görüntü parçası F = [[50, 75, 77], [48, 70, 83], [51, 68, 85]] arasındaki konvolüsyon sonucu merkez pikselin (70) yeni değerini adım adım hesaplayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">Konvolüsyon formülü g(x,y) = Σ Σ k(i,j) · f(x−i, y−j) gereği kernel 180° döndürülüp (bu kernel simetrik olduğundan 180° dönmüş hali de aynıdır) görüntü parçası ile eleman bazında (Hadamard) çarpılıp toplanır:
+g(x,y) = (−1×50) + (−1×75) + (−1×77) + (−2×48) + (10×70) + (−2×83) + (−1×51) + (−1×68) + (−1×85)
+= −50 − 75 − 77 − 96 + 700 − 166 − 51 − 68 − 85 = 700 − 668 = 32.
+Merkez pikselin yeni değeri 32 olur.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="7" data-k="7-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">2. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=2727s" target="_blank" rel="noopener">00:45:27</a>, <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=2855s" target="_blank" rel="noopener">00:47:35</a> ve <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=2897s" target="_blank" rel="noopener">00:48:17</a></div>
+<h3>RGB&#x27;den HSV Renk Uzayına Sayısal Dönüşüm</h3>
+<p class="q">RGB = (120, 200, 80) değerine sahip bir pikselin HSV (Hue, Saturation, Value) bileşenlerini adım adım hesaplayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">1) 255&#x27;e bölerek normalize et: R&#x27; = 120/255 ≈ 0.47, G&#x27; = 200/255 ≈ 0.78, B&#x27; = 80/255 ≈ 0.31.
+2) Cmax = max(0.47, 0.78, 0.31) = 0.78 (G kanalı), Cmin = 0.31, Δ = Cmax − Cmin = 0.78 − 0.31 = 0.47.
+3) Parlaklık: V = Cmax = 0.78.
+4) Doygunluk: S = Δ / Cmax = 0.47 / 0.78 ≈ 0.60 (Cmax = 0 ise S = 0).
+5) Renk Tonu Açısı (H): Cmax = G&#x27; olduğundan +2 formülü kullanılır: H = 60° × [((B&#x27; − R&#x27;) / Δ) + 2] = 60° × [((0.31 − 0.47) / 0.47) + 2] = 60° × (−0.3404 + 2) ≈ 99.6° → 100°. (Not: Cmax=R&#x27; için +0, Cmax=G&#x27; için +2, Cmax=B&#x27; için +4 eklenir; sonuç negatifse +360° eklenir.)</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="5" data-k="5-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">3. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=2555s" target="_blank" rel="noopener">00:42:35</a> – <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=2566s" target="_blank" rel="noopener">00:42:46</a></div>
+<h3>Medyan ve Ortalama (Mean) Filtre Sayısal Uygulaması</h3>
+<p class="q">3×3 pencere [[101, 69, 0], [56, 255, 87], [123, 96, 157]] için merkezdeki tuz gürültülü pikselin (255) Medyan (Ortanca) filtre sonrası yeni değerini bulunuz. Pencere 10 elemanlı olup bir adet daha 255 eklenseydi medyan ne olurdu?</p>
+<details><summary>Cevabı göster</summary><div class="a">1) 9 değer küçükten büyüğe sıralanır: 0, 56, 69, 87, [96], 101, 123, 157, 255. Ortadaki (5. sıradaki) eleman 96 olduğundan 255 yerine 96 yazılır.
+2) 10 elemanlı (çift sayılı) olsaydı sıralı dizi: 0, 56, 69, 87, [96, 101], 123, 157, 255, 255 olurdu. Ortadaki 5. ve 6. elemanların ortalaması alınır: (96 + 101) / 2 = 98.5 → 99.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="3" data-k="3-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">4. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=2295s" target="_blank" rel="noopener">00:38:15</a> – <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=2340s" target="_blank" rel="noopener">00:39:00</a> ve <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=2560s" target="_blank" rel="noopener">00:42:40</a> – <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=2615s" target="_blank" rel="noopener">00:43:35</a></div>
+<h3>Negatif Görüntü Dönüşümü ve 8-Bit Sayısal Uygulama</h3>
+<p class="q">8-bit gri seviyeli bir görüntüde yoğunluk değeri 160 (veya 150) olan bir piksele negatif dönüşüm uygulanırsa yeni piksel değeri kaç olur? Aynı işlem 7-bit ve 6-bit görüntülerde hangi maksimum değerden çıkarılarak yapılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Negatif dönüşüm formülü s = (L − 1) − r&#x27;dir.
+• 8-bit görüntüde L = 256 olduğundan L − 1 = 255 kullanılır: r = 160 için s = 255 − 160 = 95 (256&#x27;dan çıkarıp 96 bulmak hatadır!). r = 150 için s = 255 − 150 = 105.
+• 7-bit görüntüde L = 128 olduğundan 127&#x27;den çıkarılır (s = 127 − r).
+• 6-bit görüntüde L = 64 olduğundan 63&#x27;ten çıkarılır (s = 63 − r).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="3" data-k="3-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">5. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=462s" target="_blank" rel="noopener">00:07:42</a> ve <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=993s" target="_blank" rel="noopener">00:16:33</a></div>
+<h3>Logaritmik Dönüşümün Koyu Görüntüleri Aydınlatması</h3>
+<p class="q">Logaritmik dönüşümün (s = c · log(1 + r)) görüntü tonları üzerindeki temel etkisi nedir ve hangi tür görüntülerde/uygulamalarda tercih edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Logaritmik dönüşüm düşük yoğunluklu (koyu) ton aralığını genişleterek karanlık bölgelerdeki detayları görünür hale getirir (görüntüyü aydınlatır), yüksek yoğunluklu (parlak) bölgeleri ise sıkıştırarak aşırı patlamasını önler. Düşük ışıklı karanlık görüntülerde ve dinamik aralığı çok geniş olan Fourier spektrumunun görselleştirilmesinde yaygın kullanılır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="3" data-k="3-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">6. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=2868s" target="_blank" rel="noopener">00:47:48</a> – <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=2938s" target="_blank" rel="noopener">00:48:58</a></div>
+<h3>Otsu Otomatik Eşikleme Yöntemi</h3>
+<p class="q">Otsu yöntemi görüntü işlemede ne işe yarar ve en iyi eşik değerini (T) hangi istatistiksel kritere göre seçer?</p>
+<details><summary>Cevabı göster</summary><div class="a">Otsu yöntemi, bir görüntü için manuel deneme yapmadan otomatik eşik (threshold) değeri belirleyen algoritmadır. Görüntüyü T eşiğine göre arka plan ([0, T]) ve nesne ([T+1, L−1]) olmak üzere iki sınıfa ayırır; sınıf olasılıkları ve sınıf ortalamalarını hesaplayarak iki sınıf arasındaki varyansı (between-class variance) maksimize eden en iyi T eşik değerini seçer.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="3" data-k="3-4">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">7. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=343s" target="_blank" rel="noopener">00:05:43</a> – <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=435s" target="_blank" rel="noopener">00:07:15</a></div>
+<h3>Doğrusal Yoğunluk Dönüşümü (s = a·r + b) Uygulaması</h3>
+<p class="q">s = a·r + b doğrusal noktasal dönüşümünde &#x27;a&#x27; ve &#x27;b&#x27; parametrelerinin görevleri nelerdir? Piksel değerleri 80 ve 100 olan iki nokta a = 1,2 ve a = 0,8 ile çarpıldığında kontrast nasıl değişir?</p>
+<details><summary>Cevabı göster</summary><div class="a">&#x27;a&#x27; kontrast katsayısı, &#x27;b&#x27; ise parlaklık kaydırma sabitidir. a &gt; 1 kontrastı artırır, 0 &lt; a &lt; 1 kontrastı azaltır; b &gt; 0 görüntüyü aydınlatır, b &lt; 0 görüntüyü karartır.
+Örnek (başlangıç farkı = 100 − 80 = 20):
+• a = 1,2 için: 80×1,2 = 96 ve 100×1,2 = 120 → yeni fark = 24 (kontrast arttı).
+• a = 0,8 için: 80×0,8 = 64 ve 100×0,8 = 80 → yeni fark = 16 (kontrast azaldı).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="1" data-k="1-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">8. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=JZ4CoNHWoNo&amp;t=2525s" target="_blank" rel="noopener">00:42:05</a> – <a href="https://www.youtube.com/watch?v=JZ4CoNHWoNo&amp;t=2574s" target="_blank" rel="noopener">00:42:54</a></div>
+<h3>Bit Derinliğine Göre Nicemleme (Kuantalama) Değer Aralıkları</h3>
+<p class="q">1-bit, 2-bit, 3-bit, 4-bit, 5-bit, 6-bit, 7-bit, 8-bit ve 16-bit gri seviyeli görüntülerin ifade edebileceği seviye sayıları ve piksel değer aralıkları nelerdir? 24-bit ve 48-bit görüntüler neyi ifade eder?</p>
+<details><summary>Cevabı göster</summary><div class="a">Genel kural: k bit → 2^k seviye, aralık [0, 2^k − 1].
+• 1-bit: 2 seviye (0–1, siyah-beyaz/binary)
+• 2-bit: 4 seviye (0–3) | 3-bit: 8 seviye (0–7) | 4-bit: 16 seviye (0–15)
+• 5-bit: 32 seviye (0–31) | 6-bit: 64 seviye (0–63) | 7-bit: 128 seviye (0–127)
+• 8-bit: 256 seviye (0–255, standart gri seviye) | 16-bit: 65.536 seviye (0–65.535)
+• 24-bit: 3 kanal × 8-bit standart RGB renkli görüntü | 48-bit: 3 kanal × 16-bit yüksek dinamik aralıklı RGB görüntü.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="1" data-k="1-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">9. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=JZ4CoNHWoNo&amp;t=1743s" target="_blank" rel="noopener">00:29:03</a> – <a href="https://www.youtube.com/watch?v=JZ4CoNHWoNo&amp;t=1839s" target="_blank" rel="noopener">00:30:39</a></div>
+<h3>CCD ve CMOS Görüntü Sensörlerinin Karşılaştırılması</h3>
+<p class="q">CCD ve CMOS görüntü sensörlerini çalışma mimarisi, gürültü/duyarlılık, hız, güç tüketimi, maliyet ve kullanım alanları açısından karşılaştırınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">• CCD (Charge-Coupled Device): Fotonların oluşturduğu elektrik yükünü pikseller boyunca kaydırarak tek veya az sayıda okuma çıkışına taşır. Avantajları: daha düşük gürültü ve yüksek duyarlılık. Dezavantajları: daha yavaş ve maliyeti yüksek. Kullanım: astronomi, tıbbi görüntüleme ve hassas bilimsel kameralar.
+• CMOS (Complementary Metal-Oxide-Semiconductor): Her pikselde yerel transistör ile okuma yapar ve ADC/işlem blokları entegre edilebilir. Avantajları: yüksek hız, düşük enerji tüketimi ve düşük maliyet. Kullanım: akıllı telefonlar, otomotiv, güvenlik, bilgisayar ve endüstriyel kameralar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="2" data-k="2-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">10. soru, 2. hafta, videoda <a href="https://www.youtube.com/watch?v=ZJ426hfA3WM&amp;t=544s" target="_blank" rel="noopener">00:09:04</a> – <a href="https://www.youtube.com/watch?v=ZJ426hfA3WM&amp;t=608s" target="_blank" rel="noopener">00:10:08</a></div>
+<h3>Bit Derinliğine Göre Yoğunluk Seviyesi (L) ve Aralık (0 ile L−1) Hesabı</h3>
+<p class="q">k bitlik gri seviyeli bir görüntüde toplam yoğunluk seviyesi sayısı (L) ve piksel değer aralığı nasıl hesaplanır? 3-bit ve 8-bit görüntüler için L ve (L−1) değerlerini yazınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">k bitlik bir görüntüde toplam yoğunluk seviyesi sayısı L = 2^k, yoğunluk değer aralığı ise [0, L−1] şeklindedir.
+• 8-bit görüntüde: L = 2^8 = 256 seviye, değer aralığı [0, 255] (L−1 = 255).
+• 3-bit görüntüde: L = 2^3 = 8 seviye, değer aralığı [0, 7] (L−1 = 7).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="5" data-k="5-3">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">11. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=1735s" target="_blank" rel="noopener">00:28:55</a> – <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=1762s" target="_blank" rel="noopener">00:29:22</a></div>
+<h3>Konvolüsyonda Kernelin 180° Döndürülme Nedeni (Hadamard Çarpımı)</h3>
+<p class="q">Görüntü işlemede konvolüsyon hesaplanırken çekirdek (kernel) matrisi neden 180° döndürülür?</p>
+<details><summary>Cevabı göster</summary><div class="a">Konvolüsyon tanımındaki ters indisli çarpım (f(x−i, y−j) · k(i,j)) her seferinde çapraz koordinat eşleştirmesi gerektirir ve işlem karmaşıklığı yaratır. Kerneli önceden 180° döndürmek, aynı konumdaki elemanların doğrudan birebir çarpılıp toplanmasını (Hadamard çarpımı) sağlayarak hem elle hem bilgisayarda hesaplamayı hızlandırır ve kolaylaştırır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="9" data-k="9-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">12. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=snxaWwTKH-U&amp;t=1585s" target="_blank" rel="noopener">00:26:25</a> ve <a href="https://www.youtube.com/watch?v=snxaWwTKH-U&amp;t=1654s" target="_blank" rel="noopener">00:27:34</a></div>
+<h3>Wiener Filtreleme ve Temel Motivasyonu</h3>
+<p class="q">Wiener filtresini klasik ters (inverse) filtreden ayıran en temel özellik nedir? Wiener filtresi görüntü restorasyonunda hangi iki etki arasında denge kurar?</p>
+<details><summary>Cevabı göster</summary><div class="a">Klasik ters filtreleme yalnızca bulanıklık/bozulma modelini (PSF) doğrudan tersine çevirmeye çalışır ve ortamda gürültü varsa gürültüyü aşırı büyüterek kararsız sonuç üretir. Wiener filtresi ise bozulma etkisi ile gürültü etkisini birlikte dikkate alan istatistiksel (MMSE — en küçük ortalama kare hata) bir yaklaşımdır; detay/bulanıklık geri kazanımı ile gürültü büyümesinin kontrol altında tutulması arasında dengeli ve kararlı bir restorasyon sağlar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="9" data-k="9-2">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">13. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=snxaWwTKH-U&amp;t=768s" target="_blank" rel="noopener">00:12:48</a></div>
+<h3>Hızlı Değişim – Kenar – Gürültü İlişkisi</h3>
+<p class="q">Frekans uzayında &#x27;yüksek frekans bileşenlerinin tamamı gürültüdür&#x27; yargısı neden yanlıştır? Bu durum alçak geçiren ve yüksek geçiren filtre seçimini nasıl etkiler?</p>
+<details><summary>Cevabı göster</summary><div class="a">Yüksek frekans bileşenleri ani yoğunluk geçişlerini (hızlı değişimleri) temsil eder; bunlar gürültü olabileceği gibi görüntünün gerçek kenarları, köşeleri ve ince detayları da olabilir. Bu yüzden her hızlı değişim gürültü değildir. Alçak geçiren filtre gürültüyü bastırırken gerçek kenarları da yumuşatır; yüksek geçiren filtre ise kenarları keskinleştirirken yüksek frekanslı gürültüyü de büyütür.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="10" data-k="10-5">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">14. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=WYOW5G08X7s&amp;t=1139s" target="_blank" rel="noopener">00:18:59</a></div>
+<h3>İkili Matris Üzerinde Yapısal Eleman Gezdirme (Birleşim ve Kesişim Uygulaması)</h3>
+<p class="q">İkili bir matris üzerinde 1×3&#x27;lük [1, 1, 1] yapısal elemanı gezdirildiğinde birleşim (genişleme) ve kesişim (aşındırma) kuralları sonuç matrisini nasıl belirler? Sınır pikselleri için ne yapılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Yapısal elemanın merkezi her geçerli piksel üzerine getirilir. Birleşim (genişleme) kuralında yapısal elemanın 1&#x27;leri ile görüntüdeki 1&#x27;ler arasında en az 1 ortak örtüşme varsa çıkış 1, hiç yoksa 0 yazılır. Kesişim (aşındırma) kuralında ise yapısal elemanın tüm 1&#x27;leri görüntüdeki 1&#x27;lerle tam örtüşüyorsa (3&#x27;te 3) çıkış 1, aksi halde 0 yazılır. Dışarı taşan sınır satır/sütunları işlemek için zero padding (sıfır doldurma) uygulanır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card must" data-w="8" data-k="8-1">
+<div class="badge">★ Mutlaka çalış</div>
+<div class="mut">15. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=Ff07u73r6ZU&amp;t=2535s" target="_blank" rel="noopener">00:42:15</a>, <a href="https://www.youtube.com/watch?v=Ff07u73r6ZU&amp;t=2623s" target="_blank" rel="noopener">00:43:43</a> ve <a href="https://www.youtube.com/watch?v=Ff07u73r6ZU&amp;t=2728s" target="_blank" rel="noopener">00:45:28</a></div>
+<h3>RGB ↔ YUV Renk Uzayı Matris Dönüşümü</h3>
+<p class="q">YUV renk uzayının tıbbi, uydu, askeri görüntülerde ve video sıkıştırmada yaygın tercih edilme sebebi nedir? Verilen bir RGB=(100, 150, 200) pikselinin dönüşüm matrisi ile YUV&#x27;ye çevrilme mantığını açıklayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">YUV uzayı görüntüyü parlaklık (Y — Luminance) ve renk farkı bileşenlerine (U, V — Chrominance) ayırır. Görüntü kalitesini en çok bozan dış etken aydınlatma/parlaklık olduğundan parlaklığı renkten ayırmak hayatidir. Dönüşüm, 3×3 dönüşüm matrisinin [R; G; B] sütun vektörü ile çarpılmasıyla yapılır (satır × sütun çarpımı). Örnekte R=100, G=150, B=200 için Y = 0.299(100) + 0.587(150) + 0.114(200) = 140.75 ve U ≈ 29.05 elde edilir; ters matris çarpımı ile yeniden (100, 150, ≈200) RGB değerlerine geri dönülür.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article></section>
+<section><h2>2. Diğer önemli konular (37)</h2>
+<p class="mut">Haftaya göre sıralı.</p>
+<article class="card" data-w="1" data-k="1-3">
+<div class="mut">16. soru, 1. hafta, videoda <a href="https://www.youtube.com/watch?v=JZ4CoNHWoNo&amp;t=1154s" target="_blank" rel="noopener">00:19:14</a> ve <a href="https://www.youtube.com/watch?v=JZ4CoNHWoNo&amp;t=1215s" target="_blank" rel="noopener">00:20:15</a></div>
+<h3>İnsan Görme Sistemi: Retinada Ters Görüntü ve Beyne Elektrik Sinyali İletimi</h3>
+<p class="q">İnsan gözünde görüntü retinada nasıl oluşur, beyne hangi formda iletilir ve retinadaki iki ana fotoreseptör hücresinin (koni ve çubuk) görev farkı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Kornea ve mercekten kırılan ışık retinada TERS çevrilmiş bir görüntü oluşturur. Retinadaki fotoreseptörler bu ışık enerjisini ELEKTRİK SİNYALİNE dönüştürüp optik sinirle beyne iletir; beyin sinyali işleyerek görüntüyü düz ve anlamlı hale getirir.
+• Koniler (Cones): Parlak ışıkta çalışır, renkli görüşü sağlar ve görme merkezinde (fovea) yoğunlaşmıştır.
+• Çubuklar (Rods): Düşük ışık koşullarında ve çevresel görüşte görev yapar, retinanın geneline dağılmıştır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="2" data-k="2-2">
+<div class="mut">17. soru, 2. hafta, videoda <a href="https://www.youtube.com/watch?v=ZJ426hfA3WM&amp;t=515s" target="_blank" rel="noopener">00:08:35</a> – <a href="https://www.youtube.com/watch?v=ZJ426hfA3WM&amp;t=535s" target="_blank" rel="noopener">00:08:55</a></div>
+<h3>Histogram Eksenlerinin Anlamı ve Piksel Sayısı Vurgusu</h3>
+<p class="q">Dijital bir görüntünün histogram grafiğinde X ve Y eksenleri neyi temsil eder? Normalize edilmiş histogram nasıl elde edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Standart (frekans) histogramda X ekseni olası yoğunluk/parlaklık değerlerini (8-bit için 0–255), Y ekseni ise o yoğunluk değerine sahip toplam piksel sayısını (h(r_k) = n_k) gösterir. Normalize histogramda ise her seviyedeki piksel sayısı görüntüdeki toplam piksel sayısına (N) bölünür: p(r_k) = n_k / N; böylece değerler [0, 1] aralığına taşınır ve tüm olasılıkların toplamı 1 olur.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="2" data-k="2-3">
+<div class="mut">18. soru, 2. hafta, videoda <a href="https://www.youtube.com/watch?v=ZJ426hfA3WM&amp;t=715s" target="_blank" rel="noopener">00:11:55</a> – <a href="https://www.youtube.com/watch?v=ZJ426hfA3WM&amp;t=740s" target="_blank" rel="noopener">00:12:20</a> ve <a href="https://www.youtube.com/watch?v=ZJ426hfA3WM&amp;t=2224s" target="_blank" rel="noopener">00:37:04</a></div>
+<h3>Renkli Histogramlarda Kanal Baskınlığı ve Renk Kayması</h3>
+<p class="q">RGB renkli bir görüntünün kanal bazlı histogramları incelendiğinde beyaz dengesi (White Balance) sorunu ve renk kayması nasıl anlaşılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Nötr (beyaz/gri) bölgelerde ideal olarak R, G ve B kanallarının histogram seviyeleri birbirine yakın olmalıdır. Kanallardan biri diğerlerinden belirgin biçimde sağa kaymış veya baskınsa renk kayması ve beyaz dengesi sorunu vardır: R kanalı baskınsa görüntü sıcak/kızılımsı, B kanalı baskınsa soğuk/mavimsi tona kayar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="3" data-k="3-5">
+<div class="mut">19. soru, 3. hafta, videoda <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=1501s" target="_blank" rel="noopener">00:25:01</a> ve <a href="https://www.youtube.com/watch?v=C_5bRaBB-a8&amp;t=1900s" target="_blank" rel="noopener">00:31:40</a></div>
+<h3>Global Kontrast Artırımının Riski ve Histogram Eşitlemenin Gürültüyü Yayması</h3>
+<p class="q">Global kontrast artırımı ve klasik histogram eşitlemenin başlıca sakıncaları nelerdir? Bu sakıncaları gidermek için hangi yaklaşımlar kullanılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Global kontrast artırımı tüm görüntüye aynı işlemi uyguladığı için zaten parlak olan bölgeleri doyurup (clipping) karanlık bölgeleri bozarak detay kaybına yol açabilir; çözüm olarak parçalı doğrusal dönüşüm veya bölgesel/adaptif kontrast (CLAHE) kullanılır. Klasik histogram eşitleme ise arka plandaki gürültüyü de güçlendirip bütün görüntüye yayar, doğal parlaklık algısını bozabilir ve renkli görüntülerde RGB kanallarına ayrı uygulanırsa renk kaymasına neden olur.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-1">
+<div class="mut">20. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=_vSFtqJtQ8E&amp;t=2400s" target="_blank" rel="noopener">00:40:00</a> – <a href="https://www.youtube.com/watch?v=_vSFtqJtQ8E&amp;t=2680s" target="_blank" rel="noopener">00:44:40</a></div>
+<h3>Görüntüde Uzaklık Ölçümleri (Öklid, City-Block/Manhattan, Chessboard, Hamming)</h3>
+<p class="q">p = (1, 2) ve q = (4, 6) koordinatlarındaki iki piksel arasındaki Öklid (De), City-Block/Manhattan (D4) ve Chessboard/Satranç Tahtası (D8) uzaklıklarını hesaplayınız. Hamming mesafesi hangi veri tipinde ve nasıl hesaplanır?</p>
+<details><summary>Cevabı göster</summary><div class="a">• Öklid (De) = √((1 − 4)² + (2 − 6)²) = √(9 + 16) = √25 = 5.
+• City-Block / Manhattan (D4) = |1 − 4| + |2 − 6| = 3 + 4 = 7.
+• Chessboard / Chebyshev (D8) = max(|1 − 4|, |2 − 6|) = max(3, 4) = 4.
+• Hamming Mesafesi: Yalnızca ikili (binary) diziler veya ikili görüntüler arasında geçerlidir; aynı konumdaki birbirinden farklı bit/piksel sayılarının toplamıdır (ör. 10110 ile 10011 arasındaki Hamming mesafesi 2&#x27;dir).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-2">
+<div class="mut">21. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=_vSFtqJtQ8E&amp;t=188s" target="_blank" rel="noopener">00:03:08</a> ve <a href="https://www.youtube.com/watch?v=_vSFtqJtQ8E&amp;t=403s" target="_blank" rel="noopener">00:06:43</a></div>
+<h3>4-Komşuluk (N4), 8-Komşuluk (N8), m-Komşuluk (Nm) ve Piksel İlişkileri Terminolojisi</h3>
+<p class="q">Bir p(x, y) pikselinin N4 (4-komşuluk) ve N8 (8-komşuluk) kümelerini koordinatlarıyla yazınız. N4 ile N8 piksellerinin merkez piksele Öklid uzaklıkları kaçtır ve m-komşuluk (Nm) neden tanımlanmıştır?</p>
+<details><summary>Cevabı göster</summary><div class="a">• N4(p) = {(x−1, y), (x+1, y), (x, y−1), (x, y+1)} — üst, alt, sol, sağ piksellerdir; merkeze Öklid uzaklıkları 1&#x27;dir.
+• N8(p) = N4(p) ∪ ND(p); burada çapraz (diyagonal) komşular ND(p) = {(x−1, y−1), (x−1, y+1), (x+1, y−1), (x+1, y+1)} olup merkeze Öklid uzaklıkları √(1²+1²) = √2 ≈ 1,41&#x27;dir.
+• m-komşuluk (Nm): 4-komşuluk ile 8-komşuluk arasındaki belirsizliği gidermek ve özellikle segmentasyon/bağlı bileşen analizinde yanlış çapraz bağlantıları önlemek amacıyla tanımlanmıştır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-3">
+<div class="mut">22. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=_vSFtqJtQ8E&amp;t=1968s" target="_blank" rel="noopener">00:32:48</a> ve <a href="https://www.youtube.com/watch?v=_vSFtqJtQ8E&amp;t=2391s" target="_blank" rel="noopener">00:39:51</a></div>
+<h3>Sınır (Boundary) Kavramı, Sınır Pikseli Kuralı ve Hayati Önemi</h3>
+<p class="q">Bir pikselin bir bölgenin &#x27;sınır pikseli&#x27; sayılabilmesi için sağlaması gereken temel koşul nedir? Kapalı sınır, açık sınır, iç sınır ve dış sınır kavramlarını kısaca açıklayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">Sınır pikseli kuralı: Bir pikselin kendisi ilgili bölgeye (nesneye) ait ve komşularından en az biri arka plana (bölge dışına) ait ise o piksel sınır pikselidir.
+• Kapalı sınır: Bölgeyi tamamen çevreleyip başlangıç noktasına geri dönen sınırdır.
+• Açık sınır: Tam kapanmayan, ayrı başlangıç ve bitiş noktasına sahip sınırdır (kenar tespitinde sık görülür).
+• İç sınır: Bölgeye ait en dıştaki sınır pikselleridir.
+• Dış sınır: Bölgenin hemen dış çevresini temsil eden arka plan tarafındaki sınır yapısıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="4" data-k="4-4">
+<div class="mut">23. soru, 4. hafta, videoda <a href="https://www.youtube.com/watch?v=_vSFtqJtQ8E&amp;t=2778s" target="_blank" rel="noopener">00:46:18</a></div>
+<h3>İnce Yapılar, Gürültü ve Ölçek Değişiminde Bağlantılılık Seçimi</h3>
+<p class="q">Gürültü, ince yapılar (damar, lif, ince çizgi) ve ölçek/çözünürlük değişimi piksel ilişkileri ve bağlantılılık analizini nasıl olumsuz etkiler?</p>
+<details><summary>Cevabı göster</summary><div class="a">• Gürültü: Gerçekte bağlantılı olmayan piksellerin bağlı görünmesine, yanlış bağlı bileşen oluşumuna, hatalı segmentasyona ve sınır kopmalarına yol açar.
+• İnce yapılar: Damar veya ince çizgiler 4-bağlantılılıkta kopuk görünebilir ya da yanlış bağlantılılık seçimiyle parçalanabilir (bu yüzden doğru 4/8/m bağlantılılık seçimi kritiktir).
+• Ölçek/çözünürlük: Düşük çözünürlükte iki ayrı nesne birleşmiş gibi görünürken, yüksek çözünürlükte aynı yapı daha ayrıntılı parçalara ayrılır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="5" data-k="5-4">
+<div class="mut">24. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=750s" target="_blank" rel="noopener">00:12:30</a> – <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=775s" target="_blank" rel="noopener">00:12:55</a></div>
+<h3>Uzamsal Konvolüsyon = Frekans Alanında Çarpım (Kritik Cümle)</h3>
+<p class="q">Uzamsal alanda (spatial domain) uygulanan konvolüsyon işlemi, frekans alanında (frequency domain) hangi işleme karşılık gelir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Frekans alanında doğrudan eleman bazında çarpım işlemine karşılık gelir (f * h ⇔ F · H).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="5" data-k="5-5">
+<div class="mut">25. soru, 5. hafta, videoda <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=401s" target="_blank" rel="noopener">00:06:41</a> – <a href="https://www.youtube.com/watch?v=bg7BX1MQ3vE&amp;t=432s" target="_blank" rel="noopener">00:07:12</a></div>
+<h3>İnsan Gözü İçin İyileştirme vs Algoritma İçin İyileştirme</h3>
+<p class="q">Görüntü iyileştirme yalnızca görüntüyü insan gözüne &#x27;daha güzel&#x27; göstermek için mi yapılır? İnsan incelemesi ile bilgisayar algoritması ön işlemesi arasındaki fark nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Hayır; asıl amaç görüntüdeki bilgi içeriğini değiştirmeden yararlı bilgiyi daha görünür ve işlenebilir kılmaktır. İnsan gözüyle incelemede algısal/görsel kalite ön plandayken, bir algoritma (segmentasyon, eşikleme, kenar bulma, sınıflandırma) için yapılan iyileştirmede görüntü göze estetik gelmese bile algoritmanın doğru ayırt edebileceği biçime getirilir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-1">
+<div class="mut">26. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=1353s" target="_blank" rel="noopener">00:22:33</a> – <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=1390s" target="_blank" rel="noopener">00:23:10</a></div>
+<h3>Konvolüsyon Teoremi: Uzamsal Konvolüsyon = Frekans Uzayında Çarpım</h3>
+<p class="q">Uzamsal alandaki konvolüsyon işlemi frekans alanında hangi matematiksel işleme karşılık gelir? Bu özelliğin görüntü işlemede sağladığı temel avantaj nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Uzamsal alandaki konvolüsyon işlemi (f(x,y) * h(x,y)), frekans alanında doğrudan eleman bazında çarpım işlemine (F(u,v) · H(u,v)) karşılık gelir. Bu sayede özellikle büyük boyutlu filtrelerde piksel piksel gezdirilen maliyetli konvolüsyon yerine frekans uzayında çok daha hızlı, güvenilir ve kolay filtrelenmiş çıktılar (ters DFT ile) elde edilebilir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-2">
+<div class="mut">27. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=1083s" target="_blank" rel="noopener">00:18:03</a> ve <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=1429s" target="_blank" rel="noopener">00:23:49</a></div>
+<h3>Merkezleme (fftshift) ve Spektrumun Yorumlanması</h3>
+<p class="q">fftshift uygulanmış bir 2B Fourier spektrumunda merkezdeki parlaklık, kenarlardaki parlaklık ve spektruma dağınık yayılım sırasıyla görüntü hakkında ne söyler?</p>
+<details><summary>Cevabı göster</summary><div class="a">Merkezdeki parlaklık düşük frekansların (yavaş değişim, genel aydınlatma, arka plan veya bulanıklık/blur) baskın olduğunu; merkezden uzak kenar bölgelerdeki parlaklık yüksek frekansların (keskin kenarlar, ince detaylar, hızlı geçişler) yoğun olduğunu; enerji merkezde toplanmayıp tüm spektruma rastgele dağılmışsa görüntüde yüksek frekanslı gürültü bulunduğunu gösterir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-3">
+<div class="mut">28. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=672s" target="_blank" rel="noopener">00:11:12</a> ve <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=858s" target="_blank" rel="noopener">00:14:18</a></div>
+<h3>Ters Dönüşümün (IDFT) Tanımlı Olması ve Faz Bilgisinin Korunması</h3>
+<p class="q">2B Fourier dönüşümünde genlik (magnitude) ve faz (phase) bileşenleri görüntüye ait hangi bilgileri taşır? Faz bilgisinin korunmaması neye yol açar?</p>
+<details><summary>Cevabı göster</summary><div class="a">Genlik spektrumu (|F(u,v)| = √(Re² + Im²)) frekans bileşenlerinin enerji ve yoğunluk bilgisini taşırken; faz spektrumu (φ(u,v) = arctan(Im / Re)) görüntünün yapı ve konum bilgisini taşır. Frekans alanında işlem yapılırken faz bilgisi korunmazsa konum/yapı bilgisi kaybolur ve ters Fourier dönüşümüyle orijinal görüntüye geri dönüldüğünde görüntü tamamen bozulur.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="6" data-k="6-4">
+<div class="mut">29. soru, 6. hafta, videoda <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=2963s" target="_blank" rel="noopener">00:49:23</a> – <a href="https://www.youtube.com/watch?v=Fen6LcrahwI&amp;t=3095s" target="_blank" rel="noopener">00:51:35</a></div>
+<h3>Referans Tabanlı Görüntü Kalitesi Metrikleri: PSNR ve SSIM Farkı</h3>
+<p class="q">Görüntü iyileştirme başarımını ölçen PSNR ve SSIM metriklerini formül/aralık ve algısal doğruluk bakımından karşılaştırınız. Aynı PSNR değerine sahip iki görüntü neden görsel olarak çok farklı kalitede olabilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">PSNR = 10 · log10((L−1)² / MSE) (8-bit için L−1 = 255); 40 dB üzeri yüksek benzerlik, ∞ ise birebir aynılık demektir. Ancak PSNR tüm görüntüdeki genel piksel hatası ortalamasına (MSE) baktığından bölgesel veya yapısal bozulmaları gözden kaçırabilir; bu yüzden aynı PSNR&#x27;a (ör. 26.547 dB) sahip görüntüler insan gözüne çok farklı kalitede görünebilir. SSIM (0 ile 1 arası, 1 = aynı) ise parlaklık, kontrast/varyans ve yapısal değişimi hesaba katarak insan görsel algısına çok daha yakın ölçüm yapar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-2">
+<div class="mut">30. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=1430s" target="_blank" rel="noopener">00:23:50</a> ve <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=1478s" target="_blank" rel="noopener">00:24:38</a></div>
+<h3>Laplas Filtresinin Yönsüz (İzotropik) Olması ve Gauss + Laplas Sırası</h3>
+<p class="q">Laplas (Laplacian) filtresini Sobel ve Prewitt operatörlerinden ayıran en temel özellikler nelerdir? Gürültülü bir görüntüde neden doğrudan Laplas uygulanmamalıdır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Sobel ve Prewitt birinci türev tabanlı ve yönlü (yatay Gx / dikey Gy) operatörlerdir. Laplas ise ikinci türev tabanlı (∇²f = ∂²f/∂x² + ∂²f/∂y²) ve yönden bağımsız (izotropik) bir yüksek geçiren filtredir; tüm yönlerdeki ani değişimleri tek maskeyle yakalar. İkinci türev gürültüye karşı aşırı hassas olduğu için doğrudan uygulanırsa gürültüyü patlatır; bu nedenle önce Gauss filtresi ile gürültü yumuşatılıp ardından Laplas uygulanır (LoG mantığı).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-3">
+<div class="mut">31. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=1875s" target="_blank" rel="noopener">00:31:15</a> ve <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=2244s" target="_blank" rel="noopener">00:37:24</a></div>
+<h3>Görüntü Sınırlarında Filtreleme (Border Handling) Zorunluluğu</h3>
+<p class="q">Uzamsal filtrelemede kenar ve köşe piksellerinde yaşanan sınır taşması problemini çözmek için kullanılan 5 sınır işleme (border handling) yöntemini kısaca karşılaştırınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">1) Crop (Kırpma): Pencerenin dışarı taştığı sınır pikselleri işlenmez; yapay değer üretmez ama görüntü boyutu küçülür (3×3&#x27;te satır/sütundan 2&#x27;şer piksel, yani her kenardan 1 piksel eksilir).
+2) Zero Padding: Dışarı taşan yerlere 0 yazılır; basittir ama ortalama/Gauss&#x27;ta kenarlarda yapay koyulaşma yapar.
+3) Replicate (Sınır Tekrarı): Sınırdaki son piksel dışarı doğru kopyalanır; dengelidir ama düz uzama etkisi yapabilir.
+4) Circular (Dairesel): Karşı kenardaki piksellerden tamamlanır (periyodik varsayım).
+5) Mirror/Symmetric (Aynalama): Sınır boyunca pikseller yansıtılır; doğal görüntülerde en gerçekçi sürekliliği sağlar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="7" data-k="7-4">
+<div class="mut">32. soru, 7. hafta, videoda <a href="https://www.youtube.com/watch?v=OIFAga6diOQ&amp;t=54s" target="_blank" rel="noopener">00:00:54</a></div>
+<h3>Uzamsal Filtrelemenin Görüntü İşlemedeki Yeri</h3>
+<p class="q">Uzamsal filtreler doğrusal (lineer) ve doğrusal olmayan (nonlineer) olarak nasıl sınıflandırılır? Her iki gruba üçer örnek veriniz.</p>
+<details><summary>Cevabı göster</summary><div class="a">Doğrusal (lineer) filtreler yeni piksel değerini komşu piksellerin ağırlıklı doğrusal kombinasyonu (konvolüsyon) ile hesaplar: Ortalama (Mean), Gauss, Alçak Geçiren (LPF), Yüksek Geçiren (HPF / Laplas / Sobel) filtreler. Doğrusal olmayan (nonlineer) filtreler ise sıralama veya mantıksal/geometrik kurallar kullanır: Medyan, Adaptif ve Morfolojik filtreler.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-2">
+<div class="mut">33. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=Ff07u73r6ZU&amp;t=870s" target="_blank" rel="noopener">00:14:30</a> ve <a href="https://www.youtube.com/watch?v=Ff07u73r6ZU&amp;t=895s" target="_blank" rel="noopener">00:14:55</a></div>
+<h3>Butterworth Filtresi Doğru Formülü ve Derece Parametresi (n)</h3>
+<p class="q">Butterworth Alçak Geçiren (LPF) ve Yüksek Geçiren (HPF) filtrelerinin doğru matematiksel formüllerini yazınız ve filtre derecesi (n) arttıkça filtrenin davranışının nasıl değiştiğini açıklayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">Butterworth LPF: H(u,v) = 1 / [1 + (D(u,v) / D0)^(2n)]. Butterworth HPF: H(u,v) = 1 / [1 + (D0 / D(u,v))^(2n)]. Burada D0 kesim frekansı, n filtre derecesidir. Derece n arttıkça (ör. n = 1, 2, 4, 8, 12) geçiş bölgesi daralır, kesim sertleşir ve filtre İdeal filtre davranışına yaklaşır (HPF&#x27;de kenarlar daha da belirginleşir); n küçüldükçe geçiş yumuşayarak Gauss davranışına yaklaşır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="8" data-k="8-3">
+<div class="mut">34. soru, 8. hafta, videoda <a href="https://www.youtube.com/watch?v=Ff07u73r6ZU&amp;t=2248s" target="_blank" rel="noopener">00:37:28</a> ve <a href="https://www.youtube.com/watch?v=Ff07u73r6ZU&amp;t=2299s" target="_blank" rel="noopener">00:38:19</a></div>
+<h3>Görüntü İşlemenin İki Temel Sütunu: Ön İşleme ve Filtre Tasarımı</h3>
+<p class="q">Frekans uzayında alçak geçiren (LPF) ve yüksek geçiren (HPF) filtrelerin temel kullanım amaçları nelerdir ve hangi durumlarda birbirlerinin tersi etki oluştururlar?</p>
+<details><summary>Cevabı göster</summary><div class="a">Low-pass (alçak geçiren) filtreler merkezdeki düşük frekansları koruyup yüksek frekansları bastırarak görüntüyü yumuşatır ve gürültüyü azaltır (çıkıntı/gürültü bastırma). High-pass (yüksek geçiren) filtreler ise merkezi (düşük frekansları) bastırıp dış bölgedeki yüksek frekansları geçirerek kenarları, sınırları ve ince detayları vurgular/keskinleştirir (ancak yüksek frekanslı gürültüyü de artırabilir).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="9" data-k="9-3">
+<div class="mut">35. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=snxaWwTKH-U&amp;t=2475s" target="_blank" rel="noopener">00:41:15</a></div>
+<h3>Düzenleştirme (Regularization) Tekniklerinin Rolü</h3>
+<p class="q">Ters restorasyon problemlerinde düzenleştirme (regularization) neden gereklidir? Tikhonov, Toplam Değişim (TV) ve Dalgacık (Wavelet) yaklaşımlarının farkları nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Gürültülü ve eksik bilgili ters problemlerde yalnızca veriye tam uyan çözümü aramak kararsız ve anlamsız sonuç verir; düzenleştirme çözüme ek kısıtlar getirerek kararlılık/disiplin kazandırır. Tikhonov daha pürüzsüz çözümler üretip gürültüyü bastırır (ancak kenarı zayıflatabilir); Toplam Değişim (TV) kenarları koruyarak restorasyon yapar; Dalgacık (Wavelet) yaklaşımı ise görüntüyü seyrek katsayılarla temsil ederek uzaysal ve frekans bilgisini birlikte kullanır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="9" data-k="9-4">
+<div class="mut">36. soru, 9. hafta, videoda <a href="https://www.youtube.com/watch?v=snxaWwTKH-U&amp;t=2513s" target="_blank" rel="noopener">00:41:53</a></div>
+<h3>Kör Tersinleşim (Blind Deconvolution)</h3>
+<p class="q">Kör tersinleşim (Blind Deconvolution) nedir, neden standart dekonvolüsyondan daha zordur ve çözümünde hangi 3 temel yaklaşım kullanılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Kör tersinleşim, yalnızca gözlenen bozuk görüntünün bilindiği; hem asıl temiz görüntünün hem de bozulma/bulanıklık modelinin (PSF) bilinmediği çift belirsizlik içeren ters problemdir. Standart dekonvolüsyonda PSF bilinirken burada ikisi birden tahmin edilmelidir. Çözüm yaklaşımları:
+1) Alternatif En Küçük Kareler (görüntü ve PSF sırayla güncellenir), 2) Çok Çerçeveli yöntemler (birden fazla gözlemden ek bilgi alınır), 3) İstatistiksel yaklaşımlar (önsel bilgi/prior eklenir).</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="10" data-k="10-1">
+<div class="mut">37. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=WYOW5G08X7s&amp;t=1942s" target="_blank" rel="noopener">00:32:22</a> ve <a href="https://www.youtube.com/watch?v=WYOW5G08X7s&amp;t=1986s" target="_blank" rel="noopener">00:33:06</a></div>
+<h3>Aşındırma (Erosion) İşleminin Amacı ve Çalışma Prensibi</h3>
+<p class="q">Morfolojik aşındırma (erosion) işleminin matematiksel kuralı nedir ve görüntü üzerinde hangi temel amaçlarla kullanılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Aşındırma (A ⊖ B = {z | (B)_z ⊆ A}), yapısal eleman B&#x27;nin görüntü üzerinde dolaştırılması sırasında yalnızca yapısal elemanın tamamen nesne (1&#x27;ler) içinde kaldığı merkez konumların 1 olarak korunması, diğerlerinin 0 yapılması işlemidir. Sonuçta nesne sınırları içeri doğru daralır (küçülür). Temel kullanım amaçları: küçük beyaz parazit/gürültüleri silmek, küçük çıkıntıları temizlemek, ince bağlantıları koparmak ve birbirine değen nesneleri ayırmaktır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="10" data-k="10-2">
+<div class="mut">38. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=WYOW5G08X7s&amp;t=2149s" target="_blank" rel="noopener">00:35:49</a></div>
+<h3>Genişleme (Dilation) İşleminin Motivasyonu ve Çalışma Prensibi</h3>
+<p class="q">Morfolojik genişleme (dilation) işleminin kuralı nedir? Bir görüntü işleme probleminde genişleme hangi motivasyonlarla tercih edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Genişleme (A ⊕ B = {z | (B̂)_z ∩ A ≠ ∅}), yansıtılmış ve ötelenmiş yapısal elemanın görüntüdeki nesne ile en az bir pikselde örtüşmesi (kesişmesi) durumunda merkez konumun 1 yapılması işlemidir. Nesne sınırlarını dışa doğru büyütür. Temel kullanım amaçları: kopuk parçaları birleştirmek, nesne içindeki küçük delikleri/boşlukları kapatmak ve ince yapıları kalınlaştırarak görünürlüğünü artırmaktır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="10" data-k="10-3">
+<div class="mut">39. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=WYOW5G08X7s&amp;t=2318s" target="_blank" rel="noopener">00:38:38</a></div>
+<h3>Bileşik İşlemler: Açma (Opening) ve Kapama (Closing)</h3>
+<p class="q">Morfolojik açma (opening) ve kapama (closing) işlemlerinin uygulama sırasını, formüllerini ve görüntü üzerindeki etkilerini karşılaştırarak açıklayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">Açma (A ○ B = (A ⊖ B) ⊕ B): Önce aşındırma, sonra genişleme uygulanır. Küçük çıkıntıları, ince dış parazitleri temizler ve birbirine ince bağla değen nesneleri ayırırken nesnenin ana boyutunu büyük ölçüde korur. Kapama (A
+• B = (A ⊕ B) ⊖ B): Önce genişleme, sonra aşındırma uygulanır. Nesne içindeki küçük boşlukları/delikleri, ince kırıkları ve dar aralıkları kapatarak parçaları birleştirir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="10" data-k="10-4">
+<div class="mut">40. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=WYOW5G08X7s&amp;t=2237s" target="_blank" rel="noopener">00:37:17</a></div>
+<h3>Aşındırma–Genişleme Çiftliği (Dualite / Duality)</h3>
+<p class="q">Aşındırma ve genişleme arasındaki matematiksel çiftlik (dualite) ilişkisi nasıl ifade edilir ve pratikte ne anlama gelir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Aşındırma ve genişleme tümleyen (A^c) ve yansıma (B̂) kavramları üzerinden birbirinin dualidir: (A ⊖ B)^c = A^c ⊕ B̂ ve (A ⊕ B)^c = A^c ⊖ B̂. Bu, bir görüntünün nesnesi üzerinde aşındırma yapmanın, o görüntünün tümleyeni (arka planı) üzerinde yansıtılmış yapısal elemanla genişleme yapmaya eşdeğer olduğu anlamına gelir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="10" data-k="10-6">
+<div class="mut">41. soru, 10. hafta, videoda <a href="https://www.youtube.com/watch?v=WYOW5G08X7s&amp;t=2571s" target="_blank" rel="noopener">00:42:51</a></div>
+<h3>İleri Morfolojik İşlemler ve İskelet Çıkarma</h3>
+<p class="q">Başlıca ileri morfolojik işlemler nelerdir ve temel işlemlerle ilişkisi nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Başlıca ileri morfolojik işlemler: sınır çıkarma (boundary extraction), delik doldurma, inceltme, kalınlaştırma, morfolojik gradyan, Top-Hat ve Bottom-Hat (Black-Hat) dönüşümleri, morfolojik yeniden oluşturma ve iskelet çıkarmadır (skeletonization). Bunların tamamı temel operatörlerin (aşındırma, genişleme, açma, kapama) ve küme farklarının belirli bir mantıksal sırayla birleştirilmesinden oluşur.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="11" data-k="11-1">
+<div class="mut">42. soru, 11. hafta, videoda <a href="https://www.youtube.com/watch?v=EkMuUY_Ho68&amp;t=1215s" target="_blank" rel="noopener">00:20:15</a></div>
+<h3>Kenar Belirlemenin (Edge Detection) Temel Rolü ve Renkli Görüntü Avantajı</h3>
+<p class="q">Renkli görüntülerde kenar belirleme gri seviye görüntülere göre neden daha avantajlıdır ve hangi üst düzey işlemlere temel oluşturur?</p>
+<details><summary>Cevabı göster</summary><div class="a">Gri seviye görüntülerde kenar belirleme yalnızca parlaklık farkına dayanırken, renkli görüntülerde kanallar arası (R, G, B) renk geçişleri ve farkları da kullanılır. Bu sayede parlaklıkları benzer ama renkleri farklı olan komşu nesneler arasındaki sınırlar gri seviyede kaybolurken renkli görüntüde yakalanabilir. Kenar belirleme; segmentasyon, nesne tanıma ve şekil analizinin temel ön adımıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="11" data-k="11-2">
+<div class="mut">43. soru, 11. hafta, videoda <a href="https://www.youtube.com/watch?v=EkMuUY_Ho68&amp;t=1313s" target="_blank" rel="noopener">00:21:53</a> ve <a href="https://www.youtube.com/watch?v=EkMuUY_Ho68&amp;t=1438s" target="_blank" rel="noopener">00:23:58</a></div>
+<h3>Renkli Görüntü İyileştirme ve RGB Yerine HSV / YCbCr / Lab Kullanımı</h3>
+<p class="q">Renkli görüntülerde kontrast veya parlaklık iyileştirmesi neden doğrudan RGB uzayında değil de genellikle HSV, YCbCr veya Lab uzaylarında yapılır?</p>
+<details><summary>Cevabı göster</summary><div class="a">RGB uzayında parlaklık ve renk bilgisi üç kanala (R, G, B) birlikte dağılmış ve karışmış durumdadır; bu kanallara doğrudan müdahale etmek renk dengesini ve tonunu bozabilir. HSV (V kanalı), YCbCr (Y kanalı) veya Lab (L kanalı) uzaylarında ise parlaklık bileşeni renkten ayrıdır; yalnızca parlaklık kanalını iyileştirmek renk tonunu koruyarak daha doğal ve doğru sonuç verir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="11" data-k="11-3">
+<div class="mut">44. soru, 11. hafta, videoda <a href="https://www.youtube.com/watch?v=EkMuUY_Ho68&amp;t=2125s" target="_blank" rel="noopener">00:35:25</a></div>
+<h3>Renk Bilgisinin Tek Başına Yeterli Olmaması ve Sınırlamaları</h3>
+<p class="q">Renkli görüntü işlemede karşılaşılan başlıca zorluklar nelerdir ve renk bilgisi neden tek başına mutlak doğruluk sağlamaz?</p>
+<details><summary>Cevabı göster</summary><div class="a">Başlıca zorluklar aydınlatma değişimi, gölge ve yansıma, kamera/sensör farklılıkları, renk benzerliği taşıyan nesneler, kayıplı sıkıştırma (örn. JPEG) ve gürültü etkileridir. Aynı nesne farklı ışık altında farklı renkte görünebilirken, farklı nesneler de benzer renk dağılımına sahip olabilir (örn. aynı renkteki kedi ve köpek). Bu yüzden sağlam sistemler rengi şekil, doku ve konumsal bağlamla birlikte kullanmalıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="11" data-k="11-4">
+<div class="mut">45. soru, 11. hafta, videoda <a href="https://www.youtube.com/watch?v=EkMuUY_Ho68&amp;t=933s" target="_blank" rel="noopener">00:15:33</a></div>
+<h3>Görüntü İşleme ve Bilgisayarlı Görü Arasındaki Ayrım</h3>
+<p class="q">Görüntü işleme ile bilgisayarlı görü (Computer Vision) arasındaki temel sınır ve ilişki nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Görüntüyü iyileştirme, filtreleme, arka plandan ayırma, sınır çizme ve öznitelik (feature) çıkarma aşamaları görüntü işlemenin kapsamındadır. Çıkarılan özniteliklerden anlam üretme, nesneyi adlandırma/sınıflandırma (araba, insan, bina vb.) ve ileri düzey sahne yorumlama ise bilgisayarlı görünün konusudur; iki disiplin birbirini tamamlar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="12" data-k="12-1">
+<div class="mut">46. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=DYna_TMOhLU&amp;t=2215s" target="_blank" rel="noopener">00:36:55</a> ve <a href="https://www.youtube.com/watch?v=DYna_TMOhLU&amp;t=2380s" target="_blank" rel="noopener">00:39:40</a></div>
+<h3>Segmentasyonun Değerlendirilmesi: IoU ve Dice Benzerlik Katsayısı</h3>
+<p class="q">Segmentasyon sonuçlarını nicel olarak değerlendirmede en sık kullanılan IoU (Intersection over Union) ve Dice Benzerlik Katsayısı formüllerini yazarak 0–1 aralığındaki değerlerin anlamını açıklayınız.</p>
+<details><summary>Cevabı göster</summary><div class="a">IoU = (Kesişim Alanı) / (Birleşim Alanı) = |A ∩ B| / |A ∪ B|. Dice Katsayısı = (2 × Kesişim Alanı) / (|A| + |B|) = 2|A ∩ B| / (|A| + |B|). Burada A tahmin edilen maskeyi, B ise gerçek referans maskeyi (Ground Truth) gösterir. Her iki metrik de 0 ile 1 arasında değer alır; 1&#x27;e ne kadar yakınsa tahmin edilen maske gerçek maskeyle o kadar yüksek oranda örtüşür (başarılı segmentasyon), 1&#x27;den uzaklaşıp 0&#x27;a yaklaştıkça eşleşme o kadar zayıf/başarısız kabul edilir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="12" data-k="12-2">
+<div class="mut">47. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=DYna_TMOhLU&amp;t=499s" target="_blank" rel="noopener">00:08:19</a></div>
+<h3>Görüntü Bölütlemenin Sınıflandırma Öncesindeki Kritik Rolü</h3>
+<p class="q">Görüntü bölütleme (segmentasyon) neden görüntü işleme ve bilgisayarlı görü boru hattındaki en kritik aşamalardan biri olarak kabul edilir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Bölütleme, görüntüyü ham piksellerden çıkarıp anlamlı nesne ve bölgelere dönüştürür. Sonraki nesne tanıma, sınıflandırma, ölçüm, takip, tıbbi analiz (örn. tümör/kitle sınırı belirleme) ve endüstriyel kalite kontrol adımlarının tamamı bölütleme çıktısına dayanır. Yanlış sınır çizimi veya hatalı arka plan ayrımı sonraki tüm aşamaların başarısını doğrudan bozar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="12" data-k="12-3">
+<div class="mut">48. soru, 12. hafta, videoda <a href="https://www.youtube.com/watch?v=DYna_TMOhLU&amp;t=724s" target="_blank" rel="noopener">00:12:04</a></div>
+<h3>Başarılı Bir Segmentasyonun Taşıması Gereken Özellikler</h3>
+<p class="q">Başarılı bir görüntü segmentasyonunun matematiksel ve yapısal olarak sağlaması gereken 4 temel koşul nelerdir?</p>
+<details><summary>Cevabı göster</summary><div class="a">1) Kapsama: Her piksel en az bir bölgeye ait olmalıdır.
+2) Ayrıklık: Farklı bölgeler birbirinden ayrık olmalıdır (aynı piksel birden fazla bölgeye ait olmamalıdır).
+3) Bölge İçi Homojenlik: Aynı bölgedeki pikseller belirli bir benzerlik ölçütüne göre homojen olmalıdır.
+4) Bölgeler Arası Farklılık: Komşu bölgeler arasında yeterli düzeyde farklılık/kontrast bulunmalıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="13" data-k="13-1">
+<div class="mut">49. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=SYc7YLEcyX0&amp;t=2747s" target="_blank" rel="noopener">00:45:47</a></div>
+<h3>Nesne Tanımada Değerlendirme Metrikleri (Accuracy, Precision, Recall, F1-Skoru, IoU)</h3>
+<p class="q">Nesne tanıma sistemlerinde model başarısını ölçmek için kullanılan temel değerlendirme metrikleri nelerdir? Dengesiz veri kümelerinde neden yalnızca Accuracy (Doğruluk) metriği yeterli değildir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Temel değerlendirme metrikleri Doğruluk (Accuracy), Kesinlik (Precision), Duyarlılık (Recall/Sensitivity), Özgüllük (Specificity), F1-Skoru ve konum doğruluğu için IoU (Intersection over Union) ölçütleridir. Dengesiz veri kümelerinde (örneğin bir sınıftan çok fazla, diğerinden çok az örnek varsa) model yalnızca baskın sınıfı tahmin ederek yüksek Accuracy elde edebilir; ancak azınlık sınıfını veya gerçek pozitifleri kaçırabilir. Bu nedenle yanlış alarmları (FP) ve kaçırılan nesneleri (FN) birlikte değerlendiren Precision, Recall ve F1-Skoru birlikte kullanılmalıdır.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="13" data-k="13-2">
+<div class="mut">50. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=SYc7YLEcyX0&amp;t=1266s" target="_blank" rel="noopener">00:21:06</a></div>
+<h3>Ön İşlemenin Kritik Önemi (Ağ Değiştirmek Yerine Ön İşlemeyi İyileştirmek)</h3>
+<p class="q">Nesne tanıma sürecinde kötü ön işlemenin sisteme etkisi nedir? Güncel derin öğrenme ağlarıyla beklenen doğruluk elde edilemediğinde izlenmesi gereken temel mühendislik stratejisi ne olmalıdır?</p>
+<details><summary>Cevabı göster</summary><div class="a">Kötü ön işleme, sonraki öznitelik çıkarımı ve sınıflandırma aşamalarını doğrudan olumsuz etkiler; çünkü işlem zincirindeki her adım bir sonrakinin başarısını belirler. Güncel ve kararlı ağlar (ResNet, VGG, YOLO vb.) kullanılmasına rağmen istenen başarı elde edilemiyorsa sürekli ağ değiştirmek veya yalnızca ağ içi ince ayarlarla uğraşmak ciddi bir kazanç sağlamaz; bunun yerine ön işleme aşamasını (gürültü azaltma, kontrast germe/histogram eşitleme, kenar belirginleştirme, normalizasyon, yeniden boyutlandırma) iyileştirerek görüntüyü ağın daha iyi öznitelik çıkarabileceği hale getirmek gerekir.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="13" data-k="13-3">
+<div class="mut">51. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=SYc7YLEcyX0&amp;t=701s" target="_blank" rel="noopener">00:11:41</a></div>
+<h3>Nesne Tanımada Başlıca Çevresel Sorunlar (Ölçek, Açı, Aydınlatma, Arka Plan)</h3>
+<p class="q">Başarılı bir nesne tanıma sisteminin üstesinden gelmesi gereken başlıca çevresel zorluklar nelerdir ve aydınlatma sorununu azaltmak için pratikte hangi yöntemlere başvurulur?</p>
+<details><summary>Cevabı göster</summary><div class="a">Başlıca zorluklar ölçek değişimi (nesnenin uzak/yakın görünmesi), bakış açısı farkı (düz/yan bakış), aydınlatma değişimi, örtüşme/kısmi gizlenme (occlusion), arka plan karmaşıklığı ve sınıf içi çeşitliliktir. Aydınlatmadan bağımsız çalışabilmek için pratikte normal ışıktan etkilenmeyen kızılötesi (infrared) görüntüleme sistemleri veya ışığın sabit tutulduğu kontrollü aydınlatma düzenekleri kurulur.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article>
+<article class="card" data-w="13" data-k="13-4">
+<div class="mut">52. soru, 13. hafta, videoda <a href="https://www.youtube.com/watch?v=SYc7YLEcyX0&amp;t=2472s" target="_blank" rel="noopener">00:41:12</a></div>
+<h3>Transformer Tabanlı Nesne Tanıma (ViT ve DETR)</h3>
+<p class="q">Transformer tabanlı nesne tanıma (ViT ve DETR) yaklaşımının temel çalışma mantığı nedir ve CNN tabanlı yöntemlere göre en önemli avantajı nedir?</p>
+<details><summary>Cevabı göster</summary><div class="a">Transformer tabanlı modeller görüntüyü küçük yamalara (patch — 8, 16, 32, 64 parça gibi) ayırır, bu yamaları vektörel temsillere (token) dönüştürür ve parçalar arasındaki ilişkileri öğrenir. CNN&#x27;ler yerel filtrelerle yerel örüntülerde güçlü iken, Transformer mimarileri görüntüdeki birbirinden uzak bölgeler arasındaki küresel (global) ve bağlamsal/semantik ilişkileri doğrudan modelleyebilir; bu sayede karmaşık ve çok nesneli sahnelerde belirgin avantaj sağlar.</div></details>
+<label><input type="checkbox"> Öğrendim</label>
+</article></section>
+</main><script>
+const K="gi-vurgu-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),h=document.getElementById("hide"),all=document.getElementById("all");
+let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const draw=()=>{const off=h.getAttribute("aria-pressed")==="true";let d=0;C.forEach(c=>{const x=!!s[c.dataset.k];d+=x;c.classList.toggle("done",x);c.querySelector("input").checked=x;c.hidden=(w.value&&c.dataset.w!==w.value)||(off&&x)});document.querySelectorAll("section").forEach(z=>z.hidden=![...z.querySelectorAll("article")].some(c=>!c.hidden));document.getElementById("n").textContent=`Öğrenilen: ${d}/${C.length}`};
+C.forEach(c=>c.querySelector("input").onchange=e=>{if(e.target.checked)s[c.dataset.k]=1;else delete s[c.dataset.k];try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}draw()});
+w.onchange=draw;h.onclick=()=>{const v=h.getAttribute("aria-pressed")!=="true";h.setAttribute("aria-pressed",v);h.textContent=v?"Tümünü göster":"Öğrendiklerimi gizle";draw()};
+const open=v=>document.querySelectorAll("details").forEach(d=>d.open=v);
+all.onclick=()=>{const v=all.textContent.startsWith("Tüm");open(v);all.textContent=v?"Cevapları kapat":"Tüm cevapları aç"};
+addEventListener("beforeprint",()=>open(true));draw();
+</script></body></html>
