@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="İleri bilgisayar mimarisi için 52 çözümlü, 5 şıklı uygulama sorusu.">
+<title>İleri Bilgisayar Mimarisi: çözümlü uygulama soruları</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mut:#5b6675;--line:#d9dee6;--acc:#0b5cad;--tip:#7a5200;--tipbg:#fdf3dc;--ok:#1b7a43;--okbg:#e2f3e8;--no:#a32020;--nobg:#fbe5e5}
+@media (prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212a;--ink:#e7ebf0;--mut:#9ba7b6;--line:#323b48;--acc:#7db8f2;--tip:#f0c667;--tipbg:#392e17;--ok:#7fd6a0;--okbg:#17352a;--no:#ff9d9d;--nobg:#3f1f22}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}h1{font-size:1.5rem;margin:.3em 0}h2{font-size:1.15rem;margin:0 0 .4em}h3{font-size:1.05rem;margin:.3em 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0;overflow-wrap:anywhere}.done{opacity:.6}
+.mut{color:var(--mut);font-size:.92rem}.q{font-weight:600;white-space:pre-line}.a{white-space:pre-line;margin:8px 0}.tip{margin:10px 0;padding:8px 12px;background:var(--tipbg);color:var(--tip);border-radius:8px}
+summary,label{cursor:pointer}summary{color:var(--acc);font-weight:600;padding:4px 0}a{color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}button,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}.ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}.no{background:var(--nobg);color:var(--no);border-color:var(--no)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+li{margin:8px 0}li label{display:flex;gap:10px;align-items:flex-start}li input{margin-top:6px;flex:none;width:18px;height:18px}ul{list-style:none;padding:0;margin:0}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;overflow-wrap:normal}.scroll{overflow-x:auto}
+@media print{.row,summary{display:none}body{background:#fff;color:#000;font-size:12px}.card{break-inside:avoid;margin:6px 0;padding:8px 10px}.done{opacity:1}}
+</style></head><body><main>
+<h1>İleri Bilgisayar Mimarisi: çözümlü uygulama soruları</h1>
+<p class="mut">52 çözümlü soru, 5 şıklı. Bir şıkka dokununca cevap ve çözüm açılır. Resmî ders materyali değildir. <a href="../">Çalışma sayfası</a> · <a href="../kontrol/">Sınav kontrol listesi</a></p>
+<div class="row"><select id="w" aria-label="Hafta"><option value="">Tüm haftalar</option><option value="1">1. hafta</option><option value="2">2. hafta</option><option value="3">3. hafta</option><option value="4">4. hafta</option><option value="5">5. hafta</option><option value="6">6. hafta</option><option value="7">7. hafta</option><option value="8">8. hafta</option><option value="9">9. hafta</option><option value="10">10. hafta</option><option value="11">11. hafta</option><option value="12">12. hafta</option><option value="13">13. hafta</option><option value="14">14. hafta</option><option value="x">Yanlışlarım</option></select>
+<button id="reset">Baştan çöz</button><span id="n" class="mut" aria-live="polite"></span></div>
+<article class="card" data-w="1">
+<div class="mut">1. soru, 1. hafta</div><h3>Kelime uzunluğundan bellek boyutu</h3>
+<p class="q">Bir bellek 4096 kelimeden oluşuyor ve her kelime 40 bit. Toplam kapasite kaç KB'tır? (1 KB = 1024 bayt)</p>
+<button class="opt">A) 160 KB</button><button class="opt">B) 20,48 KB</button><button class="opt">C) 4 KB</button><button class="opt">D) 16 KB</button><button class="opt" data-ok>E) 20 KB</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 20 KB</b>
+Toplam bit = 4096 × 40 = 163.840 bit
+Bayt = 163.840 / 8 = 20.480 bayt
+KB = 20.480 / 1024 = 20 KB</div><div class="tip">Tuzak: 160 bulan 8'e bölmeyi unutmuştur. 20,48 bulan 1024 yerine 1000'e bölmüştür.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">2. soru, 2. hafta</div><h3>İşaretli tam sayı aralığı</h3>
+<p class="q">12 bitlik 2'ye tümleyen gösteriminde yazılabilecek en küçük ve en büyük sayılar hangileridir?</p>
+<button class="opt" data-ok>A) −2048 ile +2047</button><button class="opt">B) −2047 ile +2048</button><button class="opt">C) −2048 ile +2048</button><button class="opt">D) −4096 ile +4095</button><button class="opt">E) 0 ile 4095</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) −2048 ile +2047</b>
+En küçük = −2^(n−1) = −2^11 = −2048
+En büyük = 2^(n−1) − 1 = 2048 − 1 = +2047</div><div class="tip">Tuzak: 0 pozitif tarafta yer kaplar; bu yüzden pozitif uç bir eksiktir. 0 ile 4095 işaretsiz aralıktır.</div></details>
+</article>
+<article class="card" data-w="2">
+<div class="mut">3. soru, 2. hafta</div><h3>Adres yolundan bellek kapasitesi</h3>
+<p class="q">24 bitlik adres yolu ve 16 bitlik veri yolu olan, bayt adreslemeli bir işlemci en fazla ne kadar bellek adresler?</p>
+<button class="opt">A) 4 GB</button><button class="opt">B) 64 KB</button><button class="opt">C) 24 MB</button><button class="opt" data-ok>D) 16 MB</button><button class="opt">E) 32 MB</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 16 MB</b>
+Kapasiteyi adres yolu belirler.
+2^24 = 2^4 × 2^20 = 16 MB</div><div class="tip">Tuzak: 64 KB veri yolunun (2^16) sonucudur. Veri yolu kapasiteyi değil, bir seferde taşınan bit sayısını belirler.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">4. soru, 3. hafta</div><h3>Gerekli en az bit sayısı</h3>
+<p class="q">300 farklı ürünün her birine ayrı bir ikilik kod verilecek. En az kaç bit gerekir?</p>
+<button class="opt">A) 12 bit</button><button class="opt" data-ok>B) 9 bit</button><button class="opt">C) 8 bit</button><button class="opt">D) 300 bit</button><button class="opt">E) 10 bit</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 9 bit</b>
+2^8 = 256 &lt; 300, yetmez
+2^9 = 512 ≥ 300, yeter
+Sonuç: 9 bit</div><div class="tip">Tuzak: 2^n değeri sayıya eşit ya da ondan büyük olmalı. 8 bit en fazla 256 farklı kod üretir.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">5. soru, 3. hafta</div><h3>Onluktan sekizliğe çevirme</h3>
+<p class="q">Onluk 157 sayısının 8 tabanındaki karşılığı nedir?</p>
+<button class="opt">A) 245</button><button class="opt">B) 195</button><button class="opt" data-ok>C) 235</button><button class="opt">D) 225</button><button class="opt">E) 532</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 235</b>
+157 / 8 = 19, kalan 5
+19 / 8 = 2, kalan 3
+2 / 8 = 0, kalan 2
+Kalanlar tersten yazılır: 235</div><div class="tip">Tuzak: 532 bulan kalanları tersten değil, elde ettiği sırayla yazmıştır. Sağlama: 2×64 + 3×8 + 5 = 157.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">6. soru, 3. hafta</div><h3>Negatif sayının 8 bitlik gösterimi</h3>
+<p class="q">−44 sayısının 8 bitlik 2'ye tümleyen gösterimi nedir?</p>
+<button class="opt">A) 11010011</button><button class="opt">B) 10101100</button><button class="opt" data-ok>C) 11010100</button><button class="opt">D) 00101100</button><button class="opt">E) 11010101</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 11010100</b>
++44 = 00101100
+Bitleri ters çevir: 11010011
+1 ekle: 11010100</div><div class="tip">Tuzak: 11010011 yalnızca ters çevrilmiş (1'e tümleyen) sonuçtur. 10101100 işaret-büyüklük gösterimidir.</div></details>
+</article>
+<article class="card" data-w="3">
+<div class="mut">7. soru, 3. hafta</div><h3>2'ye tümleyenden onluğa</h3>
+<p class="q">8 bitlik 2'ye tümleyen gösterimindeki 11101100 hangi sayıdır?</p>
+<button class="opt">A) 236</button><button class="opt">B) −19</button><button class="opt">C) 20</button><button class="opt" data-ok>D) −20</button><button class="opt">E) −108</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) −20</b>
+En soldaki bit 1, sayı negatif.
+Ters çevir: 00010011 = 19
+1 ekle: 20
+Sonuç: −20</div><div class="tip">Tuzak: 236 işaretsiz okunuştur; −108 işaret-büyüklük okunuşudur; −19 bulan 1 eklemeyi unutmuştur.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">8. soru, 4. hafta</div><h3>Sekizlik tabanda tümleme</h3>
+<p class="q">8 tabanında 3 basamaklı 254 sayısının 8'e tümleyeni nedir?</p>
+<button class="opt">A) 254</button><button class="opt" data-ok>B) 524</button><button class="opt">C) 746</button><button class="opt">D) 534</button><button class="opt">E) 523</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 524</b>
+r^n − N kısayolu: (777 − N) + 1
+777 − 254 = 523
+523 + 1 = 524 (8 tabanında)</div><div class="tip">Tuzak: 746 bulan 1000 sayısını onluk kabul edip 1000 − 254 yapmıştır. 523 bulan 1 eklemeyi unutmuştur.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">9. soru, 4. hafta</div><h3>Dörtlük tabanda tümleme</h3>
+<p class="q">4 tabanında 2 basamaklı 21 sayısının 4'e tümleyeni nedir?</p>
+<button class="opt">A) 7</button><button class="opt">B) 12</button><button class="opt">C) 21</button><button class="opt">D) 79</button><button class="opt" data-ok>E) 13</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 13</b>
+33 − 21 = 12
+12 + 1 = 13 (4 tabanında)
+Sağlama: 21 + 13 = 100 (4 tabanında)</div><div class="tip">Tuzak: 7, sonucun onluk karşılığıdır; soru 4 tabanındaki yazımı istiyor. 79 bulan 100 − 21 işlemini onlukta yapmıştır.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">10. soru, 4. hafta</div><h3>Kesirli sayıyı ikiliğe çevirme</h3>
+<p class="q">Onluk 0,8125 sayısının ikilik karşılığı nedir?</p>
+<button class="opt" data-ok>A) 0,1101</button><button class="opt">B) 0,0111</button><button class="opt">C) 0,1011</button><button class="opt">D) 0,1110</button><button class="opt">E) 0,1001</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 0,1101</b>
+0,8125 × 2 = 1,625 → 1
+0,625 × 2 = 1,25 → 1
+0,25 × 2 = 0,5 → 0
+0,5 × 2 = 1,0 → 1
+Yukarıdan aşağıya: 0,1101</div><div class="tip">Tuzak: 0,1011 bulan tam kısımları tersten yazmıştır. Kesirli kısımda sıra yukarıdan aşağıyadır.</div></details>
+</article>
+<article class="card" data-w="4">
+<div class="mut">11. soru, 4. hafta</div><h3>Tam ve kesirli kısım birlikte</h3>
+<p class="q">Onluk 13,375 sayısının ikilik karşılığı nedir?</p>
+<button class="opt">A) 1011,110</button><button class="opt">B) 1101,110</button><button class="opt">C) 1101,101</button><button class="opt" data-ok>D) 1101,011</button><button class="opt">E) 1011,011</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 1101,011</b>
+Tam kısım: 13 = 1101 (kalanlar tersten)
+Kesir: 0,375 × 2 = 0,75 → 0
+0,75 × 2 = 1,5 → 1
+0,5 × 2 = 1,0 → 1
+Sonuç: 1101,011</div><div class="tip">Tuzak: İki kısmın yazım yönü terstir: tam kısım aşağıdan yukarı, kesirli kısım yukarıdan aşağı.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">12. soru, 5. hafta</div><h3>A + BC yalnızca NOR ile</h3>
+<p class="q">F = A + BC ifadesinin yalnızca NOR kapısına uygun biçimi hangisidir?</p>
+<button class="opt">A) (A' · (BC)')'</button><button class="opt">B) (A + (B' + C')')'</button><button class="opt" data-ok>C) ((A + (B' + C')')')'</button><button class="opt">D) (A' + (BC)')'</button><button class="opt">E) ((A + (B + C)')')'</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) ((A + (B' + C')')')'</b>
+BC = (B' + C')'  (De Morgan)
+F = A + (B' + C')'
+NOR çıkışı değilli olduğu için iki kez değillenir:
+F = ((A + (B' + C')')')'</div><div class="tip">Tuzak: (A' · (BC)')' da F'ye eşittir ama NAND biçimidir. (A + (B' + C')')' ise F'nin değilidir.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">13. soru, 5. hafta</div><h3>Boole sadeleştirme</h3>
+<p class="q">F = AB + AB' + A'B ifadesinin en sade biçimi nedir?</p>
+<button class="opt" data-ok>A) A + B</button><button class="opt">B) A</button><button class="opt">C) AB</button><button class="opt">D) A ⊕ B</button><button class="opt">E) 1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) A + B</b>
+AB + AB' = A(B + B') = A
+F = A + A'B
+A + A'B = A + B</div><div class="tip">Tuzak: A diyen, A = 0 ve B = 1 iken ifadenin 1 olduğunu atlamıştır. A ⊕ B ise A = B = 1 iken 0 verir.</div></details>
+</article>
+<article class="card" data-w="5">
+<div class="mut">14. soru, 5. hafta</div><h3>XNOR çıkışını okuma</h3>
+<p class="q">X girişine sırayla 1 0 1 1, Y girişine 1 1 0 1 uygulanan XNOR kapısının çıkışı nedir?</p>
+<button class="opt">A) 0 0 0 0</button><button class="opt" data-ok>B) 1 0 0 1</button><button class="opt">C) 1 1 1 1</button><button class="opt">D) 1 0 1 1</button><button class="opt">E) 0 1 1 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 1 0 0 1</b>
+XNOR, girişler eşitse 1 verir.
+1,1 → 1
+0,1 → 0
+1,0 → 0
+1,1 → 1</div><div class="tip">Tuzak: 0 1 1 0 XOR çıkışıdır. XNOR eşitlik, XOR farklılık bulur.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">15. soru, 6. hafta</div><h3>Tam toplayıcı</h3>
+<p class="q">Tam toplayıcıya A = 1, B = 0, Cin = 1 uygulanıyor. Sum ve Cout kaçtır?</p>
+<button class="opt">A) Sum = 1, Cout = 1</button><button class="opt">B) Sum = 1, Cout = 0</button><button class="opt">C) Sum = 0, Cout = 0</button><button class="opt">D) Sum = 2, Cout = 0</button><button class="opt" data-ok>E) Sum = 0, Cout = 1</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) Sum = 0, Cout = 1</b>
+Sum = A ⊕ B ⊕ Cin = 1 ⊕ 0 ⊕ 1 = 0
+Cout = AB + A·Cin + B·Cin = 0 + 1 + 0 = 1
+Sağlama: 1 + 0 + 1 = 2 = 10 (ikilik)</div><div class="tip">Tuzak: Sum = 1, Cout = 0 diyen giriş eldesini hesaba katmamıştır (yarım toplayıcı).</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">16. soru, 6. hafta</div><h3>MUX seçme ucu</h3>
+<p class="q">20 veri girişinden birini çıkışa aktaracak bir MUX için en az kaç seçme ucu gerekir?</p>
+<button class="opt">A) 6</button><button class="opt" data-ok>B) 5</button><button class="opt">C) 20</button><button class="opt">D) 10</button><button class="opt">E) 4</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 5</b>
+n = ⌈log₂(20)⌉
+2^4 = 16 &lt; 20, yetmez
+2^5 = 32 ≥ 20, yeter → 5</div><div class="tip">Tuzak: 4 bulan aşağı yuvarlamıştır; 4 uç en fazla 16 giriş seçer.</div></details>
+</article>
+<article class="card" data-w="6">
+<div class="mut">17. soru, 6. hafta</div><h3>Kod çözücü boyutu</h3>
+<p class="q">64 bellek yongasından birini seçmek için hangi kod çözücü (decoder) gerekir?</p>
+<button class="opt">A) 64×6</button><button class="opt">B) 5×32</button><button class="opt" data-ok>C) 6×64</button><button class="opt">D) 8×64</button><button class="opt">E) 6×32</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 6×64</b>
+Çıkış sayısı 2^n = 64 → n = 6
+Decoder: 6 giriş, 64 çıkış → 6×64</div><div class="tip">Tuzak: 64×6 ters işi yapan kodlayıcının (encoder) boyutudur.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">18. soru, 7. hafta</div><h3>İşlemci süresi</h3>
+<p class="q">Program 2 milyon komuttan oluşuyor, ortalama CPI 2,5 ve saat frekansı 2 GHz. Çalışma süresi kaç ms'dir?</p>
+<button class="opt" data-ok>A) 2,5 ms</button><button class="opt">B) 10 ms</button><button class="opt">C) 5 ms</button><button class="opt">D) 0,4 ms</button><button class="opt">E) 1 ms</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 2,5 ms</b>
+Toplam çevrim = 2 × 10^6 × 2,5 = 5 × 10^6
+T = çevrim / f = 5 × 10^6 / (2 × 10^9) = 2,5 × 10^−3 s = 2,5 ms</div><div class="tip">Tuzak: 5 ms bulan frekansa bölmeyi, 1 ms bulan CPI ile çarpmayı unutmuştur.</div></details>
+</article>
+<article class="card" data-w="7">
+<div class="mut">19. soru, 7. hafta</div><h3>Ortalama komut süresi</h3>
+<p class="q">40 adet 6 ns'lik ve 60 adet 4 ns'lik komut çalışıyor. Ortalama komut süresi kaç ns'dir?</p>
+<button class="opt">A) 480 ns</button><button class="opt">B) 10 ns</button><button class="opt">C) 5 ns</button><button class="opt">D) 5,2 ns</button><button class="opt" data-ok>E) 4,8 ns</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 4,8 ns</b>
+Toplam = 40 × 6 + 60 × 4 = 240 + 240 = 480 ns
+Ortalama = 480 / 100 = 4,8 ns</div><div class="tip">Tuzak: 5 bulan adetleri yok sayıp (6 + 4) / 2 almıştır. 5,2 bulan adetleri ters eşlemiştir.</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">20. soru, 8. hafta</div><h3>Bellek gecikmesinin çevrim karşılığı</h3>
+<p class="q">2,5 GHz'lik işlemci 80 ns gecikmeli belleği bekliyor. Kaç saat çevrimi kaybeder?</p>
+<button class="opt">A) 80</button><button class="opt">B) 2000</button><button class="opt">C) 32</button><button class="opt" data-ok>D) 200</button><button class="opt">E) 20</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 200</b>
+T = 1 / f = 1 / (2,5 × 10^9) = 0,4 ns
+Çevrim = 80 / 0,4 = 200</div><div class="tip">Tuzak: 32 bulan bölmek yerine 80 × 0,4 yapmıştır. Kısayol: ns × GHz = çevrim (80 × 2,5 = 200).</div></details>
+</article>
+<article class="card" data-w="8">
+<div class="mut">21. soru, 8. hafta</div><h3>CAM eşleştirme</h3>
+<p class="q">Aranan veri (argüman) 1011 0110, maske 1111 0000. Maske biti 1 olan konumlar karşılaştırılıyor. Hangi satır eşleşir?</p>
+<button class="opt">A) 0011 0110</button><button class="opt" data-ok>B) 1011 1001</button><button class="opt">C) 0100 0110</button><button class="opt">D) 1010 0110</button><button class="opt">E) 1111 0110</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 1011 1001</b>
+Maske yalnızca soldaki 4 biti karşılaştırır: aranan 1011
+1011 1001 → sol 4 bit 1011, eşleşir
+Diğerlerinin sol 4 biti farklıdır.</div><div class="tip">Tuzak: Sağ 4 bitin aynı olması önemsizdir; maskede 0 olan bitlere bakılmaz.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">22. soru, 9. hafta</div><h3>16 KB belleğin bitiş adresi</h3>
+<p class="q">0000h adresinden başlayan 16 KB'lık belleğin bitiş adresi nedir?</p>
+<button class="opt">A) 4000h</button><button class="opt">B) FFFFh</button><button class="opt" data-ok>C) 3FFFh</button><button class="opt">D) 1FFFh</button><button class="opt">E) 3FFh</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 3FFFh</b>
+16 KB = 2^4 × 2^10 = 2^14 → 14 bit
+14 adet 1 = 11 1111 1111 1111
+4'erli grupla: 3FFFh</div><div class="tip">Tuzak: 4000h toplam adres sayısıdır; sayma 0'dan başladığı için son adres bir eksiktir. 3FFh 1 KB'ın bitişidir.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">23. soru, 9. hafta</div><h3>2'nin kuvveti olmayan bellek</h3>
+<p class="q">0000h adresinden başlayan 20 KB'lık belleğin bitiş adresi nedir?</p>
+<button class="opt">A) 5000h</button><button class="opt">B) 3FFFh</button><button class="opt">C) 1FFFh</button><button class="opt">D) 7FFFh</button><button class="opt" data-ok>E) 4FFFh</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 4FFFh</b>
+16 KB: 0000h – 3FFFh
+4 KB: 4000h – 4FFFh
+Bitiş: 4FFFh</div><div class="tip">Tuzak: 7FFFh 32 KB'ın bitişidir. Adresleme için yine de 15 bit gerekir (2^14 = 16.384 yetmez).</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">24. soru, 9. hafta</div><h3>0'dan başlamayan bellek</h3>
+<p class="q">4000h adresinden başlayan 8 KB'lık belleğin bitiş adresi nedir?</p>
+<button class="opt">A) 6000h</button><button class="opt">B) 1FFFh</button><button class="opt">C) 4FFFh</button><button class="opt" data-ok>D) 5FFFh</button><button class="opt">E) 7FFFh</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 5FFFh</b>
+8 KB = 2^13 = 2000h
+Bitiş = başlangıç + boyut − 1
+4000h + 2000h − 1 = 5FFFh</div><div class="tip">Tuzak: 1FFFh bulan başlangıç adresini eklememiştir. 6000h bulan 1 çıkarmayı unutmuştur.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">25. soru, 9. hafta</div><h3>Adres aralığından boyut</h3>
+<p class="q">8000h – BFFFh aralığı kaç KB'tır?</p>
+<button class="opt" data-ok>A) 16 KB</button><button class="opt">B) 8 KB</button><button class="opt">C) 32 KB</button><button class="opt">D) 48 KB</button><button class="opt">E) 12 KB</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 16 KB</b>
+Boyut = bitiş − başlangıç + 1
+BFFFh − 8000h + 1 = 4000h = 16.384 bayt = 16 KB</div><div class="tip">Tuzak: 48 KB yalnızca bitiş adresine bakıldığında (0'dan BFFFh'ye) çıkar.</div></details>
+</article>
+<article class="card" data-w="9">
+<div class="mut">26. soru, 9. hafta</div><h3>Bellek haritası</h3>
+<p class="q">1 MB'lık bellek 8 eşit parçaya bölünüyor. 3. parçanın (ilk parça 1. sayılır) adres aralığı nedir?</p>
+<button class="opt">A) 60000h – 7FFFFh</button><button class="opt">B) 30000h – 3FFFFh</button><button class="opt">C) 20000h – 3FFFFh</button><button class="opt" data-ok>D) 40000h – 5FFFFh</button><button class="opt">E) 40000h – 60000h</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 40000h – 5FFFFh</b>
+Parça = 1 MB / 8 = 128 KB = 2^17 = 20000h
+1. parça: 00000h – 1FFFFh
+2. parça: 20000h – 3FFFFh
+3. parça: 40000h – 5FFFFh
+8 parça için 3×8 decoder kullanılır.</div><div class="tip">Tuzak: 60000h – 7FFFFh 4. parçadır. Başlangıç = (sıra − 1) × 20000h.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">27. soru, 10. hafta</div><h3>DMA: 1. ve 2. sözcük</h3>
+<p class="q">Komut çevrimi: komut alma 70 ns (bellekli), çözme 30 ns (belleksiz), operand alma 50 ns (bellekli), yürütme 20 ns (belleksiz). Örtülü (fly-by), çevrim çalmalı DMAC'ın aktarımı 40 ns ve istek t = 10 ns'de geliyor. 1. ve 2. sözcük ne zaman biter?</p>
+<button class="opt">A) 120 ns ve 210 ns</button><button class="opt">B) 110 ns ve 230 ns</button><button class="opt">C) 50 ns ve 90 ns</button><button class="opt">D) 110 ns ve 150 ns</button><button class="opt" data-ok>E) 110 ns ve 200 ns</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 110 ns ve 200 ns</b>
+MİB komut almayı 70 ns'de bitirir, yol boşalır.
+1. sözcük: 70 + 40 = 110 ns
+Çözme 70–100 arasında DMA ile paralel yapılır; MİB 110'a kadar yolu bekler.
+Operand alma: 110 + 50 = 160 ns
+2. sözcük: 160 + 40 = 200 ns</div><div class="tip">Tuzak: 230 bulan çözmeyi (30 ns) ayrıca eklemiştir; çözme 40 ns'den kısa olduğu için DMA ile aynı anda biter.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">28. soru, 10. hafta</div><h3>DMA varken ilk komutun bitişi</h3>
+<p class="q">Komut alma 70 ns (B), çözme 30 ns, operand alma 50 ns (B), yürütme 20 ns; B bellek erişimli adımdır. Örtülü, çevrim çalmalı DMAC'ın aktarımı 40 ns ve bekleyen isteği var. İlk komut ne zaman biter? DMA olmasaydı ne zaman biterdi?</p>
+<button class="opt">A) 210 ns; DMA'sız 170 ns</button><button class="opt">B) 170 ns; DMA'sız 170 ns</button><button class="opt" data-ok>C) 180 ns; DMA'sız 170 ns</button><button class="opt">D) 200 ns; DMA'sız 170 ns</button><button class="opt">E) 250 ns; DMA'sız 170 ns</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 180 ns; DMA'sız 170 ns</b>
+Komut alma: 70
+Çözme 100'de biter, yol 110'da boşalır
+Operand alma: 110 + 50 = 160
+Yürütme bellek istemez: 160 + 20 = 180 ns
+DMA'sız: 70 + 30 + 50 + 20 = 170 ns</div><div class="tip">Tuzak: 200, 2. sözcüğün bitişidir. Yürütme yolu kullanmadığı için DMA'nın bitmesini beklemez.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">29. soru, 10. hafta</div><h3>Çözme aktarımdan uzunsa</h3>
+<p class="q">Komut alma 50 ns (bellekli), çözme 60 ns (belleksiz), operand alma 50 ns (bellekli). Örtülü, çevrim çalmalı DMAC'ın aktarımı 40 ns ve bekleyen isteği var. 2. sözcük ne zaman biter?</p>
+<button class="opt" data-ok>A) 200 ns</button><button class="opt">B) 160 ns</button><button class="opt">C) 190 ns</button><button class="opt">D) 180 ns</button><button class="opt">E) 240 ns</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 200 ns</b>
+1. sözcük: 50 + 40 = 90 ns
+Çözme: 50 + 60 = 110 ns (DMA'dan sonra biter)
+Operand alma 110'da başlar: 110 + 50 = 160 ns
+2. sözcük: 160 + 40 = 200 ns</div><div class="tip">Tuzak: 180 bulan kısa yolu (1. sözcük + operand + aktarım) kullanmıştır; bu yol ancak çözme ≤ aktarım iken geçerlidir.</div></details>
+</article>
+<article class="card" data-w="10">
+<div class="mut">30. soru, 10. hafta</div><h3>Örtülü ve açık DMA</h3>
+<p class="q">Bellek ve G/Ç erişimi 45 ns. Bir sözcüğün aktarımı örtülü (fly-by) ve açık (flow-through) DMA'da kaç ns sürer?</p>
+<button class="opt">A) 90 ns ve 45 ns</button><button class="opt" data-ok>B) 45 ns ve 90 ns</button><button class="opt">C) 90 ns ve 90 ns</button><button class="opt">D) 45 ns ve 135 ns</button><button class="opt">E) 45 ns ve 45 ns</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 45 ns ve 90 ns</b>
+Örtülü: veri DMAC'a uğramaz, 1 erişim = 45 ns
+Açık: veri önce DMAC'a alınır, sonra yazılır, 2 erişim = 90 ns</div><div class="tip">Tuzak: Açık olan yavaştır: veri DMAC'ın içinden geçer.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">31. soru, 11. hafta</div><h3>Disk kapasitesi</h3>
+<p class="q">Sektör 512 bayt, iz başına 400 sektör, yüzey başına 25.000 iz, 4 plaka ve plaka başına 2 yüzey. Kapasite yaklaşık kaç GB'tır? (1 GB = 2^30 bayt)</p>
+<button class="opt">A) 76,29 GB</button><button class="opt">B) 19,07 GB</button><button class="opt">C) 9,54 GB</button><button class="opt" data-ok>D) 38,15 GB</button><button class="opt">E) 40,96 GB</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 38,15 GB</b>
+512 × 400 × 25.000 × 2 × 4 = 40.960.000.000 bayt
+40.960.000.000 / 1.073.741.824 = 38,15 GB</div><div class="tip">Tuzak: 40,96 bulan 10^9'a bölmüştür. 19,07 bulan plakanın iki yüzünü hesaba katmamıştır.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">32. soru, 11. hafta</div><h3>Disk erişim süresi</h3>
+<p class="q">10.000 RPM, ortalama konumlanma 5 ms, iz başına 500 sektör. Bir sektörün toplam erişim süresi kaç ms'dir?</p>
+<button class="opt">A) 11,012 ms</button><button class="opt">B) 8 ms</button><button class="opt" data-ok>C) 8,012 ms</button><button class="opt">D) 6,5 ms</button><button class="opt">E) 5,012 ms</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 8,012 ms</b>
+Tr = 30.000 / 10.000 = 3 ms
+Tt = (60.000 / 10.000) / 500 = 6 / 500 = 0,012 ms
+Ta = 5 + 3 + 0,012 = 8,012 ms</div><div class="tip">Tuzak: 11,012 bulan yarım tur yerine tam turu (6 ms) almıştır. 8 bulan aktarım süresini eklememiştir.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">33. soru, 11. hafta</div><h3>Süreden devir sayısına</h3>
+<p class="q">Ortalama dönüş gecikmesi 5,56 ms olan diskin dönüş hızı yaklaşık kaç RPM'dir?</p>
+<button class="opt">A) 15000</button><button class="opt">B) 10800</button><button class="opt">C) 2700</button><button class="opt">D) 7200</button><button class="opt" data-ok>E) 5400</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 5400</b>
+Tr = 30.000 / RPM
+RPM = 30.000 / 5,56 ≈ 5400</div><div class="tip">Tuzak: 10800 bulan tam tur formülünü (60.000 / RPM) kullanmıştır.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">34. soru, 11. hafta</div><h3>RAID kullanılabilir kapasite</h3>
+<p class="q">Her biri 2 TB olan 4 diskle RAID 0, RAID 1 (aynalı çiftler) ve RAID 5 kuruluyor. Kullanılabilir kapasiteler sırasıyla nedir?</p>
+<button class="opt">A) 8, 6 ve 4 TB</button><button class="opt" data-ok>B) 8, 4 ve 6 TB</button><button class="opt">C) 4, 8 ve 6 TB</button><button class="opt">D) 8, 4 ve 8 TB</button><button class="opt">E) 6, 4 ve 8 TB</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 8, 4 ve 6 TB</b>
+RAID 0: yedek yok, 4 × 2 = 8 TB
+RAID 1: yarısı kopya, 8 / 2 = 4 TB
+RAID 5: bir disklik eşlik, (4 − 1) × 2 = 6 TB</div><div class="tip">Tuzak: RAID 5'te eşlik tek diskte durmaz, disklere dağıtılır; yine de toplamda bir disklik yer kaplar.</div></details>
+</article>
+<article class="card" data-w="11">
+<div class="mut">35. soru, 11. hafta</div><h3>Eşlikle veri kurtarma</h3>
+<p class="q">RAID 5'te aynı şeridin blokları A = 1010, B = 0110, C = 1100 ve eşlik P = A ⊕ B ⊕ C. B'nin diski bozuluyor. P kaçtır ve B nasıl kurtarılır?</p>
+<button class="opt" data-ok>A) P = 0000; B = A ⊕ C ⊕ P</button><button class="opt">B) P = 1111; B = A ⊕ C ⊕ P</button><button class="opt">C) P = 1110; B = A + C</button><button class="opt">D) P = 0000; B kurtarılamaz</button><button class="opt">E) P = 0110; B = P</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) P = 0000; B = A ⊕ C ⊕ P</b>
+A ⊕ B = 1010 ⊕ 0110 = 1100
+1100 ⊕ C = 1100 ⊕ 1100 = 0000 = P
+B = A ⊕ C ⊕ P = 1010 ⊕ 1100 ⊕ 0000 = 0110</div><div class="tip">Tuzak: Tek disk arızasında kalanların XOR'u eksik bloğu verir. İki disk birden bozulursa RAID 5 veriyi kurtaramaz.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">36. soru, 12. hafta</div><h3>Blok ve çerçeve sayısı</h3>
+<p class="q">Ana bellek 512 KB, cep bellek 8 KB, blok boyu 32 bayt. Blok ve çerçeve sayıları nedir?</p>
+<button class="opt">A) 524.288 blok, 8.192 çerçeve</button><button class="opt" data-ok>B) 16.384 blok, 256 çerçeve</button><button class="opt">C) 8.192 blok, 256 çerçeve</button><button class="opt">D) 16.384 blok, 512 çerçeve</button><button class="opt">E) 256 blok, 16.384 çerçeve</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 16.384 blok, 256 çerçeve</b>
+Blok = 2^19 / 2^5 = 2^14 = 16.384
+Çerçeve = 2^13 / 2^5 = 2^8 = 256</div><div class="tip">Tuzak: Blok ana bellekte, çerçeve cep bellektedir; ikisi aynı boydadır.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">37. soru, 12. hafta</div><h3>Hit, miss ve bitiş adresi</h3>
+<p class="q">Blok boyu 16 sözcük, cep bellek boş. $0000C adresinden başlayan 24 sözcük sırayla okunuyor. Bitiş adresi, miss ve hit sayısı nedir?</p>
+<button class="opt">A) $00023; 2 miss, 22 hit</button><button class="opt">B) $00023; 1 miss, 23 hit</button><button class="opt">C) $00033; 3 miss, 21 hit</button><button class="opt">D) $00024; 3 miss, 21 hit</button><button class="opt" data-ok>E) $00023; 3 miss, 21 hit</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) $00023; 3 miss, 21 hit</b>
+Bitiş = 0Ch + 24 − 1 = 12 + 23 = 35 = 23h
+Blok 0: 0C–0F, 4 sözcük → 1 miss, 3 hit
+Blok 1: 10–1F, 16 sözcük → 1 miss, 15 hit
+Blok 2: 20–23, 4 sözcük → 1 miss, 3 hit
+Toplam: 3 miss, 21 hit</div><div class="tip">Tuzak: 2 miss bulan 24 / 16 işlemini yukarı yuvarlamıştır. Dizi blok başından başlamadığı için üçüncü bloğa da taşar.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">38. soru, 12. hafta</div><h3>Ortalama erişim süresi</h3>
+<p class="q">Cep bellek 10 ns, ana bellek 120 ns ve vuru oranı %95. te = H × t_cep + (1 − H) × t_ana ile ortalama erişim süresi kaç ns'dir?</p>
+<button class="opt" data-ok>A) 15,5 ns</button><button class="opt">B) 9,5 ns</button><button class="opt">C) 114,5 ns</button><button class="opt">D) 16 ns</button><button class="opt">E) 65 ns</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 15,5 ns</b>
+0,95 × 10 = 9,5
+0,05 × 120 = 6
+te = 9,5 + 6 = 15,5 ns</div><div class="tip">Tuzak: 114,5 bulan vuru ve kaçırma oranlarını yer değiştirmiştir. 16 bulan, kaçırmada cep bellek süresini de ekleyen farklı bir model kullanmıştır.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">39. soru, 12. hafta</div><h3>Vuru oranını bulma</h3>
+<p class="q">Cep bellek 20 ns, ana bellek 100 ns. te = H × t_cep + (1 − H) × t_ana değerinin 36 ns olması için vuru oranı kaç olmalıdır?</p>
+<button class="opt">A) %90</button><button class="opt">B) %36</button><button class="opt">C) %64</button><button class="opt" data-ok>D) %80</button><button class="opt">E) %20</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) %80</b>
+36 = 20H + 100(1 − H)
+36 = 100 − 80H
+H = 64 / 80 = 0,80</div><div class="tip">Tuzak: %20 kaçırma (miss) oranıdır.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">40. soru, 12. hafta</div><h3>Doğrudan dönüşümde çerçeve</h3>
+<p class="q">Cep bellek 128 çerçeveli ve doğrudan dönüşümlü. Ana belleğin 1000 numaralı bloğu hangi çerçeveye yerleşir? (i = B mod F)</p>
+<button class="opt">A) 8</button><button class="opt">B) 128</button><button class="opt" data-ok>C) 104</button><button class="opt">D) 872</button><button class="opt">E) 7</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 104</b>
+1000 / 128 = 7, kalan 1000 − 7 × 128 = 1000 − 896 = 104
+i = 104</div><div class="tip">Tuzak: 7 bölümdür (etiket bunu tutar), kalan ise çerçeve numarasıdır.</div></details>
+</article>
+<article class="card" data-w="12">
+<div class="mut">41. soru, 12. hafta</div><h3>FIFO, LRU ve Optimal</h3>
+<p class="q">3 çerçeveli boş belleğe 1 2 3 4 1 2 5 1 2 3 blokları sırayla geliyor. FIFO, LRU ve Optimal için miss sayıları nedir?</p>
+<button class="opt">A) FIFO 9, LRU 9, Optimal 7</button><button class="opt" data-ok>B) FIFO 8, LRU 8, Optimal 6</button><button class="opt">C) FIFO 8, LRU 8, Optimal 8</button><button class="opt">D) FIFO 8, LRU 6, Optimal 5</button><button class="opt">E) FIFO 7, LRU 8, Optimal 6</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) FIFO 8, LRU 8, Optimal 6</b>
+FIFO: 1M 2M 3M 4M 1M 2M 5M 1H 2H 3M → 8 miss
+LRU: 1M 2M 3M 4M 1M 2M 5M 1H 2H 3M → 8 miss
+Optimal: 1M 2M 3M 4M(3 çıkar) 1H 2H 5M(4 çıkar) 1H 2H 3M → 6 miss</div><div class="tip">Tuzak: LRU'da vuru sırayı günceller, FIFO'da güncellemez. Optimal gelecekte en geç kullanılacak bloğu çıkarır ve hiçbir yöntem ondan az miss yapamaz.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">42. soru, 13. hafta</div><h3>İş hattı saat çevrimi</h3>
+<p class="q">Katman süreleri 20, 35, 25 ve 30 ns, saklayıcı gecikmesi 5 ns. Saat çevrim zamanı ve bir komutun iş hattından geçiş süresi nedir?</p>
+<button class="opt" data-ok>A) 40 ns ve 160 ns</button><button class="opt">B) 40 ns ve 110 ns</button><button class="opt">C) 115 ns ve 115 ns</button><button class="opt">D) 32,5 ns ve 130 ns</button><button class="opt">E) 35 ns ve 140 ns</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 40 ns ve 160 ns</b>
+tp = max(20, 35, 25, 30) + 5 = 40 ns
+Bir komut 4 katmandan geçer: 4 × 40 = 160 ns</div><div class="tip">Tuzak: Tek komut iş hattında yavaşlar (110 yerine 160 ns); kazanç art arda gelen komutlardadır.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">43. soru, 13. hafta</div><h3>İş hattında hızlanma</h3>
+<p class="q">tn = 110 ns süren komutlar, tp = 40 ns olan 4 katmanlı iş hattında çalışıyor. 20 komut için hızlanma kaçtır?</p>
+<button class="opt">A) 2,75</button><button class="opt">B) 0,42</button><button class="opt">C) 4</button><button class="opt" data-ok>D) 2,39</button><button class="opt">E) 2,29</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 2,39</b>
+Seri süre = 20 × 110 = 2200 ns
+İş hattı = (k + n − 1) × tp = (4 + 20 − 1) × 40 = 920 ns
+S = 2200 / 920 = 2,39</div><div class="tip">Tuzak: 2,75 komut sayısı sonsuza giderken ulaşılan sınırdır (tn / tp). 2,29 bulan −1'i unutmuştur.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">44. soru, 13. hafta</div><h3>Toplam saat çevrimi</h3>
+<p class="q">5 katmanlı iş hattında çatışma olmadan 50 komut kaç saat çevriminde biter? Seri çalışmada (komut başına 5 çevrim) kaç çevrim gerekir?</p>
+<button class="opt">A) 55 ve 250</button><button class="opt">B) 50 ve 250</button><button class="opt" data-ok>C) 54 ve 250</button><button class="opt">D) 54 ve 50</button><button class="opt">E) 250 ve 54</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 54 ve 250</b>
+İş hattı: k + n − 1 = 5 + 50 − 1 = 54
+Seri: n × k = 50 × 5 = 250</div><div class="tip">Tuzak: İlk komut 5 çevrimde biter, kalan 49 komutun her biri 1 çevrim ekler: 5 + 49 = 54.</div></details>
+</article>
+<article class="card" data-w="13">
+<div class="mut">45. soru, 13. hafta</div><h3>İç içe döngüde öngörü</h3>
+<p class="q">30 adımlı iç döngü, dış döngüyle 5 kez çalışıyor. 1 bit dinamik öngörü p = 1 ile başlıyor. Yalnızca iç döngünün dallanması için kaç doğru, kaç yanlış öngörü yapılır?</p>
+<button class="opt">A) 140 doğru, 10 yanlış</button><button class="opt">B) 149 doğru, 1 yanlış</button><button class="opt">C) 145 doğru, 5 yanlış</button><button class="opt">D) 142 doğru, 8 yanlış</button><button class="opt" data-ok>E) 141 doğru, 9 yanlış</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 141 doğru, 9 yanlış</b>
+1. tur (p = 1): 29 doğru, 1 yanlış, sonunda p = 0
+2–5. turlar (p = 0): her biri 28 doğru, 2 yanlış
+Doğru = 29 + 4 × 28 = 141
+Yanlış = 1 + 4 × 2 = 9</div><div class="tip">Tuzak: 145/5 statik 'dallanma var' sonucudur. Dinamikte her çıkış p'yi 0 yapar ve sonraki tur bir yanlışla başlar.</div></details>
+</article>
+<article class="card" data-w="14">
+<div class="mut">46. soru, 14. hafta</div><h3>Tek döngüde statik öngörü</h3>
+<p class="q">40 adımlı döngünün sonunda koşullu dallanma var. Statik 'dallanma yok' öngörüsü kaç doğru, kaç yanlış yapar?</p>
+<button class="opt">A) 39 doğru, 1 yanlış</button><button class="opt">B) 0 doğru, 40 yanlış</button><button class="opt" data-ok>C) 1 doğru, 39 yanlış</button><button class="opt">D) 38 doğru, 2 yanlış</button><button class="opt">E) 2 doğru, 38 yanlış</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: C) 1 doğru, 39 yanlış</b>
+İlk 39 adımda dallanma gerçekleşir → 'yok' öngörüsü 39 kez yanlış
+Son adımda döngüden çıkılır → 1 doğru</div><div class="tip">Tuzak: 39 doğru, 1 yanlış 'dallanma var' öngörüsünün sonucudur.</div></details>
+</article>
+<article class="card" data-w="14">
+<div class="mut">47. soru, 14. hafta</div><h3>Tek döngüde dinamik öngörü</h3>
+<p class="q">40 adımlı tek döngüde 1 bit dinamik öngörü p = 0 (dallanma yok) ile başlıyor. Sonuç ve döngü sonundaki p nedir?</p>
+<button class="opt">A) 39 doğru, 1 yanlış, p = 1</button><button class="opt">B) 39 doğru, 1 yanlış, p = 0</button><button class="opt">C) 38 doğru, 2 yanlış, p = 1</button><button class="opt">D) 1 doğru, 39 yanlış, p = 0</button><button class="opt" data-ok>E) 38 doğru, 2 yanlış, p = 0</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: E) 38 doğru, 2 yanlış, p = 0</b>
+1. adım: p = 0, dallanma var → yanlış, p = 1
+2–39. adımlar: 38 doğru
+40. adım: p = 1, dallanma yok → yanlış, p = 0</div><div class="tip">Tuzak: 39 doğru, 1 yanlış p = 1 ile başlandığında çıkar. İki durumda da sonunda p = 0 olur.</div></details>
+</article>
+<article class="card" data-w="14">
+<div class="mut">48. soru, 14. hafta</div><h3>Amdahl yasası</h3>
+<p class="q">Programın %25'i seri, %75'i paralelleştirilebilir. 6 işlemciyle hızlanma kaçtır?</p>
+<button class="opt">A) 4,5</button><button class="opt">B) 1,23</button><button class="opt">C) 6</button><button class="opt" data-ok>D) 2,67</button><button class="opt">E) 4</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 2,67</b>
+S = 1 / (0,25 + 0,75 / 6)
+= 1 / (0,25 + 0,125) = 1 / 0,375 = 2,67</div><div class="tip">Tuzak: 4 sonsuz işlemcideki sınırdır (1 / 0,25). Seri kısım işlemci sayısına bölünmez.</div></details>
+</article>
+<article class="card" data-w="14">
+<div class="mut">49. soru, 14. hafta</div><h3>Amdahl'da üst sınır</h3>
+<p class="q">Programın %8'i paralelleştirilemiyor. İşlemci sayısı ne kadar artarsa artsın hızlanma en fazla kaç olabilir?</p>
+<button class="opt">A) Sınırsız</button><button class="opt" data-ok>B) 12,5</button><button class="opt">C) 8</button><button class="opt">D) 92</button><button class="opt">E) 1,09</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) 12,5</b>
+P → ∞ iken paralel / P → 0
+Smax = 1 / seri = 1 / 0,08 = 12,5</div><div class="tip">Tuzak: 1,09 bulan 1 / 0,92 almıştır; sınırı paralel oran değil seri oran belirler.</div></details>
+</article>
+<article class="card" data-w="14">
+<div class="mut">50. soru, 14. hafta</div><h3>Gereken işlemci sayısı</h3>
+<p class="q">Programın %10'u seri. Hızlanmanın 5 olması için kaç işlemci gerekir?</p>
+<button class="opt" data-ok>A) 9</button><button class="opt">B) 8</button><button class="opt">C) 10</button><button class="opt">D) 50</button><button class="opt">E) 5</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: A) 9</b>
+1 / S = 0,10 + 0,90 / P
+1 / 5 = 0,20 = 0,10 + 0,90 / P
+0,90 / P = 0,10 → P = 9</div><div class="tip">Tuzak: 5 işlemciyle hızlanma yalnızca 3,57 olur: 1 / (0,1 + 0,18).</div></details>
+</article>
+<article class="card" data-w="14">
+<div class="mut">51. soru, 14. hafta</div><h3>Ortalama CPI ve MIPS</h3>
+<p class="q">Komutların %50'si CPI 1, %20'si CPI 3, %20'si CPI 4, %10'u CPI 6. Saat frekansı 3 GHz. Ortalama CPI ve MIPS kaçtır?</p>
+<button class="opt">A) CPI 0,4; 1200 MIPS</button><button class="opt" data-ok>B) CPI 2,5; 1200 MIPS</button><button class="opt">C) CPI 3,5; 857 MIPS</button><button class="opt">D) CPI 2,5; 7500 MIPS</button><button class="opt">E) CPI 2,5; 1,2 MIPS</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: B) CPI 2,5; 1200 MIPS</b>
+CPI = 0,5×1 + 0,2×3 + 0,2×4 + 0,1×6 = 0,5 + 0,6 + 0,8 + 0,6 = 2,5
+MIPS = f / (CPI × 10^6) = 3000 MHz / 2,5 = 1200</div><div class="tip">Tuzak: 3,5 bulan CPI'ların düz ortalamasını almıştır. 1,2 bulan GHz'i MHz'e çevirmeyi unutmuştur.</div></details>
+</article>
+<article class="card" data-w="14">
+<div class="mut">52. soru, 14. hafta</div><h3>Süre, MIPS ve MFLOPS</h3>
+<p class="q">Program 8 milyon komut içeriyor, 2 milyonu kayan noktalı. Çalışma süresi 0,02 s. MIPS ve MFLOPS kaçtır?</p>
+<button class="opt">A) 400 MIPS, 400 MFLOPS</button><button class="opt">B) 100 MIPS, 400 MFLOPS</button><button class="opt">C) 160 MIPS, 40 MFLOPS</button><button class="opt" data-ok>D) 400 MIPS, 100 MFLOPS</button><button class="opt">E) 0,4 MIPS, 0,1 MFLOPS</button>
+<details><summary>Çözümü göster</summary><div class="a"><b>Cevap: D) 400 MIPS, 100 MFLOPS</b>
+MIPS = 8 × 10^6 / (0,02 × 10^6) = 400
+MFLOPS = 2 × 10^6 / (0,02 × 10^6) = 100</div><div class="tip">Tuzak: MIPS bütün komutları, MFLOPS yalnızca kayan noktalı işlemleri sayar.</div></details>
+</article>
+</main><script>
+const K="ibm-uygulama-v1",C=[...document.querySelectorAll("article")],w=document.getElementById("w"),n=document.getElementById("n");
+let s={};try{s=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}};
+const stat=()=>{const v=Object.values(s);n.textContent=`Çözülen ${v.length}/${C.length}, doğru ${v.filter(x=>x[1]).length}`};
+const paint=(c,i)=>{const b=[...c.querySelectorAll(".opt")],r=s[i];b.forEach((x,k)=>{x.disabled=!!r;x.classList.toggle("ok",!!r&&"ok" in x.dataset);x.classList.toggle("no",!!r&&k===r[0]&&!r[1])});c.querySelector("details").open=!!r};
+C.forEach((c,i)=>{c.querySelectorAll(".opt").forEach((b,k)=>b.onclick=()=>{s[i]=[k,"ok" in b.dataset?1:0];save();paint(c,i);stat()});paint(c,i)});
+const filt=()=>C.forEach((c,i)=>c.hidden=w.value==="x"?!(s[i]&&!s[i][1]):!!w.value&&c.dataset.w!==w.value);
+w.onchange=filt;document.getElementById("reset").onclick=()=>{C.forEach((c,i)=>{if(!c.hidden){delete s[i];paint(c,i)}});save();stat()};
+addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));stat();
+</script></body></html>
